@@ -1,0 +1,135 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    background: #0b1220;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+}
+
+.dashboard {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    margin-bottom: 24px;
+}
+
+h1 {
+    color: #38bdf8;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.card {
+    background: #172235;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 18px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin: 4px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.led-layout {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    flex-wrap: wrap;
+}
+
+.led {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin: 15px auto;
+    background: #475569;
+}
+
+input[type="color"] {
+    width: 90px;
+    height: 90px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin-top: 24px;
+    accent-color: #38bdf8;
+}
+
+meter {
+    width: 100%;
+    height: 28px;
+}
+
+.large-value {
+    font-size: 42px;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-bottom: 16px;
+}
+
+pre {
+    background: #020617;
+    padding: 16px;
+    border-radius: 10px;
+    color: #86efac;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+small {
+    color: #94a3b8;
+}
+
+#status {
+    color: #38bdf8;
+}
+
+#freshness {
+    color: #fbbf24;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    button {
+        padding: 10px 14px;
+    }
+}

@@ -108,10 +108,11 @@ flowchart TD
 | Week | Topic | Status |
 |---|---|---|
 | Week 01 | Introduction | Completed — Lab PASS (8/8) |
-| Week 02 | Hardware Access from the Browser | Pending |
+| Week 02 | Hardware Access from the Browser | Completed — Defined Tests PASS (12/12), BLE Picker Pending |
 | Week 03 | Browser Apps that Reach Hardware | Pending |
 | Week 04 | The Real Board — Draft | Pending |
 | Week 05 | Learning Summary — Topic to be verified | Pending |
+
 
 
 ---
@@ -2006,8 +2007,3127 @@ Week 01 เป็นการเตรียมพื้นฐานสำหร
 
 ### Hardware Access from the Browser
 
-เนื้อหาจะเพิ่มเติมจากบทเรียนทั้ง 11 บท
-ในเอกสาร Week 02 ของผู้สอน
+### 2.1 Introduction
+
+การพัฒนา Software สำหรับระบบสมองกลฝังตัว
+จำเป็นต้องเข้าใจความสัมพันธ์ระหว่างโปรแกรม
+กับอุปกรณ์ที่ทำงานในโลกกายภาพ
+
+เว็บแอปพลิเคชันสามารถใช้เป็นเครื่องมือสำหรับ
+ตรวจสอบข้อมูลจากเซนเซอร์ แสดงสถานะอุปกรณ์
+และส่งคำสั่งควบคุมไปยังไมโครคอนโทรลเลอร์
+ผ่าน Browser Hardware APIs
+
+เนื้อหา Week 02 อ้างอิงจากเอกสารของผู้สอน
+จำนวน 11 บท โดยแบ่งออกเป็นสองกลุ่ม ได้แก่
+
+- ช่องทางการเชื่อมต่อฮาร์ดแวร์
+- การออกแบบ Application ที่สื่อสารกับ Device
+
+ตัวอย่างโปรแกรมและกิจกรรมทดลองเพิ่มเติม
+ในรายงานนี้จัดทำขึ้นเพื่อเสริมความเข้าใจ
+โดยแยกจาก Source Code ต้นฉบับของผู้สอน
+และแยกผลที่คาดหวังออกจากผลทดลองจริง
+
+### 2.2 Learning Objectives
+
+- อธิบายความสำคัญของ Hardware Access ได้
+- เข้าใจหลักการ Sense, Decide and Act
+- อธิบายข้อจำกัดด้านความปลอดภัยของ Browser
+- เข้าใจการสื่อสารผ่าน Web Serial
+- เข้าใจการสื่อสารผ่าน Web Bluetooth
+- เปรียบเทียบ Serial, BLE และ Wi-Fi
+- ออกแบบการแบ่งหน้าที่ระหว่าง Device และ Application
+- เข้าใจ Telemetry, Command และ Event
+- เข้าใจ Device Shadow และ Transport Abstraction
+- อธิบายสถาปัตยกรรม Gateway และ Central Service
+- สามารถเตรียม Node.js, Vite และ TypeScript
+- ออกแบบ Monitor and Control Application เบื้องต้น
+
+### 2.3 Learning Roadmap
+
+| Lesson | Topic | Learning Focus |
+|---|---|---|
+| 01 | Why Hardware Access | Physical World Integration |
+| 02 | Browser Hardware APIs | Security and Permissions |
+| 03 | Web Serial Concept | Byte Stream and Protocol |
+| 04 | Web Serial in the Wild | Real Device Applications |
+| 05 | Web Bluetooth Concept | BLE and GATT |
+| 06 | Choosing the Channel | Serial, BLE and Wi-Fi |
+| 07 | Cooperation Design | Telemetry, Command and Event |
+| 08 | App Anatomy | Application Architecture |
+| 09 | Beyond One Device | Gateway and Central Services |
+| 10 | First App | LED Color and Audio Level |
+| 11 | Toolchain Setup | Node.js, Vite+ and TypeScript |
+
+```mermaid
+flowchart TD
+    A["Hardware Access from Browser"]
+
+    A --> B["Communication Channels"]
+    A --> C["Application Design"]
+
+    B --> D["Web Serial"]
+    B --> E["Web Bluetooth"]
+    B --> F["Wi-Fi"]
+
+    C --> G["Cooperation Design"]
+    C --> H["Monitor and Control Architecture"]
+    C --> I["Gateway and Central Service"]
+
+    D --> J["Device Communication"]
+    E --> J
+    F --> J
+
+    G --> K["Application Development"]
+    H --> K
+    I --> K
+
+    J --> L["Integrated System"]
+    K --> L
+
+    L --> M["Node.js, TypeScript and Vite"]
+```
+
+---
+
+### 2.4 Lesson 01: Why Hardware Access Matters
+
+#### 2.4.1 Software and the Physical World
+
+ผู้สอนเสนอให้ Software Developer พัฒนาทักษะ
+ในการเชื่อมต่อโปรแกรมกับอุปกรณ์จริง
+ควบคู่กับทักษะการเขียนโปรแกรมทั่วไป
+
+การทำงานกับระบบกายภาพต้องพิจารณา
+ข้อจำกัดด้านฮาร์ดแวร์ พลังงาน สัญญาณรบกวน
+ระยะเวลาตอบสนอง และความผิดพลาดที่อาจเกิดขึ้น
+ระหว่างการทำงาน
+
+#### 2.4.2 Sense, Decide and Act
+
+ระบบควบคุมสามารถอธิบายด้วยกระบวนการ
+Sense, Decide และ Act
+
+| Process | Description | Example |
+|---|---|---|
+| Sense | รับข้อมูลจากสภาพแวดล้อม | อ่านอุณหภูมิ |
+| Decide | ประมวลผลและตัดสินใจ | ตรวจสอบค่า Threshold |
+| Act | ควบคุมอุปกรณ์ | เปิดพัดลม |
+
+```mermaid
+flowchart LR
+    A["Physical Environment"]
+    A --> B["Sense: Sensor"]
+    B --> C["Decide: Software"]
+    C --> D["Act: Actuator"]
+    D --> A
+```
+
+ตัวอย่างเสริมสำหรับการเรียนรู้
+
+ระบบควบคุมพัดลมตามอุณหภูมิ
+
+```typescript
+function shouldTurnOnFan(
+    temperature: number
+): boolean {
+    return temperature > 35;
+}
+
+const temperature = 40;
+
+console.log(
+    shouldTurnOnFan(temperature)
+);
+```
+
+Expected output:
+
+```text
+true
+```
+
+ตัวอย่างนี้แสดงเฉพาะกระบวนการ Decide
+ยังไม่ได้อ่านเซนเซอร์หรือควบคุมพัดลมจริง
+
+#### 2.4.3 Application Areas
+
+| Application | Sense | Decide | Act |
+|---|---|---|---|
+| Smart Home | Temperature | Threshold | Fan |
+| Robotics | Distance | Obstacle detection | Motor |
+| Smart Factory | Object detection | Sorting logic | Conveyor |
+| Edge AI | Image or sound | AI inference | Control output |
+| Digital Twin | Device telemetry | State processing | Remote command |
+
+การเชื่อมโยง Software กับ Hardware
+ช่วยให้สามารถพัฒนาระบบที่รับข้อมูล
+และสร้างผลต่อสภาพแวดล้อมจริงได้
+
+Source:
+
+[Lesson 01 - Why Hardware Access](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/01-why-hardware-access.md)
+
+---
+
+### 2.5 Lesson 02: Browser Hardware APIs
+
+#### 2.5.1 Browser Sandbox
+
+เว็บเบราว์เซอร์จำกัดการเข้าถึงทรัพยากร
+ของเครื่องผู้ใช้งานเพื่อรักษาความปลอดภัย
+
+Browser Hardware APIs เป็นช่องทางที่กำหนดไว้
+สำหรับให้เว็บเข้าถึงอุปกรณ์บางประเภท
+ภายใต้ข้อกำหนดด้านสิทธิ์และความปลอดภัย
+
+#### 2.5.2 Available Hardware APIs
+
+| API | Device or Capability |
+|---|---|
+| Web Serial | Serial communication |
+| Web Bluetooth | Bluetooth Low Energy |
+| WebUSB | Compatible USB devices |
+| WebHID | Human Interface Devices |
+| Web MIDI | Musical instruments |
+| Gamepad API | Game controllers |
+| MediaDevices | Camera and microphone |
+| Web Audio | Audio processing |
+
+การรองรับ API แตกต่างกันตามเบราว์เซอร์
+ระบบปฏิบัติการ และประเภทอุปกรณ์
+
+ในการทดลองนี้เลือกใช้ Google Chrome บน Windows
+และตรวจสอบ API Support ก่อนใช้งานจริง
+
+#### 2.5.3 Security Requirements
+
+หลักการด้านความปลอดภัยที่สำคัญ
+สำหรับ Web Serial และ Web Bluetooth ได้แก่
+
+| Requirement | Description |
+|---|---|
+| Secure Context | HTTPS หรือ localhost |
+| User Activation | ขอเลือกอุปกรณ์จากการกระทำของผู้ใช้ |
+| Device Picker | Browser แสดงอุปกรณ์ให้ผู้ใช้เลือก |
+| Permission | ผู้ใช้อนุญาตการเข้าถึง |
+| Revocation | ผู้ใช้สามารถถอนสิทธิ์ได้ |
+| Error Handling | Application ต้องจัดการกรณีเชื่อมต่อล้มเหลว |
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant A as Web Application
+    participant B as Browser
+    participant D as Device
+
+    U->>A: Click Connect
+    A->>B: Request device
+    B->>U: Show device picker
+    U->>B: Select and grant access
+    B-->>A: Return permitted device
+    A->>D: Establish connection
+```
+
+การได้รับสิทธิ์เลือกอุปกรณ์ยังไม่หมายความว่า
+Application เชื่อมต่อหรือสื่อสารสำเร็จแล้ว
+
+#### 2.5.4 Browser Capability Detection
+
+ตัวอย่างเสริมสำหรับตรวจสอบ API ที่ Browser เปิดให้ใช้
+
+```javascript
+console.table({
+    secureContext: window.isSecureContext,
+    webSerial: "serial" in navigator,
+    webBluetooth: "bluetooth" in navigator,
+    webUSB: "usb" in navigator,
+    webHID: "hid" in navigator
+});
+```
+
+ผล true หมายถึงตรวจพบความสามารถหรือ
+Interface ของ API ในสภาพแวดล้อมปัจจุบัน
+
+ยังไม่ได้ยืนยันว่ามีอุปกรณ์ที่รองรับ
+ผู้ใช้งานอนุญาตแล้ว หรือสามารถรับส่งข้อมูลได้
+
+Source:
+
+[Lesson 02 - Browser Hardware APIs](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/02-browser-hardware-apis.md)
+
+---
+
+### 2.6 Lesson 03: Web Serial Concept
+
+#### 2.6.1 Serial Communication
+
+Serial Communication เป็นการส่งข้อมูล
+ในรูปแบบลำดับของ Byte ระหว่างอุปกรณ์
+
+Serial Interface ที่รองรับ Full Duplex
+สามารถรับและส่งข้อมูลพร้อมกันได้
+
+Web Serial API ช่วยให้เว็บเบราว์เซอร์
+เข้าถึง Serial Port ที่ระบบปฏิบัติการเปิดให้ใช้งาน
+
+```mermaid
+flowchart LR
+    A["Web Application"]
+    A <-->|Web Serial API| B["Browser"]
+    B <-->|OS Serial Port| C["USB Serial Interface"]
+    C <-->|Byte Stream| D["Microcontroller"]
+```
+
+#### 2.6.2 Serial Configuration
+
+| Parameter | Example | Description |
+|---|---|---|
+| Baud Rate | 115200 | อัตราสัญลักษณ์ต่อวินาที |
+| Data Bits | 8 | จำนวนบิตข้อมูล |
+| Parity | None | รูปแบบตรวจสอบ Parity |
+| Stop Bits | 1 | จำนวน Stop Bit |
+| Flow Control | None | การควบคุมการไหลของข้อมูล |
+
+ตัวเลขในตารางเป็นตัวอย่างการตั้งค่า UART แบบ 8N1
+ไม่ใช่ค่าที่ตรวจสอบแล้วจาก Firmware ของผู้สอน
+
+การตั้งค่าต้องตรงกับอุปกรณ์ที่นำมาใช้งาน
+
+#### 2.6.3 Web Serial Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Disconnected
+
+    Disconnected --> Requesting: User clicks
+    Requesting --> Opening: Port selected
+    Requesting --> Disconnected: Cancelled
+
+    Opening --> Connected: Open success
+    Opening --> Error: Open failed
+
+    Connected --> Closing: Disconnect
+    Connected --> Error: Device removed
+
+    Closing --> Disconnected
+    Error --> Disconnected: Cleanup
+```
+
+| Step | Operation |
+|---|---|
+| Request | ขอเลือก Serial Port |
+| Open | เปิด Port และกำหนด Configuration |
+| Read | รับข้อมูลจาก ReadableStream |
+| Write | ส่งข้อมูลผ่าน WritableStream |
+| Close | คืน Stream Lock และปิด Port |
+
+Serial Port โดยทั่วไปไม่สามารถเปิดใช้งาน
+พร้อมกันจากหลายโปรแกรมได้
+
+จึงควรปิด Arduino Serial Monitor,
+PuTTY หรือโปรแกรมที่ใช้ Port เดียวกัน
+ก่อนเริ่มการทดลอง Web Serial
+
+#### 2.6.4 Byte Stream and Message Framing
+
+ประเด็นสำคัญคือข้อมูลจาก Serial Stream
+อาจถูกแบ่งออกเป็นหลาย Chunk
+
+หนึ่ง Chunk อาจมีข้อมูลเพียงบางส่วน
+หรือประกอบด้วยหลาย Message
+
+ตัวอย่างสมมติของ Line-Based Protocol
+
+| Received Chunk | Content |
+|---|---|
+| Chunk 1 | `{"temp":` |
+| Chunk 2 | `28.5}` ตามด้วย newline |
+| Complete Message | `{"temp":28.5}` |
+
+```mermaid
+flowchart LR
+    A["Incoming Bytes"]
+    A --> B["Chunk 1"]
+    A --> C["Chunk 2"]
+    A --> D["Chunk 3"]
+
+    B --> E["Receive Buffer"]
+    C --> E
+    D --> E
+
+    E --> F["Message Framing"]
+    F --> G["Complete Message"]
+    G --> H["Decode and Validate"]
+```
+
+#### 2.6.5 Example of Line-Based Framing
+
+ตัวอย่างเพิ่มเติมสำหรับ Protocol ที่ใช้ newline
+เป็นตัวกำหนดจุดสิ้นสุดของข้อความ
+
+```typescript
+let buffer = "";
+
+function receiveChunk(
+    chunk: string
+): string[] {
+    buffer += chunk;
+
+    const lines = buffer.split("\n");
+
+    buffer = lines.pop() ?? "";
+
+    return lines.map(
+        line => line.trimEnd()
+    );
+}
+
+console.log(
+    receiveChunk('{"temp":')
+);
+
+console.log(
+    receiveChunk('28.5}\n')
+);
+```
+
+Expected output:
+
+```text
+[]
+['{"temp":28.5}']
+```
+
+ตัวอย่างนี้แสดงหลักการประกอบข้อความจาก Chunk
+สำหรับ Text Protocol เท่านั้น
+
+บอร์ดตามเอกสารของผู้สอนใช้ Framed Binary Protocol
+จึงไม่สามารถนำตัวอย่าง JSON Line Parser นี้
+ไปใช้แทน Protocol ของบอร์ดได้โดยตรง
+
+ในระบบจริงควรกำหนดขนาด Buffer สูงสุด
+ตรวจสอบความถูกต้องของข้อมูล
+และจัดการข้อความที่เสียหายด้วย
+
+#### 2.6.6 Protocol Responsibilities
+
+| Responsibility | Purpose |
+|---|---|
+| Framing | ระบุขอบเขต Message |
+| Message Type | ระบุชนิดข้อมูล |
+| Error Detection | ตรวจสอบความเสียหาย |
+| Acknowledgement | ยืนยันการรับหรือดำเนินคำสั่ง |
+| Timeout | จัดการกรณีไม่ได้รับการตอบกลับ |
+
+Source:
+
+[Lesson 03 - Web Serial Concept](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/03-web-serial-concept.md)
+
+---
+
+### 2.7 Lesson 04: Web Serial in the Wild
+
+Serial Communication สามารถพบได้
+ในเครื่องมือวัด อุปกรณ์สมองกลฝังตัว
+เครื่องจักร หุ่นยนต์ และระบบอุตสาหกรรม
+
+#### 2.7.1 Examples of Real Applications
+
+| Device | Protocol or Interface | Application |
+|---|---|---|
+| ESP32 | UART / USB Serial | Debug and telemetry |
+| GPS Receiver | NMEA | Position data |
+| Laboratory Instrument | SCPI where supported | Measurement and configuration |
+| 3D Printer | G-code | Machine control |
+| PLC | Modbus RTU where supported | Industrial communication |
+| Network Equipment | Serial console | Maintenance |
+| Barcode Reader | Serial interface | Product identification |
+| Flight Controller | Device-specific protocol | Configuration |
+
+Protocol ที่ใช้จริงขึ้นอยู่กับรุ่นอุปกรณ์
+และข้อกำหนดของผู้ผลิต
+
+SCPI สามารถใช้งานผ่าน Interface อื่น
+นอกเหนือจาก Serial ได้เช่นกัน
+
+#### 2.7.2 Browser-Based Configuration
+
+Web Serial สามารถใช้พัฒนาเครื่องมือ
+สำหรับตั้งค่าอุปกรณ์ ตรวจสอบข้อมูล
+และอ่าน Diagnostic Log ผ่านเบราว์เซอร์
+
+```mermaid
+flowchart TD
+    A["Technician"]
+    A --> B["Browser Diagnostic Application"]
+    B --> C["Web Serial"]
+    C --> D["Physical Device"]
+
+    D --> E["Device Log"]
+    E --> B
+
+    B --> F["Display and Analysis"]
+    F --> A
+```
+
+#### 2.7.3 Application to PLC and Automation
+
+ตัวอย่างเชิงแนวคิดของระบบตรวจสอบ PLC
+
+```mermaid
+flowchart LR
+    A["Sensors"]
+    A --> B["PLC"]
+    B --> C["Industrial Communication Interface"]
+    C <--> D["Compatible Serial Adapter"]
+    D <--> E["Web Application"]
+    E --> F["Dashboard"]
+```
+
+การเชื่อมต่อ PLC ต้องเลือก Interface
+และระดับสัญญาณไฟฟ้าให้เหมาะสม
+
+ตัวอย่างเช่น RS-232, RS-485 และ UART ระดับ TTL
+มีคุณสมบัติทางไฟฟ้าแตกต่างกัน
+ไม่ควรนำมาต่อเข้าด้วยกันโดยตรง
+
+ระบบควบคุมเครื่องจักรจริงต้องพิจารณา
+มาตรการความปลอดภัยแยกจาก Dashboard
+
+Source:
+
+[Lesson 04 - Web Serial in the Wild](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/04-web-serial-in-the-wild.md)
+
+---
+
+### 2.8 Lesson 05: Web Bluetooth Concept
+
+#### 2.8.1 Bluetooth Low Energy
+
+Web Bluetooth ใช้สำหรับสื่อสารกับอุปกรณ์
+Bluetooth Low Energy ผ่าน GATT
+
+ไม่ใช่ API สำหรับเชื่อมต่อ Bluetooth Classic
+หรือรับ Audio Profile ของหูฟังโดยตรง
+
+| Comparison | Bluetooth Classic | BLE |
+|---|---|---|
+| Typical Use | Audio and legacy data | Sensor and control data |
+| Power Consumption | Generally higher | Designed for low power |
+| Communication Model | Profile dependent | GATT among common models |
+| Web Bluetooth | Not supported directly | Supported on compatible platforms |
+
+#### 2.8.2 GATT Architecture
+
+GATT ย่อมาจาก Generic Attribute Profile
+
+ข้อมูลของอุปกรณ์ถูกจัดโครงสร้าง
+เป็น Service และ Characteristic
+
+```mermaid
+flowchart TD
+    A["BLE Device"]
+
+    A --> B["Battery Service"]
+    A --> C["Custom Device Service"]
+
+    B --> D["Battery Level"]
+
+    C --> E["LED Color"]
+    C --> F["Audio Level"]
+    C --> G["Device Status"]
+
+    D --> H["Read or Notify"]
+    E --> I["Write"]
+    F --> J["Notify"]
+    G --> K["Read or Notify"]
+```
+
+Custom Device Service ในแผนภาพ
+เป็นตัวอย่างการออกแบบ ไม่ใช่ Service UUID
+ที่ยืนยันจาก Firmware ของผู้สอน
+
+#### 2.8.3 GATT Operations
+
+| Operation | Direction | Purpose |
+|---|---|---|
+| Read | Device to App | อ่านค่าปัจจุบัน |
+| Write | App to Device | ส่งข้อมูลหรือคำสั่ง |
+| Notify | Device to App | รับข้อมูลเมื่ออุปกรณ์ส่งมา |
+| Indicate | Device to App | ส่งข้อมูลแบบมีการยืนยันระดับ GATT |
+
+#### 2.8.4 BLE Connection Lifecycle
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant A as Application
+    participant B as Browser
+    participant D as BLE Device
+
+    U->>A: Connect
+    A->>B: requestDevice
+    B-->>A: Selected device
+
+    A->>D: GATT Connect
+    A->>D: Discover Service
+    A->>D: Discover Characteristic
+    A->>D: Start Notifications
+
+    D-->>A: Telemetry
+    D-->>A: Telemetry
+
+    U->>A: Disconnect
+    A->>D: Disconnect
+```
+
+#### 2.8.5 Example: Reading Battery Level
+
+ตัวอย่างเสริมสำหรับอุปกรณ์ BLE
+ที่รองรับ Standard Battery Service
+
+```javascript
+async function readBatteryLevel() {
+    if (!("bluetooth" in navigator)) {
+        throw new Error("Web Bluetooth unavailable");
+    }
+
+    const device =
+        await navigator.bluetooth.requestDevice({
+            filters: [
+                {
+                    services: ["battery_service"]
+                }
+            ]
+        });
+
+    try {
+        const server =
+            await device.gatt.connect();
+
+        const service =
+            await server.getPrimaryService(
+                "battery_service"
+            );
+
+        const characteristic =
+            await service.getCharacteristic(
+                "battery_level"
+            );
+
+        const value =
+            await characteristic.readValue();
+
+        return value.getUint8(0);
+
+    } finally {
+        if (device.gatt?.connected) {
+            device.gatt.disconnect();
+        }
+    }
+}
+```
+
+ฟังก์ชันนี้ต้องเรียกจากการกดปุ่มของผู้ใช้งาน
+
+จะใช้งานได้เมื่อ Browser และอุปกรณ์
+รองรับ API และ Battery Service ดังกล่าว
+
+ยังไม่ได้ทดสอบกับ BLE Device จริงในรายงานนี้
+
+#### 2.8.6 BLE Limitations
+
+- การส่งข้อมูลมีข้อจำกัดด้าน Throughput
+- ข้อมูลแต่ละครั้งมีขนาดตามข้อกำหนด GATT และ MTU
+- สัญญาณได้รับผลกระทบจากระยะและสิ่งกีดขวาง
+- การส่งข้อมูลถี่ส่งผลต่อการใช้พลังงาน
+- Application ต้องจัดการกรณี Device Disconnect
+
+การส่งค่า Audio Level ที่ประมวลผลแล้ว
+แตกต่างจากการส่งสัญญาณเสียงดิบแบบต่อเนื่อง
+
+Source:
+
+[Lesson 05 - Web Bluetooth Concept](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/05-web-bluetooth-concept.md)
+
+---
+
+### 2.9 Lesson 06: Choosing the Communication Channel
+
+#### 2.9.1 Serial versus BLE versus Wi-Fi
+
+| Feature | Serial | BLE | Wi-Fi |
+|---|---|---|---|
+| Connection | Wired or virtual serial | Short-range wireless | IP network |
+| Typical Topology | Point-to-point | Local GATT connection | Network |
+| Bandwidth | Depends on interface | Suitable for small payloads | Generally higher |
+| Power | Device dependent | Designed for low power | Generally higher |
+| Infrastructure | Cable / adapter | BLE radio | Network or access point |
+| Remote Access | Not directly | Not directly | Possible through network |
+| Application | Debug and configuration | Wearable and sensor | IoT and remote monitoring |
+
+ค่าด้านระยะทาง อัตราการรับส่งข้อมูล
+และการใช้พลังงานขึ้นอยู่กับอุปกรณ์
+และสภาพแวดล้อมจริง
+
+#### 2.9.2 Selection Guide
+
+```mermaid
+flowchart TD
+    A["Communication Requirement"]
+
+    A --> B{"Remote or multi-user access?"}
+
+    B -->|Yes| C["Wi-Fi and Network Service"]
+    B -->|No| D{"Reliable wired access?"}
+
+    D -->|Yes| E["Serial"]
+    D -->|No| F{"Small data and low power?"}
+
+    F -->|Yes| G["BLE"]
+    F -->|No| H["Reassess system requirements"]
+```
+
+#### 2.9.3 Examples
+
+| Scenario | Proposed Channel | Reason |
+|---|---|---|
+| Firmware Debugging | Serial | Local troubleshooting |
+| Machine Configuration | Serial | Direct service connection |
+| Wearable Sensor | BLE | Low power |
+| Mobile Sensor | BLE | Wireless local access |
+| Factory Dashboard | Wi-Fi | Network integration |
+| Multiple Sensor Nodes | Wi-Fi | Centralized monitoring |
+
+Browser สามารถสื่อสารกับ Device บนเครือข่าย
+ผ่าน HTTP หรือ WebSocket ได้เมื่อ Device
+มีบริการและการตั้งค่าความปลอดภัยที่รองรับ
+
+ต่างจาก Web Serial ที่เปิด Serial Port
+ผ่าน Interface ที่ Browser จัดเตรียมให้
+
+Source:
+
+[Lesson 06 - Choosing the Channel](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/06-choosing-the-channel.md)
+
+---
+
+### 2.10 Lesson 07: Cooperation Design
+
+#### 2.10.1 Capability-Based Design
+
+การออกแบบ Application ควรเริ่มจาก
+การพิจารณาความสามารถที่ Device เปิดให้ใช้งาน
+
+ตัวอย่าง Capability ได้แก่
+
+| Capability | Example |
+|---|---|
+| Sensor | Temperature, Motion, Audio Level |
+| Actuator | LED, Buzzer, Motor |
+| Device State | Battery, Connection, LED Color |
+| Event | Button Press, Touch, Fault |
+
+#### 2.10.2 Telemetry, Command and Event
+
+| Message Type | Direction | Example |
+|---|---|---|
+| Telemetry | Device to App | Audio level |
+| Command | App to Device | Set LED color |
+| Event | Device to App | Button pressed |
+
+```mermaid
+flowchart LR
+    A["Device"]
+    B["Application"]
+
+    A -->|Telemetry| B
+    A -->|Event| B
+    B -->|Command| A
+```
+
+Telemetry ใช้รายงานค่าที่ตรวจวัดหรือสถานะ
+ตามช่วงเวลาหรือเมื่อข้อมูลเปลี่ยนแปลง
+
+Event ใช้รายงานเหตุการณ์ที่เกิดขึ้น
+ในช่วงเวลาใดเวลาหนึ่ง
+
+Command ใช้ระบุสิ่งที่ Application
+ต้องการให้ Device ดำเนินการ
+
+#### 2.10.3 Example Message Design
+
+ตัวอย่างเสริมของโครงสร้างข้อมูลระดับ Application
+
+Telemetry:
+
+```json
+{
+    "type": "telemetry",
+    "audioLevel": 65,
+    "battery": 85
+}
+```
+
+Command:
+
+```json
+{
+    "type": "command",
+    "action": "setLEDColor",
+    "color": "#00ff00"
+}
+```
+
+Event:
+
+```json
+{
+    "type": "event",
+    "name": "buttonPressed"
+}
+```
+
+ข้อความ JSON เหล่านี้เป็นตัวอย่างเชิงแนวคิด
+ไม่ใช่รูปแบบข้อมูลบนสายของบอร์ดผู้สอน
+
+#### 2.10.4 Polling versus Event-Driven
+
+Polling เป็นการให้ Application ขอข้อมูล
+จากอุปกรณ์ตามช่วงเวลาที่กำหนด
+
+Event-Driven เป็นการรับข้อมูลเมื่อ Device
+ส่งข้อมูลหรือแจ้งเหตุการณ์เข้ามา
+
+```mermaid
+sequenceDiagram
+    participant A as Application
+    participant D as Device
+
+    Note over A,D: Polling
+
+    A->>D: Request value
+    D-->>A: Value
+    A->>D: Request value
+    D-->>A: Value
+
+    Note over A,D: Event-driven
+
+    A->>D: Subscribe
+    D-->>A: New telemetry
+    D-->>A: Device event
+```
+
+Event-Driven สามารถลดการส่งคำขอที่ไม่จำเป็น
+เมื่อ Device รองรับกลไกดังกล่าว
+
+#### 2.10.5 Division of Responsibilities
+
+| Task | Device | Application / Service |
+|---|---|---|
+| Read hardware sensors | Yes | Receive data |
+| Time-critical control | Yes | Send setpoint |
+| Immediate safety handling | Local design | Monitoring |
+| Data visualization | Optional | Yes |
+| Long-term history | Limited | Yes |
+| Complex analytics | Where appropriate | Yes |
+| User interaction | Limited UI | Yes |
+
+Device ควรสามารถจัดการหน้าที่สำคัญของตนเองได้
+แม้ Application จะไม่สามารถเชื่อมต่อได้
+
+#### 2.10.6 Resource Management
+
+| Resource | Design Consideration |
+|---|---|
+| Memory | จำกัดขนาด Message และ Buffer |
+| Bandwidth | เลือกอัตราการส่งข้อมูลที่เหมาะสม |
+| Power | ลดการสื่อสารที่ไม่จำเป็น |
+| Compute | แบ่งงานตามความสามารถของแต่ละฝั่ง |
+
+ตัวอย่างอัตราการส่งข้อมูลที่เสนอเพื่อการเรียนรู้
+
+| Telemetry | Proposed Interval |
+|---|---:|
+| Battery Level | 10 seconds |
+| Temperature | 1 second |
+| Audio Level | 100 milliseconds |
+| Touch Event | On occurrence |
+
+ค่าที่กำหนดเป็นตัวอย่างสำหรับการออกแบบ
+ยังไม่ได้วัดจากอุปกรณ์จริง
+
+Source:
+
+[Lesson 07 - Cooperation Design](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/07-cooperation-design.md)
+
+---
+
+### 2.11 Device Shadow and State Synchronization
+
+Device Shadow คือข้อมูลที่ Application
+เก็บไว้เพื่อแสดงสถานะของ Device
+ตามข้อมูลล่าสุดที่ได้รับการยืนยัน
+
+สถานะใน Application ไม่จำเป็นต้องตรงกับ
+สถานะจริงเสมอไป โดยเฉพาะเมื่อการเชื่อมต่อขาดหาย
+
+```mermaid
+sequenceDiagram
+    participant A as Application
+    participant D as Device
+
+    D-->>A: LED state = OFF
+
+    A->>D: Set LED ON
+    D->>D: Apply command
+    D-->>A: Confirm LED ON
+
+    Note over A,D: Connection lost
+
+    Note over A: Mark state as stale
+
+    A->>D: Reconnect
+    A->>D: Request current state
+    D-->>A: Current LED state
+```
+
+ตัวอย่างเสริมของ TypeScript Interface
+
+```typescript
+interface DeviceShadow {
+    connected: boolean;
+    stale: boolean;
+    ledColor: string | null;
+    audioLevel: number | null;
+}
+
+const shadow: DeviceShadow = {
+    connected: false,
+    stale: true,
+    ledColor: null,
+    audioLevel: null
+};
+```
+
+| Connection State | Data Interpretation |
+|---|---|
+| Connected | ใช้ข้อมูลล่าสุดที่ได้รับ |
+| Disconnected | ระบุข้อมูลเดิมว่า Stale |
+| Reconnecting | รอตรวจสอบข้อมูลใหม่ |
+| No initial data | Unknown |
+
+Application ไม่ควรแสดงว่าคำสั่งสำเร็จ
+เพียงเพราะส่งข้อมูลออกไปได้
+
+ต้องพิจารณาข้อมูลตอบกลับหรือ Telemetry
+ตาม Protocol ที่ Device รองรับ
+
+---
+
+### 2.12 Lesson 08: Anatomy of Monitor and Control App
+
+#### 2.12.1 Application Components
+
+องค์ประกอบหลักตามแนวทางของผู้สอน ได้แก่
+
+- Transport
+- Connection Manager
+- Telemetry Binding
+- Command Dispatcher
+
+องค์ประกอบเหล่านี้ทำงานร่วมกับ UI
+และ Application State
+
+```mermaid
+flowchart TD
+    A["User Interface and App State"]
+
+    A <--> B["Telemetry Binding"]
+    A <--> C["Command Dispatcher"]
+
+    B <--> D["Connection Manager"]
+    C <--> D
+
+    D <--> E["Transport"]
+
+    E <--> F["Physical Device"]
+```
+
+#### 2.12.2 Responsibilities
+
+| Component | Responsibility |
+|---|---|
+| Transport | รับส่งข้อมูลผ่านช่องทางที่เลือก |
+| Connection Manager | จัดการการเชื่อมต่อและการหลุด |
+| Telemetry Binding | แปลงข้อมูลที่ได้รับเป็น Application State |
+| Command Dispatcher | จัดการคำสั่ง ลำดับ และ Timeout |
+| UI | แสดงสถานะและรับคำสั่งผู้ใช้ |
+| Device Shadow | เก็บสถานะล่าสุดของ Device |
+
+#### 2.12.3 Connection Management
+
+```mermaid
+stateDiagram-v2
+    [*] --> Disconnected
+
+    Disconnected --> Connecting
+    Connecting --> Connected
+    Connecting --> Error
+
+    Connected --> Disconnected
+    Connected --> Reconnecting: Connection lost
+
+    Reconnecting --> Connected: Reconnect success
+    Reconnecting --> Disconnected: Reconnect cancelled
+
+    Error --> Disconnected
+```
+
+เมื่อเชื่อมต่อใหม่ควรตรวจสอบสถานะ Device
+อีกครั้งก่อนแสดงข้อมูลเดิมว่าเป็นข้อมูลปัจจุบัน
+
+#### 2.12.4 Transport Abstraction
+
+Transport Abstraction ช่วยแยก Application Logic
+ออกจากรายละเอียดของช่องทางสื่อสาร
+
+```mermaid
+flowchart TD
+    A["Monitor and Control UI"]
+    A --> B["Application Logic"]
+    B --> C["Transport Interface"]
+
+    C --> D["Serial Transport"]
+    C --> E["BLE Transport"]
+    C --> F["Network Transport"]
+    C --> G["Mock Transport"]
+
+    D --> H["Physical Device"]
+    E --> H
+    F --> H
+    G --> I["Simulated Device"]
+```
+
+ตัวอย่างเสริมของ Interface
+
+```typescript
+interface Telemetry {
+    ledColor: string;
+    audioLevel: number;
+}
+
+interface DeviceCommand {
+    action: "setLEDColor";
+    color: string;
+}
+
+interface Transport {
+    connect(): Promise<void>;
+
+    disconnect(): Promise<void>;
+
+    send(
+        command: DeviceCommand
+    ): Promise<void>;
+
+    subscribe(
+        handler: (data: Telemetry) => void
+    ): () => void;
+}
+```
+
+ตัวอย่างนี้เป็นข้อเสนอเชิงสถาปัตยกรรม
+ไม่ใช่ Interface ของ SDK ผู้สอน
+
+แต่ละ Transport ต้อง Implement
+การรับส่งข้อมูลตาม Protocol ที่รองรับจริง
+
+#### 2.12.5 Local State versus Device Shadow
+
+| State Type | Example |
+|---|---|
+| Local State | Theme, UI selection, chart filter |
+| Requested State | สี LED ที่ผู้ใช้ต้องการส่ง |
+| Device Shadow | สี LED ที่อุปกรณ์ยืนยัน |
+| Connection State | Connected or disconnected |
+
+การแยก Requested State ออกจาก Device Shadow
+ช่วยป้องกันการแสดงสถานะที่ยังไม่ได้รับการยืนยัน
+
+Source:
+
+[Lesson 08 - App Anatomy](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/08-app-anatomy.md)
+
+---
+
+### 2.13 Lesson 09: Beyond One Device
+
+#### 2.13.1 Point-to-Point Architecture
+
+การเชื่อมต่อแบบตรงระหว่าง Application
+กับ Device เหมาะสำหรับการทดลอง
+และงานที่มีผู้ใช้เพียงรายเดียว
+
+```mermaid
+flowchart LR
+    A["Web Application"]
+    A <--> B["Serial or BLE"]
+    B <--> C["Device"]
+```
+
+ข้อจำกัดของสถาปัตยกรรมแบบตรง
+ในการใช้งานทั่วไป ได้แก่ การแบ่งปันข้อมูล
+ให้หลาย Application และการจัดเก็บข้อมูลต่อเนื่อง
+เมื่อผู้ใช้งานปิดเว็บ
+
+#### 2.13.2 Gateway Architecture
+
+Gateway หรือ Central Service
+ทำหน้าที่รับข้อมูลจาก Device
+และกระจายข้อมูลให้ Application หลายตัว
+
+```mermaid
+flowchart TD
+    A["Device 01"]
+    B["Device 02"]
+    C["Device 03"]
+
+    A <--> D["Gateway"]
+    B <--> D
+    C <--> D
+
+    D <--> E["Database"]
+    D <--> F["Web Application"]
+    D <--> G["Mobile Application"]
+    D <--> H["Analytics Service"]
+```
+
+#### 2.13.3 Gateway Responsibilities
+
+| Responsibility | Description |
+|---|---|
+| Connection Ownership | จัดการการเชื่อมต่อ Device |
+| Fan-out | กระจายข้อมูลให้ผู้รับหลายราย |
+| Protocol Bridge | แปลงรูปแบบการสื่อสาร |
+| History | จัดเก็บข้อมูลต่อเนื่อง |
+| Access Control | ตรวจสอบสิทธิ์การดูและควบคุม |
+| Remote Access | เปิดช่องทางผ่านเครือข่าย |
+
+#### 2.13.4 MQTT-Based Architecture
+
+ตัวอย่างเพิ่มเติมของระบบ IoT ที่ใช้ MQTT
+
+```mermaid
+flowchart LR
+    A["ESP32 Sensor Node"]
+    B["ESP32 Controller"]
+
+    A <-->|MQTT| C["MQTT Broker"]
+    B <-->|MQTT| C
+
+    C <-->|WebSocket| D["Web Dashboard"]
+    C --> E["Data Collection Service"]
+    E --> F["Database"]
+```
+
+MQTT Broker ทำหน้าที่จัดการการส่งข้อความ
+แบบ Publish และ Subscribe
+
+หากต้องการจัดเก็บประวัติข้อมูลระยะยาว
+ควรเพิ่ม Data Collection Service และ Database
+ตามความเหมาะสม
+
+#### 2.13.5 Advantages and Limitations
+
+| Advantages | Limitations |
+|---|---|
+| Multiple viewers | Additional infrastructure |
+| Centralized data | Additional maintenance |
+| Remote access | Network dependency |
+| Historical records | Storage requirements |
+| Access control | Security configuration |
+| Device abstraction | Additional latency |
+
+การมี Gateway เพิ่มขึ้นทำให้ต้องพิจารณา
+ความพร้อมใช้งานและความปลอดภัยของบริการกลาง
+
+Source:
+
+[Lesson 09 - Beyond One Device](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/09-beyond-one-device.md)
+
+---
+
+### 2.14 Lesson 10: First App - LED and Audio Level
+
+#### 2.14.1 Application Concept
+
+บทเรียนนี้เสนอแนวคิด Application
+ที่สามารถส่งคำสั่งเปลี่ยนสี LED
+และรับข้อมูลระดับเสียงจาก Device
+
+Application จึงมีการสื่อสารสองทิศทาง
+
+| Feature | Direction |
+|---|---|
+| LED Color Control | Application to Device |
+| Audio Level Monitoring | Device to Application |
+
+```mermaid
+flowchart TD
+    A["User Interface"]
+
+    A --> B["LED Color Picker"]
+    A --> C["Audio Level Meter"]
+    A --> D["Connection Status"]
+
+    B --> E["Command Dispatcher"]
+    E --> F["Transport"]
+    F --> G["Device LED"]
+
+    H["Device Microphone"]
+    H --> I["Device Audio Processing"]
+    I --> F
+
+    F --> J["Telemetry Binding"]
+    J --> C
+```
+
+#### 2.14.2 LED Command Path
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant A as Application
+    participant T as Transport
+    participant D as Device
+
+    U->>A: Select color
+    U->>A: Commit selection
+    A->>T: Send LED command
+    T->>D: Deliver command
+    D->>D: Apply LED color
+    D-->>T: State update if supported
+    T-->>A: Update confirmed state
+```
+
+ควรจำกัดการส่งคำสั่งซ้ำ
+โดยเฉพาะเมื่อใช้ Color Picker
+ที่อาจสร้าง Input Event จำนวนมาก
+
+#### 2.14.3 Audio Telemetry Path
+
+Device ทำหน้าที่รับสัญญาณเสียง
+และประมวลผลเป็นค่าระดับเสียง
+
+Application รับค่าที่ประมวลผลแล้ว
+เพื่อนำมาแสดงบน Audio Meter
+
+```mermaid
+flowchart LR
+    A["Microphone"]
+    A --> B["Audio Processing"]
+    B --> C["Audio Level"]
+    C --> D["Telemetry"]
+    D --> E["Web Application"]
+    E --> F["Level Meter"]
+```
+
+ระดับเสียงแบบ 0–100 ในตัวอย่าง
+เป็นค่าที่ผ่านการ Normalize
+
+ไม่ควรตีความว่าเป็นค่าเดซิเบล
+หากไม่ได้กำหนด Reference และ Calibration
+
+#### 2.14.4 Conceptual Application Interface
+
+ตัวอย่าง Pseudo-API สำหรับอธิบายแนวคิด
+โดยไม่ใช่ SDK จริง
+
+```typescript
+// Conceptual example only.
+// This is not an executable device SDK.
+
+device.command.send(
+    "led.setColor",
+    "#00ff00"
+);
+
+device.telemetry.subscribe(
+    "audio.level",
+    (level: number) => {
+        console.log(level);
+    }
+);
+```
+
+ตามเอกสารผู้สอน ตัวอย่างลักษณะนี้
+ใช้แสดงรูปแบบการเรียกใช้งานระดับ Application
+
+ยังต้องมี Library และ Protocol Implementation
+ที่ตรงกับ Device ก่อนนำไปเชื่อมต่อจริง
+
+#### 2.14.5 Proposed Supplementary Laboratory
+
+สำหรับการเตรียมความพร้อมก่อนใช้งานฮาร์ดแวร์
+สามารถสร้าง Application แบบจำลองด้วย TypeScript
+
+องค์ประกอบที่เสนอ ได้แก่
+
+| Component | Function |
+|---|---|
+| Connect | โหลดสถานะของ Mock Device |
+| Disconnect | ยุติการเชื่อมต่อจำลอง |
+| Color Picker | เลือกสีที่ต้องการ |
+| Apply Color | ส่งคำสั่งจำลอง |
+| Confirmed LED | แสดงสีที่ Mock Device ยืนยัน |
+| Audio Slider | จำลองค่าระดับเสียงจาก Device |
+| Audio Meter | แสดง Telemetry |
+| JSON Output | แสดง Device Shadow |
+| API Support | ตรวจสอบ Browser Hardware APIs |
+
+โปรแกรมนี้ใช้ฝึกการแบ่ง Command Path
+ออกจาก Telemetry Path
+
+ยังไม่ถือเป็นการควบคุม LED
+หรืออ่านไมโครโฟนบน ESP32-S3 จริง
+
+Source:
+
+[Lesson 10 - First App LED and Audio](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/10-first-app-led-and-audio.md)
+
+---
+
+### 2.15 Lesson 11: Development Toolchain
+
+#### 2.15.1 Node.js, npm, Vite and TypeScript
+
+| Tool | Responsibility |
+|---|---|
+| Node.js | JavaScript Runtime for development tools |
+| npm | Dependency and package management |
+| Vite | Development server and production build |
+| Vite+ | Integrated development toolchain |
+| TypeScript | Static type checking |
+| VS Code | Source code editing |
+| Chrome | Browser execution and debugging |
+| Git | Version control |
+
+ผู้สอนกล่าวถึง Vite+ ซึ่งรวมเครื่องมือ
+สำหรับพัฒนา Build และตรวจสอบโปรแกรม
+
+คำสั่งสร้างโปรเจกต์ตัวอย่างในเอกสาร
+ใช้ npm create vite@latest
+
+ดังนั้นกิจกรรมเสริมครั้งนี้จะใช้
+Vite และ Vanilla TypeScript ตามแนวทางดังกล่าว
+
+ไม่ได้อ้างว่าได้ติดตั้งชุด Vite+ ทั้งระบบแล้ว
+
+#### 2.15.2 Development Workflow
+
+```mermaid
+flowchart LR
+    A["Source Code"]
+    A --> B["Vite Dev Server"]
+    B --> C["Browser"]
+    C --> D["Manual Testing"]
+
+    A --> E["Type Checking"]
+    E --> F["Production Build"]
+    F --> G["dist Directory"]
+```
+
+#### 2.15.3 Environment Verification
+
+```powershell
+node --version
+npm --version
+git --version
+code --version
+```
+
+ผลการตรวจสอบเวอร์ชันจริง
+จะบันทึกใน Laboratory Record
+
+#### 2.15.4 Project Creation
+
+ตัวอย่างคำสั่งสร้าง Vite Project
+โดยเลือก Vanilla TypeScript
+
+```powershell
+npm create vite@latest monitor-control -- --template vanilla-ts
+
+cd monitor-control
+
+npm install
+
+npm run dev
+```
+
+หลังเริ่ม Development Server
+ให้เปิด Local URL ที่แสดงใน Terminal
+
+#### 2.15.5 Development and Production Commands
+
+| Command | Purpose |
+|---|---|
+| npm install | Install project dependencies |
+| npm run dev | Start development server |
+| npm run build | Build application |
+| npm run preview | Preview production build |
+
+ใน Template ที่กำหนด Build Script ให้เรียก
+TypeScript Compiler ร่วมด้วย
+คำสั่ง npm run build จะตรวจสอบ TypeScript
+ก่อนเข้าสู่กระบวนการ Build
+
+ควรตรวจสอบ Script จริงใน package.json
+
+Source:
+
+[Lesson 11 - Toolchain Setup](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/11-toolchain-setup.md)
+
+---
+
+### 2.16 TypeScript Fundamentals
+
+#### 2.16.1 Basic Types
+
+```typescript
+let deviceName: string = "ESP32-S3";
+
+let audioLevel: number = 65;
+
+let connected: boolean = false;
+
+let samples: number[] = [
+    20, 35, 45, 65
+];
+```
+
+| Type | Example |
+|---|---|
+| string | Device name |
+| number | Audio level |
+| boolean | Connection status |
+| array | Historical samples |
+| object | Device information |
+| null | Unknown state |
+
+#### 2.16.2 Interface
+
+```typescript
+interface Telemetry {
+    audioLevel: number;
+    ledColor: string;
+}
+
+const telemetry: Telemetry = {
+    audioLevel: 65,
+    ledColor: "#00ff00"
+};
+```
+
+#### 2.16.3 Union Type
+
+```typescript
+type ConnectionState =
+    | "disconnected"
+    | "connecting"
+    | "connected"
+    | "error";
+
+let connection: ConnectionState =
+    "disconnected";
+```
+
+Union Type ช่วยจำกัดค่าที่อนุญาต
+ให้เป็นไปตามสถานะที่ออกแบบไว้
+
+#### 2.16.4 Async and Await
+
+การเชื่อมต่อ Device และ Network
+มักเป็นการทำงานแบบ Asynchronous
+
+```typescript
+async function getDeviceState() {
+    const response =
+        await fetch("./device.json");
+
+    if (!response.ok) {
+        throw new Error("Cannot load state");
+    }
+
+    return await response.json();
+}
+```
+
+ตัวอย่างนี้ต้องมีไฟล์ device.json
+ที่ Web Server สามารถให้บริการได้
+
+#### 2.16.5 Runtime Validation
+
+TypeScript ตรวจสอบชนิดข้อมูลระหว่างการพัฒนา
+แต่ข้อมูลจากภายนอกต้องตรวจสอบขณะ Runtime
+
+```typescript
+function isAudioLevel(
+    value: unknown
+): value is number {
+    return (
+        typeof value === "number" &&
+        Number.isFinite(value) &&
+        value >= 0 &&
+        value <= 100
+    );
+}
+
+console.log(isAudioLevel(65));
+console.log(isAudioLevel(120));
+console.log(isAudioLevel("65"));
+```
+
+Expected output:
+
+```text
+true
+false
+false
+```
+
+---
+
+### 2.17 DOM and Event-Driven Programming
+
+DOM ย่อมาจาก Document Object Model
+
+JavaScript และ TypeScript สามารถใช้ DOM
+เพื่อเข้าถึงและปรับปรุงองค์ประกอบบนหน้าเว็บ
+
+ตัวอย่าง HTML
+
+```html
+<button id="connectButton">
+    Connect
+</button>
+
+<p id="status">
+    Disconnected
+</p>
+```
+
+ตัวอย่าง TypeScript
+
+```typescript
+const button =
+    document.querySelector<HTMLButtonElement>(
+        "#connectButton"
+    );
+
+const status =
+    document.querySelector<HTMLElement>(
+        "#status"
+    );
+
+button?.addEventListener(
+    "click",
+    () => {
+        if (status) {
+            status.textContent =
+                "Connect requested";
+        }
+    }
+);
+```
+
+```mermaid
+flowchart LR
+    A["User Action"]
+    A --> B["DOM Event"]
+    B --> C["Event Handler"]
+    C --> D["Application Logic"]
+    D --> E["State Update"]
+    E --> F["UI Rendering"]
+```
+
+การใช้ Event Handler ช่วยให้ Application
+ตอบสนองเมื่อเกิดเหตุการณ์ที่เกี่ยวข้อง
+
+ข้อความ Connect requested หมายถึง
+ผู้ใช้ขอเริ่มการเชื่อมต่อ
+ไม่ได้ยืนยันว่าเชื่อมต่อ Device สำเร็จแล้ว
+
+---
+
+### 2.18 Browser Capability Verification
+
+ก่อนเชื่อมต่ออุปกรณ์ควรตรวจสอบ
+ความพร้อมของ Secure Context และ API
+
+```javascript
+const capabilities = {
+    secureContext: window.isSecureContext,
+    serial: "serial" in navigator,
+    bluetooth: "bluetooth" in navigator,
+    usb: "usb" in navigator,
+    hid: "hid" in navigator
+};
+
+console.table(capabilities);
+```
+
+| Verification | Interpretation |
+|---|---|
+| Secure Context = true | Context ผ่านเงื่อนไขพื้นฐาน |
+| Serial = true | ตรวจพบ Web Serial API |
+| Bluetooth = true | ตรวจพบ Web Bluetooth API |
+| API = false | ไม่สามารถใช้ API ใน Context นี้ |
+| Device selected | ผู้ใช้เลือก Device สำเร็จ |
+| Device connected | เชื่อมต่อและผ่านการตรวจสอบ |
+
+ต้องแยก API Support, Permission,
+Connection และ Data Communication
+ออกจากกันในการรายงานผล
+
+---
+
+### 2.19 Application to Digital Twin
+
+Application ที่สื่อสารกับอุปกรณ์จริง
+สามารถใช้เป็นส่วนหนึ่งของ Digital Twin
+สำหรับการตรวจสอบและควบคุมระบบ
+
+```mermaid
+flowchart LR
+    subgraph P["Physical System"]
+        A["Sensor"]
+        B["ESP32-S3"]
+        C["LED and Actuator"]
+
+        A --> B
+        B --> C
+    end
+
+    subgraph D["Digital System"]
+        E["Transport"]
+        F["Device Shadow"]
+        G["Dashboard"]
+        H["Control Panel"]
+
+        E --> F
+        F --> G
+        H --> E
+    end
+
+    B -->|Telemetry| E
+    E -->|Command| B
+```
+
+องค์ประกอบสำคัญในการออกแบบ ได้แก่
+
+- การรับข้อมูลจาก Device จริง
+- การตรวจสอบความถูกต้องของข้อมูล
+- การจัดการสถานะล่าสุด
+- การส่งคำสั่งควบคุม
+- การยืนยันผลการดำเนินงาน
+- การจัดการข้อมูล Stale
+- การตรวจสอบการเชื่อมต่อ
+
+การสร้างหน้าจอจำลองที่ยังไม่มีการเชื่อมโยง
+กับอุปกรณ์จริงควรระบุว่าเป็น Simulation
+
+---
+
+### 2.20 Application to Teaching and Learning
+
+องค์ความรู้จาก Week 02 สามารถนำไปใช้
+ออกแบบกิจกรรมการเรียนรู้ด้านอิเล็กทรอนิกส์
+เมคาทรอนิกส์ IoT และระบบอัตโนมัติ
+
+| Learning Activity | Expected Learning Outcome |
+|---|---|
+| Browser API Detection | เข้าใจข้อจำกัดของ Browser |
+| Serial Framing | เข้าใจการประกอบ Message |
+| BLE GATT | เข้าใจโครงสร้างข้อมูล BLE |
+| Channel Selection | เลือกช่องทางสื่อสารตามงาน |
+| Mock Device | เข้าใจ Application Logic |
+| Device Shadow | เข้าใจการจัดการสถานะ |
+| Vite Laboratory | ใช้ Development Toolchain |
+| Monitor and Control | ออกแบบระบบรับส่งข้อมูล |
+| Gateway Design | เข้าใจระบบหลายอุปกรณ์ |
+
+#### Proposed Learning Project
+
+Smart Device Monitor and Control
+
+ให้นักศึกษาออกแบบ Application
+สำหรับตรวจสอบและควบคุมอุปกรณ์
+
+ข้อกำหนดเบื้องต้นที่เสนอ
+
+- แสดงสถานะการเชื่อมต่อ
+- แสดงข้อมูลเซนเซอร์อย่างน้อยหนึ่งประเภท
+- มีส่วนส่งคำสั่งควบคุมอุปกรณ์
+- แสดงข้อมูลล่าสุดที่ได้รับการยืนยัน
+- จัดการกรณีการเชื่อมต่อขาดหาย
+- จัดเก็บและนำเสนอ Source Code ผ่าน GitHub
+
+```mermaid
+flowchart TD
+    A["Analyze device capabilities"]
+    A --> B["Choose communication channel"]
+    B --> C["Design application architecture"]
+    C --> D["Develop mock application"]
+    D --> E["Test application functions"]
+    E --> F["Integrate physical device"]
+    F --> G["Test communication"]
+    G --> H["Document and reflect"]
+```
+
+กิจกรรมดังกล่าวเป็นแนวทางเสนอสำหรับการสอน
+ยังไม่ได้ทดลองใช้หรือประเมินผลกับนักศึกษาจริง
+
+---
+
+### 2.21 Week 02 Laboratory Plan
+
+| Lab | Activity | Status |
+|---|---|---|
+| 02A | Verify development tools | PASS |
+| 02B | Create Vite TypeScript project | PASS |
+| 02C | Browser capability detection | PASS (5/5) |
+| 02D | LED and audio level simulation | PASS |
+| 02E | Serial port permission | PASS |
+| 02E | BLE device picker | Pending |
+| 02F | TypeScript type checking | PASS |
+| 02F | Production build | PASS |
+| 02F | Production preview | PASS |
+
+**Defined Functional and Build Tests: PASS (12/12)**
+
+รายละเอียดผลการทดลองจริงแสดงในหัวข้อ
+2.22 Laboratory Record
+
+
+#### Laboratory Project
+
+Project name: monitor-control
+
+Planned directory:
+
+```text
+nd02-mini-project-01/
+├── README.md
+└── labs/
+    ├── week01/
+    │   └── index.html
+    └── week02/
+        └── monitor-control/
+            ├── index.html
+            ├── package.json
+            ├── package-lock.json
+            ├── public/
+            │   └── device.json
+            └── src/
+                ├── main.ts
+                └── style.css
+```
+
+ไฟล์และโฟลเดอร์อื่นที่สร้างจาก Vite Template
+อาจแตกต่างกันตามเวอร์ชันที่ติดตั้งจริง
+
+Source Code และผลการทดลอง
+จะเพิ่มเติมหลังจากสร้างโปรเจกต์แล้ว
+
+---
+### 2.22 Laboratory Record
+
+#### 2.22.1 Experimental Overview
+
+**Experiment:** Monitor and Control Application
+with Vite and TypeScript
+
+**Date:** 9 December 2026
+
+**Project:** ND02 Mini-Project #1
+
+**Experiment Type:** Software Simulation and
+Browser Hardware API Permission Verification
+
+การทดลองครั้งนี้มีวัตถุประสงค์เพื่อศึกษา
+การพัฒนา Web Application สำหรับตรวจสอบข้อมูล
+และควบคุมอุปกรณ์ โดยใช้ TypeScript และ Vite
+
+โปรแกรมใช้ Mock Device เพื่อจำลองการทำงาน
+ของอุปกรณ์ที่สามารถรับคำสั่งเปลี่ยนสี LED
+และส่งข้อมูลระดับเสียงกลับมายัง Application
+
+นอกจากนี้ยังทดลองตรวจสอบความสามารถของ
+Browser Hardware APIs และขอสิทธิ์เข้าถึง
+Serial Port ผ่าน Web Serial API
+
+กิจกรรมนี้เป็นการทดลองเพิ่มเติมที่ออกแบบขึ้น
+ให้สอดคล้องกับเนื้อหา Week 02 ของผู้สอน
+ไม่ใช่ SDK หรือ Protocol ต้นฉบับของบอร์ด ES3C28P
+
+#### 2.22.2 Experimental Objectives
+
+- ตรวจสอบความพร้อมของ Development Environment
+- สร้าง Web Application ด้วย Vite และ TypeScript
+- ศึกษาการปรับปรุงหน้าเว็บระหว่างการพัฒนา
+- ตรวจสอบความสามารถของ Browser Hardware APIs
+- ศึกษาการจัดการ Connection State
+- แยก Requested State และ Confirmed Device State
+- ทดลองส่งคำสั่งควบคุม LED แบบจำลอง
+- ทดลองแสดงข้อมูล Audio Level
+- ศึกษาการจัดการ Device Shadow
+- ทดลองจัดการสถานะเมื่อการเชื่อมต่อขาดหาย
+- ตรวจสอบชนิดข้อมูลด้วย TypeScript
+- สร้างและทดลอง Production Application
+
+#### 2.22.3 Development Environment
+
+| Component | Actual Version / Result |
+|---|---|
+| Operating System | Windows |
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Git | 2.55.0.windows.3 |
+| Visual Studio Code | 1.149.0 (x64) |
+| Python | 3.11.9 |
+| TypeScript | 7.0.2 |
+| Vite | 8.4.2 |
+| Project | monitor-control@0.0.0 |
+| Project Template | Vanilla TypeScript |
+| Version Control | Git and GitHub Desktop |
+| Development Environment | PASS |
+
+ตรวจสอบเครื่องมือด้วยคำสั่ง
+
+```powershell
+node --version
+npm --version
+git --version
+code --version
+py -3.11 --version
+```
+
+ผลการตรวจสอบจริง
+
+```text
+Node.js: v26.13.0
+npm: 11.6.4
+Git: 2.55.0.windows.3
+VS Code: 1.149.0 (x64)
+Python: 3.11.9
+```
+
+ตรวจสอบตำแหน่งเครื่องมือด้วยคำสั่ง
+
+```powershell
+where.exe node
+where.exe npm
+```
+
+พบ Node.js ทั้งจากการติดตั้งปกติ
+และเครื่องมือที่มากับ Vite+
+
+สามารถใช้เครื่องมือที่ติดตั้งอยู่เดิมได้สำเร็จ
+จึงไม่จำเป็นต้องติดตั้ง Development Environment ซ้ำ
+
+#### 2.22.4 Project Structure
+
+โครงสร้างไฟล์หลักของโปรเจกต์ที่ใช้ในการทดลอง
+
+```text
+nd02-mini-project-01/
+├── README.md
+└── labs/
+    ├── week01/
+    │   └── index.html
+    └── week02/
+        └── monitor-control/
+            ├── public/
+            │   └── device.json
+            ├── src/
+            │   ├── main.ts
+            │   └── style.css
+            ├── index.html
+            ├── package.json
+            ├── package-lock.json
+            ├── tsconfig.json
+            ├── node_modules/
+            └── dist/
+```
+
+แผนผังนี้แสดงไฟล์และโฟลเดอร์หลัก
+โดยไม่ได้แสดงไฟล์จาก Vite Template ทั้งหมด
+
+โฟลเดอร์ node_modules และ dist เป็นทรัพยากร
+ที่สามารถสร้างใหม่ได้จาก Dependency และ Source Code
+จึงไม่จำเป็นต้อง Commit ลง GitHub Repository
+
+#### 2.22.5 Source Code
+
+| File | Responsibility |
+|---|---|
+| main.ts | Application logic and event handling |
+| style.css | User interface design |
+| device.json | Initial mock telemetry |
+| index.html | Web application entry point |
+| package.json | Dependencies and scripts |
+| package-lock.json | Dependency version locking |
+| tsconfig.json | TypeScript configuration |
+
+Source Code:
+
+- [Application Logic](labs/week02/monitor-control/src/main.ts)
+- [Application Styles](labs/week02/monitor-control/src/style.css)
+- [Mock Device Data](labs/week02/monitor-control/public/device.json)
+- [HTML Entry Point](labs/week02/monitor-control/index.html)
+- [Project Configuration](labs/week02/monitor-control/package.json)
+
+#### 2.22.6 Application Architecture
+
+```mermaid
+flowchart TD
+    A["User Interface"]
+
+    A --> B["Connection Controls"]
+    A --> C["LED Color Picker"]
+    A --> D["Audio Level Slider"]
+    A --> E["Hardware API Detection"]
+
+    B --> F["Connection State"]
+    C --> G["Command Dispatcher"]
+    D --> H["Simulated Telemetry"]
+
+    G --> I["Mock Transport"]
+    H --> I
+
+    I --> J["Mock Device State"]
+    J --> K["Telemetry Binding"]
+
+    F --> L["Device Shadow"]
+    K --> L
+
+    L --> M["Confirmed LED Color"]
+    L --> N["Audio Meter"]
+    L --> O["JSON Output"]
+
+    E --> P["Serial Port Picker"]
+    E --> Q["BLE Device Picker"]
+
+    P --> R["Permission Verification"]
+    Q --> R
+```
+
+Application แบ่งหน้าที่การทำงานออกเป็น
+ส่วนติดต่อผู้ใช้ การจัดการคำสั่ง
+การเชื่อมต่อ และการปรับปรุง Device Shadow
+
+Mock Transport ทำหน้าที่จำลอง Device
+และส่งสถานะกลับมายัง Application
+
+ส่วน Web Serial Picker และ BLE Picker
+เป็นส่วนทดลองการขอสิทธิ์เข้าถึงอุปกรณ์
+แยกจาก Mock Transport
+
+#### 2.22.7 Initial Mock Device Configuration
+
+ไฟล์ public/device.json ใช้กำหนดข้อมูลเริ่มต้น
+สำหรับ Mock Device
+
+```json
+{
+    "ledColor": "#475569",
+    "audioLevel": 20
+}
+```
+
+| Parameter | Initial Value |
+|---|---|
+| Transport | Mock |
+| LED Color | #475569 |
+| Audio Level | 20% |
+| Audio Range | 0–100 |
+| Connection State | Disconnected |
+| Device Shadow | Unknown before connection |
+| Physical Hardware | Not connected by application |
+
+Audio Level ในการทดลองเป็นข้อมูลจำลอง
+ที่กำหนดให้อยู่ในช่วง 0–100
+ไม่ใช่ค่าความดังเสียงในหน่วยเดซิเบล
+
+#### 2.22.8 TypeScript Data Model
+
+โปรแกรมใช้ Interface สำหรับกำหนดโครงสร้างข้อมูล
+ที่รับจาก Mock Device
+
+```typescript
+interface Telemetry {
+    ledColor: string;
+    audioLevel: number;
+}
+```
+
+กำหนดสถานะการเชื่อมต่อด้วย Union Type
+
+```typescript
+type ConnectionStatus =
+    | "disconnected"
+    | "connecting"
+    | "connected"
+    | "error";
+```
+
+กำหนดโครงสร้าง Device Shadow
+
+```typescript
+interface DeviceShadow {
+    status: ConnectionStatus;
+    stale: boolean;
+    ledColor: string | null;
+    audioLevel: number | null;
+}
+```
+
+การกำหนดชนิดข้อมูลช่วยตรวจสอบความสอดคล้อง
+ของโครงสร้างข้อมูลระหว่างการพัฒนา
+
+อย่างไรก็ตาม ข้อมูลจากภายนอกยังต้องได้รับ
+การตรวจสอบขณะ Runtime ก่อนนำไปใช้งาน
+
+#### 2.22.9 Runtime Data Validation
+
+โปรแกรมตรวจสอบข้อมูลจากไฟล์ device.json
+ก่อนนำไปกำหนดสถานะของ Mock Device
+
+```typescript
+function isTelemetry(
+    value: unknown
+): value is Telemetry {
+    if (
+        typeof value !== "object" ||
+        value === null
+    ) {
+        return false;
+    }
+
+    const data =
+        value as Record<string, unknown>;
+
+    return (
+        typeof data.ledColor === "string" &&
+        /^#[0-9a-fA-F]{6}$/.test(
+            data.ledColor
+        ) &&
+        typeof data.audioLevel === "number" &&
+        Number.isFinite(data.audioLevel) &&
+        data.audioLevel >= 0 &&
+        data.audioLevel <= 100
+    );
+}
+```
+
+| Validation | Requirement |
+|---|---|
+| Data structure | Non-null object |
+| LED color type | String |
+| LED color format | Hexadecimal RGB |
+| Audio level type | Number |
+| Numeric validity | Finite number |
+| Audio level range | 0–100 |
+
+Source Code มีการกำหนดเงื่อนไขตรวจสอบข้อมูล
+ก่อนนำไปใช้งาน
+
+ผลการทดลองครั้งนี้ตรวจสอบการทำงาน
+กับข้อมูลเริ่มต้นที่ถูกต้อง
+ยังไม่ได้ทดสอบข้อมูลผิดรูปแบบทุกกรณี
+
+#### 2.22.10 Project Dependency Verification
+
+ตรวจสอบ Dependency ด้วยคำสั่ง
+
+```powershell
+npm list vite typescript --depth=0
+```
+
+Actual output:
+
+```text
+monitor-control@0.0.0
++-- typescript@7.0.2
+`-- vite@8.4.2
+```
+
+ผลการตรวจสอบยืนยันว่าโปรเจกต์มี
+TypeScript และ Vite ตามเวอร์ชันที่ระบุ
+
+#### 2.22.11 Development Server and Source Update
+
+ทดลองเปิด Development Server
+
+```powershell
+npm run dev
+```
+
+จากนั้นทดลองแก้ไข Source Code
+และบันทึกไฟล์
+
+ผลการทดลอง T01 และ T02 ยืนยันว่า
+สามารถเปิด Application และปรับปรุงหน้าเว็บ
+ตาม Source Code ที่แก้ไขได้
+
+```mermaid
+flowchart LR
+    A["Edit TypeScript Source"]
+    A --> B["Save File"]
+    B --> C["Vite Development Server"]
+    C --> D["Browser Update"]
+    D --> E["Verify Changes"]
+```
+
+การทดลองช่วยให้เข้าใจกระบวนการพัฒนาเว็บ
+ที่สามารถตรวจสอบผลจากการแก้ไขโปรแกรม
+ได้โดยไม่ต้องเริ่ม Development Server ใหม่ทุกครั้ง
+
+ยังไม่ได้วัดระยะเวลาการอัปเดตหน้าเว็บ
+หรือแยกตรวจสอบว่าแต่ละการแก้ไขใช้ HMR
+หรือ Full Page Reload
+
+#### 2.22.12 Browser Hardware API Verification
+
+ผลการตรวจสอบความสามารถของ Browser จริง
+
+```json
+{
+    "secureContext": true,
+    "webSerial": true,
+    "webBluetooth": true,
+    "webUSB": true,
+    "webHID": true
+}
+```
+
+| Feature | Actual Result |
+|---|---|
+| Secure Context | true |
+| Web Serial API | true |
+| Web Bluetooth API | true |
+| WebUSB API | true |
+| WebHID API | true |
+
+ผลการตรวจสอบพบความสามารถตามที่กำหนด
+ครบทั้ง 5 รายการ
+
+ค่าที่เป็น true แสดงว่า Context หรือ Interface
+ที่ตรวจสอบมีความพร้อมตามเงื่อนไขเบื้องต้น
+
+ไม่ได้หมายความว่าอุปกรณ์จริงทุกประเภท
+สามารถเชื่อมต่อและรับส่งข้อมูลได้สำเร็จ
+
+#### 2.22.13 Web Serial Permission Experiment
+
+ทดลองกดปุ่ม Test Serial Picker
+เพื่อขอเลือก Serial Port ผ่าน Web Serial API
+
+ผลที่ปรากฏบน Application
+
+```text
+Serial port selected. Port not opened.
+```
+
+Actual Event Log:
+
+```text
+[2:34:45 PM] Serial permission granted
+[2:34:39 PM] Application initialized
+```
+
+| Verification | Actual Result |
+|---|---|
+| Web Serial API Available | PASS |
+| Serial Port Picker | PASS |
+| Serial Port Selection | PASS |
+| Serial Permission | Granted |
+| Serial Port Open | Not tested |
+| Serial Data Read | Not tested |
+| Serial Data Write | Not tested |
+| Physical Device Control | Not tested |
+
+```mermaid
+flowchart TD
+    A["Browser API Available"]
+    A --> B["User Requests Serial Access"]
+    B --> C["Serial Port Selected"]
+    C --> D["Permission Granted"]
+
+    D -.-> E["Open Serial Port"]
+    E -.-> F["Read and Write Data"]
+    F -.-> G["Physical Hardware Control"]
+```
+
+เส้นประแสดงขั้นตอนที่ยังไม่ได้ทดลอง
+
+ผลการทดลองยืนยันว่า Application สามารถขอสิทธิ์
+เข้าถึง Serial Port ที่ผู้ใช้งานเลือกได้
+
+ยังไม่ได้เปิด Port หรือส่งข้อมูลไปยังอุปกรณ์จริง
+
+#### 2.22.14 Web Bluetooth Verification
+
+| Verification | Actual Result |
+|---|---|
+| Web Bluetooth API Available | true |
+| BLE Device Picker | Pending |
+| BLE Device Selection | Not tested |
+| GATT Connection | Not tested |
+| Service Discovery | Not tested |
+| Characteristic Read | Not tested |
+| Characteristic Write | Not tested |
+| BLE Notifications | Not tested |
+
+Web Bluetooth API สามารถตรวจพบได้
+ใน Browser ที่ใช้ทดลอง
+
+อย่างไรก็ตาม ยังไม่มีผลการทดลอง
+การเลือกอุปกรณ์ BLE และการเชื่อมต่อ GATT
+
+จึงไม่สามารถสรุปว่า BLE Communication
+ทำงานสำเร็จแล้ว
+
+#### 2.22.15 Functional Test Results
+
+การตรวจสอบ Application ดำเนินการ
+บนเครื่องคอมพิวเตอร์จริง
+
+ผลการทดสอบ T01–T12 มีดังนี้
+
+| Test ID | Test Description | Actual Result | Status |
+|---|---|---|---|
+| T01 | Open Vite Application | Application displayed successfully | PASS |
+| T02 | Edit Source Code | Browser updated after source change | PASS |
+| T03 | Secure Context | true | PASS |
+| T04 | Connect Mock | Connected successfully | PASS |
+| T05 | Change Requested Color | Confirmed Color remains unchanged | PASS |
+| T06 | Apply LED Color | Confirmed Color updated | PASS |
+| T07 | Adjust Audio Slider | Audio Meter updated correctly | PASS |
+| T08 | Device Shadow JSON | Data updated correctly | PASS |
+| T09 | Disconnect Mock | STALE displayed and controls disabled | PASS |
+| T10 | Reconnect Mock | Latest mock state restored | PASS |
+| T11 | TypeScript Type Checking | Exit Code 0 | PASS |
+| T12 | Production Build | Exit Code 0 | PASS |
+
+#### 2.22.16 Test Summary
+
+| Result | Number |
+|---|---:|
+| Total Test Cases | 12 |
+| Passed | 12 |
+| Failed | 0 |
+| Pending within T01–T12 | 0 |
+| Pass Rate | 100% |
+
+อัตราการผ่านการทดสอบคำนวณจาก
+
+$$
+Pass\ Rate =
+\frac{Passed\ Tests}{Total\ Tests}
+\times 100
+$$
+
+$$
+Pass\ Rate =
+\frac{12}{12}
+\times 100
+= 100\%
+$$
+
+```mermaid
+xychart-beta
+    title "Week 02 Laboratory Test Results"
+    x-axis ["Passed", "Failed", "Pending"]
+    y-axis "Number of Tests" 0 --> 12
+    bar [12, 0, 0]
+```
+
+ผลการทดลองผ่านครบทั้ง 12 กรณี
+คิดเป็นร้อยละ 100 ของกรณีทดสอบที่กำหนด
+
+BLE Picker และการรับส่งข้อมูลกับฮาร์ดแวร์จริง
+ไม่ได้รวมอยู่ในชุดทดสอบ T01–T12
+
+ผลการทดสอบจึงไม่สามารถนำไปสรุปว่า
+ระบบรองรับการสื่อสารกับฮาร์ดแวร์จริงครบถ้วนแล้ว
+
+#### 2.22.17 Connection State Analysis
+
+ผลการทดลอง T04, T09 และ T10
+ยืนยันการจัดการสถานะการเชื่อมต่อของ Mock Device
+
+| Operation | Actual Behavior |
+|---|---|
+| Connect Mock | Connected state displayed |
+| Receive Initial State | Current mock state displayed |
+| Disconnect Mock | State marked STALE |
+| Control while disconnected | Disabled |
+| Reconnect Mock | Latest mock state restored |
+
+```mermaid
+stateDiagram-v2
+    [*] --> Disconnected
+
+    Disconnected --> Connecting: Connect Mock
+    Connecting --> Connected: State loaded
+    Connecting --> Error: Connection failure
+
+    Connected --> Disconnected: Disconnect Mock
+    Disconnected --> Connecting: Reconnect
+    Error --> Connecting: Connect again
+```
+
+แผนภาพแสดงสถานะตามการออกแบบโปรแกรม
+โดยเส้นทาง Connection failure เป็นความสามารถ
+ที่กำหนดไว้ใน Source Code
+แต่ยังไม่มีผลทดสอบ Failure Injection
+
+การทดลอง Reconnect ยืนยันการคงอยู่
+ของข้อมูลภายใน Mock Transport
+ระหว่างการใช้งาน Application ครั้งเดียว
+
+ไม่ได้ยืนยันการเก็บข้อมูลถาวร
+หลังปิดหรือ Refresh หน้าเว็บ
+
+#### 2.22.18 Requested and Confirmed State Analysis
+
+องค์ประกอบสำคัญของ Monitor and Control
+Application คือการแยกค่าที่ผู้ใช้ต้องการ
+ออกจากสถานะที่อุปกรณ์ยืนยันแล้ว
+
+| State | Meaning |
+|---|---|
+| Requested Color | สีที่ผู้ใช้งานเลือก |
+| Confirmed Color | สีที่ Mock Device ยืนยัน |
+| Connection Status | สถานะการเชื่อมต่อ |
+| Stale | ข้อมูลเดิมที่ไม่ใช่สถานะปัจจุบัน |
+
+ผลการทดลอง T05 ยืนยันว่าเมื่อผู้ใช้งาน
+เปลี่ยน Requested Color
+ค่า Confirmed Color จะยังไม่เปลี่ยนทันที
+
+ผลการทดลอง T06 ยืนยันว่าเมื่อกด Apply LED Color
+ค่า Confirmed Color จะเปลี่ยนตามผลตอบกลับ
+จาก Mock Transport
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant A as Application
+    participant T as Mock Transport
+    participant S as Device Shadow
+
+    U->>A: Select new LED color
+
+    Note over A: Requested color changes
+    Note over S: Confirmed color unchanged
+
+    U->>A: Apply LED Color
+    A->>T: setColor
+    T->>T: Update mock device
+    T-->>A: Return confirmed telemetry
+    A->>S: Update confirmed color
+    S-->>U: Render new color
+```
+
+ตัวอย่าง Source Code ส่วนส่งคำสั่ง
+
+```typescript
+const requestedColor =
+    colorPicker.value;
+
+const confirmed =
+    transport.setColor(
+        requestedColor
+    );
+
+applyTelemetry(confirmed);
+```
+
+การทดลองนี้ช่วยให้เข้าใจความแตกต่าง
+ระหว่างการส่งคำสั่งกับการยืนยันสถานะของอุปกรณ์
+
+สำหรับฮาร์ดแวร์จริง การยืนยันคำสั่ง
+จำเป็นต้องอาศัยข้อมูลตอบกลับตาม Protocol
+ที่อุปกรณ์รองรับ
+
+#### 2.22.19 Audio Telemetry Analysis
+
+ผลการทดลอง T07 ยืนยันว่าเมื่อปรับ Audio Slider
+ตัวเลขระดับเสียงและ Audio Meter
+สามารถเปลี่ยนแปลงตามข้อมูลที่กำหนดได้
+
+```mermaid
+flowchart LR
+    A["Audio Slider"]
+    A --> B["Input Event"]
+    B --> C["Mock Transport"]
+    C --> D["Telemetry"]
+    D --> E["Device Shadow"]
+
+    E --> F["Audio Value"]
+    E --> G["Audio Meter"]
+    E --> H["JSON Output"]
+```
+
+ตัวอย่าง Source Code
+
+```typescript
+const level =
+    Number(audioSlider.value);
+
+const telemetry =
+    transport.setAudioLevel(level);
+
+applyTelemetry(telemetry);
+```
+
+การทดลองนี้แสดงหลักการ Telemetry Binding
+โดยเปลี่ยนข้อมูลที่ได้รับจาก Device
+ให้เป็นข้อมูลสำหรับแสดงผลใน Application
+
+เนื่องจากใช้ Slider เป็นแหล่งข้อมูล
+จึงยังไม่ถือเป็นการตรวจวัดเสียง
+จากไมโครโฟนบน ESP32-S3
+
+#### 2.22.20 Device Shadow Synchronization
+
+ผลการตรวจสอบสถานะเริ่มต้นจริงของ Application
+ก่อนเชื่อมต่อ Mock Device
+
+```json
+{
+    "transport": "mock",
+    "status": "disconnected",
+    "stale": true,
+    "ledColor": null,
+    "audioLevel": null
+}
+```
+
+ค่า null แสดงว่ายังไม่มีข้อมูลที่ได้รับการยืนยัน
+
+หลังเชื่อมต่อ Mock Device
+Application จะรับข้อมูลเริ่มต้น
+และปรับปรุง Device Shadow
+
+ตัวอย่างสถานะตาม Configuration ของโปรแกรม
+
+```json
+{
+    "transport": "mock",
+    "status": "connected",
+    "stale": false,
+    "ledColor": "#475569",
+    "audioLevel": 20
+}
+```
+
+ตัวอย่างสมมติเมื่อผู้ใช้งานเปลี่ยนสี LED
+เป็นสีแดงและกำหนด Audio Level เป็น 75%
+
+```json
+{
+    "transport": "mock",
+    "status": "connected",
+    "stale": false,
+    "ledColor": "#ff0000",
+    "audioLevel": 75
+}
+```
+
+เมื่อ Disconnect ค่าเดิมจะยังถูกเก็บไว้
+แต่ระบุว่าเป็นข้อมูล Stale
+
+```json
+{
+    "transport": "mock",
+    "status": "disconnected",
+    "stale": true,
+    "ledColor": "#ff0000",
+    "audioLevel": 75
+}
+```
+
+JSON หลังการเชื่อมต่อทั้งสามชุด
+เป็นตัวอย่างอธิบายพฤติกรรมตาม Source Code
+ไม่ใช่ข้อความ JSON ที่คัดลอกจาก Console จริง
+
+ผลการทดลอง T08, T09 และ T10
+ยืนยันพฤติกรรมการปรับปรุง JSON
+การระบุสถานะ Stale และการเรียกคืนข้อมูลล่าสุด
+หลังเชื่อมต่อ Mock Device อีกครั้ง
+
+```mermaid
+flowchart TD
+    A["Device Shadow"]
+
+    A --> B{"Connected?"}
+
+    B -->|Yes| C["Receive mock telemetry"]
+    C --> D["Update confirmed state"]
+    D --> E["stale = false"]
+    E --> F["Render current data"]
+
+    B -->|No| G["Retain last known values"]
+    G --> H["stale = true"]
+    H --> I["Disable hardware controls"]
+
+    I --> J["Reconnect"]
+    J --> C
+```
+
+องค์ความรู้จากการทดลองสามารถนำไปใช้
+เป็นพื้นฐานในการพัฒนา Digital Twin
+ที่ต้องจัดการความสอดคล้องของข้อมูลระหว่าง
+Application และอุปกรณ์จริง
+
+#### 2.22.21 TypeScript Type Checking
+
+ตรวจสอบ Source Code ด้วยคำสั่ง
+
+```powershell
+npx --no-install tsc --noEmit
+
+$LASTEXITCODE
+```
+
+Actual output:
+
+```text
+0
+```
+
+| Verification | Actual Result |
+|---|---|
+| TypeScript Version | 7.0.2 |
+| Command | tsc --noEmit |
+| Reported Type Errors | 0 |
+| Exit Code | 0 |
+| Type Checking | PASS |
+
+ผลการตรวจสอบยืนยันว่า Source Code
+ผ่านการตรวจสอบของ TypeScript Compiler
+ภายใต้ Configuration ของโปรเจกต์
+
+คำสั่ง --noEmit ใช้ตรวจสอบโปรแกรม
+โดยไม่สร้างไฟล์ผลลัพธ์จาก Compiler
+ในขั้นตอนนี้
+
+การผ่าน Type Checking ไม่ได้รับประกันว่า
+โปรแกรมไม่มี Runtime Error ทุกประเภท
+
+#### 2.22.22 Production Build
+
+ดำเนินการ Build ด้วยคำสั่ง
+
+```powershell
+npm run build
+```
+
+Actual build output:
+
+```text
+> monitor-control@0.0.0 build
+> tsc && vite build
+
+vite v8.4.2 building client environment for production...
+✓ 5 modules transformed.
+computing gzip size...
+dist/index.html                 0.46 kB │ gzip: 0.29 kB
+dist/assets/index-DbHaJld8.css   1.26 kB │ gzip: 0.62 kB
+dist/assets/index-QbDDyAbg.js    7.45 kB │ gzip: 2.51 kB
+
+✓ built in 66ms
+```
+
+ตรวจสอบ Exit Code
+
+```powershell
+$LASTEXITCODE
+```
+
+Actual output:
+
+```text
+0
+```
+
+| Build Parameter | Actual Result |
+|---|---|
+| Build Script | tsc && vite build |
+| Vite Version | 8.4.2 |
+| Modules Transformed | 5 |
+| Reported Build Time | 66 ms |
+| Output Directory | dist |
+| Exit Code | 0 |
+| Build Status | PASS |
+
+```mermaid
+flowchart LR
+    A["TypeScript Source"]
+    A --> B["TypeScript Compiler"]
+    B --> C{"Compilation successful?"}
+
+    C -->|No| D["Build stopped"]
+    C -->|Yes| E["Vite Build"]
+
+    E --> F["Module Transformation"]
+    F --> G["Production Files"]
+    G --> H["dist Directory"]
+```
+
+ระยะเวลา 66 ms เป็นเวลาที่ Vite รายงาน
+ไม่ใช่ระยะเวลารวมทั้งหมด
+ของคำสั่ง npm run build
+
+#### 2.22.23 Production File Verification
+
+ตรวจสอบไฟล์ที่สร้างขึ้นด้วยคำสั่ง
+
+```powershell
+Get-ChildItem .\dist -Recurse
+```
+
+Actual production directory:
+
+```text
+dist/
+├── assets/
+│   ├── index-DbHaJld8.css
+│   └── index-QbDDyAbg.js
+├── device.json
+├── favicon.svg
+├── icons.svg
+└── index.html
+```
+
+| File | Actual Size (Bytes) |
+|---|---:|
+| index.html | 464 |
+| index-DbHaJld8.css | 1,265 |
+| index-QbDDyAbg.js | 7,459 |
+| device.json | 54 |
+| favicon.svg | 9,522 |
+| icons.svg | 5,031 |
+| Total | 23,795 |
+
+ขนาดไฟล์ทั้งหมดใน Production Directory
+
+$$
+Total\ Size =
+\frac{23795}{1024}
+\approx 23.24\ KiB
+$$
+
+เมื่อพิจารณาเฉพาะ HTML, CSS, JavaScript
+และ device.json มีขนาดรวม 9,242 Bytes
+หรือประมาณ 9.03 KiB
+
+ไฟล์ favicon.svg และ icons.svg
+เป็นทรัพยากรที่มากับ Vite Template
+
+ไม่ได้ใช้เป็นภาพประกอบรายงานการทดลองนี้
+
+#### 2.22.24 Production File Size Analysis
+
+```mermaid
+pie showData
+    title Production File Size Distribution
+    "JavaScript" : 7459
+    "CSS" : 1265
+    "HTML" : 464
+    "JSON" : 54
+    "favicon.svg" : 9522
+    "icons.svg" : 5031
+```
+
+| Resource Category | Size (Bytes) | Percentage |
+|---|---:|---:|
+| HTML, CSS, JavaScript and JSON | 9,242 | 38.84% |
+| SVG Assets | 14,553 | 61.16% |
+| Total | 23,795 | 100% |
+
+ผลการวิเคราะห์แสดงให้เห็นว่า
+ทรัพยากร SVG จาก Vite Template
+มีสัดส่วนค่อนข้างสูงเมื่อเทียบกับไฟล์โปรแกรมหลัก
+
+หากต้องการลดขนาด Application เพิ่มเติม
+ควรตรวจสอบว่าทรัพยากรใดไม่ได้ใช้งาน
+ก่อนนำออกจากโปรเจกต์
+
+การทดลองครั้งนี้ยังไม่ได้ปรับลดทรัพยากรดังกล่าว
+
+#### 2.22.25 Gzip Size Analysis
+
+ผลการรายงานขนาดไฟล์ของ Vite
+
+| File | Original (kB) | Gzip (kB) |
+|---|---:|---:|
+| HTML | 0.46 | 0.29 |
+| CSS | 1.26 | 0.62 |
+| JavaScript | 7.45 | 2.51 |
+| Total | 9.17 | 3.42 |
+
+```mermaid
+xychart-beta
+    title "Original versus Gzip Size"
+    x-axis ["HTML", "CSS", "JavaScript"]
+    y-axis "Size (kB)" 0 --> 8
+    bar [0.46, 1.26, 7.45]
+    bar [0.29, 0.62, 2.51]
+```
+
+ชุดข้อมูลแรกแสดงขนาดก่อน Gzip
+ชุดข้อมูลที่สองแสดงขนาดหลัง Gzip
+
+คำนวณอัตราการลดขนาด
+
+$$
+Reduction =
+\frac{9.17-3.42}{9.17}
+\times 100
+\approx 62.70\%
+$$
+
+ผลการคำนวณเป็นค่าประมาณ
+จากตัวเลขที่ Vite รายงานแบบปัดเศษ
+
+ยังไม่ได้วัดปริมาณข้อมูลที่รับส่งจริง
+ผ่านเครือข่าย หรือยืนยันว่า Web Server
+เปิดใช้งาน Gzip Compression
+
+#### 2.22.26 Production Preview Verification
+
+ทดลองเปิด Production Application
+
+```powershell
+npm run preview
+```
+
+ผลการทดลองยืนยันว่า Application
+ที่ผ่านการ Build แล้วสามารถเปิด
+และทดลองใช้งานผ่าน Browser ได้สำเร็จ
+
+| Verification | Actual Result |
+|---|---|
+| Production Preview | PASS |
+| Production Application Execution | PASS |
+
+```mermaid
+flowchart LR
+    A["Source Code"]
+    A --> B["TypeScript Check"]
+    B --> C["Production Build"]
+    C --> D["dist Directory"]
+    D --> E["Vite Preview"]
+    E --> F["Browser Verification"]
+```
+
+ผลการทดลอง Preview ยืนยันการใช้งาน
+Production Application ในเครื่องที่ทดลอง
+
+ยังไม่ได้เผยแพร่ Application ผ่าน Hosting Service
+หรือทดสอบการทำงานในสภาพแวดล้อมอื่น
+
+#### 2.22.27 Overall Laboratory Results
+
+| Lab | Activity | Actual Result |
+|---|---|---|
+| LAB 02A | Development Environment | PASS |
+| LAB 02B | Vite Application and Source Update | PASS |
+| LAB 02C | Browser Capability Detection | PASS (5/5) |
+| LAB 02D | Mock Monitor and Control | PASS |
+| LAB 02E | Serial Port Permission | PASS |
+| LAB 02E | BLE Device Picker | Pending |
+| LAB 02F | TypeScript Type Checking | PASS |
+| LAB 02F | Production Build | PASS |
+| LAB 02F | Production Preview | PASS |
+
+| Overall Indicator | Result |
+|---|---|
+| Defined Test Cases | 12 |
+| Passed Test Cases | 12 |
+| Failed Test Cases | 0 |
+| Defined Test Pass Rate | 100% |
+| Browser Capabilities | 5/5 |
+| Serial Permission | Granted |
+| BLE Picker | Pending |
+| Physical Hardware Communication | Not tested |
+| Production Build Size | 23,795 Bytes |
+| Reported Vite Build Time | 66 ms |
+
+#### 2.22.28 Discussion
+
+การทดลองพัฒนา Monitor and Control Application
+ด้วย TypeScript และ Vite สามารถดำเนินการได้สำเร็จ
+
+ผลการทดสอบแสดงให้เห็นว่า Application
+สามารถจัดการสถานะการเชื่อมต่อ
+รับข้อมูลจำลอง และตอบสนองต่อคำสั่ง
+ของผู้ใช้งานได้ตามที่ออกแบบ
+
+การแยก Requested Color และ Confirmed Color
+ช่วยให้เข้าใจว่าการเปลี่ยนค่าบน User Interface
+ไม่ควรถูกนำไปตีความว่าอุปกรณ์
+ได้ดำเนินการตามคำสั่งแล้ว
+
+Application ควรใช้ข้อมูลที่ได้รับการยืนยัน
+จาก Device เป็นข้อมูลสำหรับปรับปรุง Device Shadow
+
+ผลการทดลอง Disconnect และ Reconnect
+ช่วยให้เข้าใจความสำคัญของข้อมูล Stale
+เนื่องจากข้อมูลล่าสุดที่เคยได้รับ
+อาจไม่ตรงกับสถานะปัจจุบันของอุปกรณ์
+
+การตรวจสอบ Browser Hardware APIs
+และการเลือก Serial Port สำเร็จ
+แสดงให้เห็นว่า Browser มีความพร้อม
+สำหรับเริ่มทดลองการสื่อสารผ่าน Web Serial
+
+อย่างไรก็ตาม การรับส่งข้อมูลจริง
+ยังต้องอาศัยการเปิด Serial Port
+การจัดการ Stream และ Protocol
+ที่สอดคล้องกับอุปกรณ์
+
+การตรวจสอบ TypeScript และ Production Build
+ช่วยให้เข้าใจกระบวนการพัฒนา Web Application
+ตั้งแต่การกำหนดโครงสร้างข้อมูล
+การตรวจสอบ Source Code
+ไปจนถึงการสร้างไฟล์สำหรับนำไปใช้งาน
+
+#### 2.22.29 Comparison between Week 01 and Week 02
+
+| Comparison | Week 01 | Week 02 |
+|---|---|---|
+| Application | Device Dashboard | Monitor and Control |
+| Languages | HTML, CSS, JavaScript | HTML, CSS, TypeScript |
+| Development Tool | Browser and VS Code | Vite and VS Code |
+| Data Source | UI simulation | Mock Transport |
+| Data Model | JavaScript Object | TypeScript Interface |
+| State Management | Basic State | Device Shadow |
+| LED Control | ON/OFF | RGB Color |
+| Sensor Simulation | Temperature | Audio Level |
+| Connection State | Not implemented | Implemented |
+| Stale Data Management | Not implemented | Implemented |
+| Hardware API Detection | Not tested | Verified |
+| Serial Permission | Not tested | Granted |
+| Type Checking | Not tested | PASS |
+| Production Build | Not required | PASS |
+| Defined Tests | 8 | 12 |
+| Passed Tests | 8 | 12 |
+| Hardware Data Communication | Not tested | Not tested |
+
+```mermaid
+flowchart TD
+    A["Week 01: Device Dashboard"]
+
+    A --> B["Basic HTML CSS JavaScript"]
+    A --> C["Application State"]
+    A --> D["Simulation and JSON"]
+
+    B --> E["Week 02: TypeScript and Vite"]
+    C --> F["Device Shadow"]
+    D --> G["Mock Transport"]
+
+    E --> H["Monitor and Control App"]
+    F --> H
+    G --> H
+
+    H --> I["Week 03: Serial Communication"]
+```
+
+จาก Week 01 ถึง Week 02
+สามารถพัฒนา Application ที่มีโครงสร้าง
+และการจัดการข้อมูลซับซ้อนขึ้น
+
+ผลการทดลองทั้งสองสัปดาห์ผ่านครบ
+20 จาก 20 กรณีทดสอบที่กำหนด
+
+อย่างไรก็ตาม กรณีทดสอบทั้งสองชุด
+มีวัตถุประสงค์แตกต่างกัน
+จึงไม่ควรใช้จำนวนกรณีทดสอบ
+เป็นตัวชี้วัดประสิทธิภาพของโปรแกรมโดยตรง
+
+#### 2.22.30 Limitations of the Experiment
+
+การทดลองครั้งนี้มีข้อจำกัดดังนี้
+
+- ใช้ Mock Device ภายใน Application
+- ใช้ข้อมูล Audio Level จาก Slider
+- ยังไม่ได้ควบคุม RGB LED จริง
+- ยังไม่ได้ตรวจวัดเสียงจากไมโครโฟนจริง
+- Web Serial ผ่านเฉพาะการเลือกและขอสิทธิ์
+- ยังไม่ได้เปิด Serial Port
+- ยังไม่ได้ทดลอง Serial Read and Write
+- ยังไม่ได้ทดลอง BLE Device Picker
+- ยังไม่ได้เชื่อมต่อ BLE GATT
+- ยังไม่ได้ทดสอบ Protocol ของบอร์ด ES3C28P
+- ยังไม่ได้ทดสอบความผิดพลาดของข้อมูลทุกกรณี
+- ยังไม่ได้วัด Latency หรือ Throughput
+- ยังไม่ได้ทดสอบกับหลาย Browser
+- ยังไม่ได้ทดสอบการเก็บข้อมูลหลังปิด Application
+- ยังไม่ได้เผยแพร่ Production App ผ่าน Hosting Service
+
+ผล PASS ทั้ง 12 รายการ
+จึงครอบคลุมเฉพาะการทำงานตามกรณีทดสอบ
+ที่กำหนดไว้ในการทดลองครั้งนี้
+
+#### 2.22.31 Application to Teaching and Learning
+
+กิจกรรม Monitor and Control Application
+สามารถนำไปประยุกต์ใช้ในการจัดการเรียนการสอน
+ด้านอิเล็กทรอนิกส์และเมคาทรอนิกส์
+
+| Learning Activity | Expected Learning Outcome |
+|---|---|
+| Create Vite Project | เข้าใจกระบวนการพัฒนาเว็บ |
+| Define TypeScript Interface | เข้าใจการกำหนดโครงสร้างข้อมูล |
+| Runtime Validation | เข้าใจการตรวจสอบข้อมูลจากอุปกรณ์ |
+| Mock Device Connection | เข้าใจสถานะการเชื่อมต่อ |
+| RGB LED Control | เข้าใจ Command Path |
+| Audio Level Monitoring | เข้าใจ Telemetry Path |
+| Device Shadow | เข้าใจการจัดการสถานะอุปกรณ์ |
+| Disconnect and Reconnect | เข้าใจข้อมูล Stale |
+| Browser API Detection | เข้าใจข้อจำกัดของ Browser |
+| Serial Port Picker | เข้าใจการขอสิทธิ์เข้าถึงฮาร์ดแวร์ |
+| Type Checking | เข้าใจการตรวจสอบ Source Code |
+| Production Build | เข้าใจกระบวนการเตรียมโปรแกรมใช้งาน |
+
+เสนอให้จัดกิจกรรมการเรียนรู้
+จากระบบจำลองไปสู่การเชื่อมต่ออุปกรณ์จริง
+
+```mermaid
+flowchart TD
+    A["Study Web Application"]
+    A --> B["Build Mock Dashboard"]
+    B --> C["Test Commands and Telemetry"]
+    C --> D["Test Device Shadow"]
+    D --> E["Verify Browser Permissions"]
+    E --> F["Connect Serial or BLE Device"]
+    F --> G["Integrate Physical Hardware"]
+    G --> H["Develop Learning Project"]
+    H --> I["Analyze and Reflect"]
+```
+
+แนวทางนี้ช่วยแยกปัญหาที่เกิดจาก Application
+ออกจากปัญหาการสื่อสารและฮาร์ดแวร์
+ก่อนนำองค์ประกอบทั้งหมดมาทำงานร่วมกัน
+
+กิจกรรมดังกล่าวเป็นข้อเสนอในการจัดการเรียนรู้
+ยังไม่ได้ทดลองใช้หรือประเมินผลกับนักศึกษาจริง
+
+#### 2.22.32 Learning Reflection
+
+จากการทดลอง Week 02 ทำให้เข้าใจการพัฒนา
+Web Application ที่มีการแบ่งหน้าที่
+ระหว่าง User Interface, Application Logic,
+Transport และ Device State ได้ชัดเจนขึ้น
+
+การใช้ TypeScript ช่วยให้สามารถกำหนด
+โครงสร้างข้อมูลและสถานะการเชื่อมต่อ
+ได้อย่างเป็นระบบ
+
+การใช้ Vite ทำให้สามารถพัฒนา
+ตรวจสอบการเปลี่ยนแปลงของ Source Code
+และสร้าง Production Application ได้สะดวกขึ้น
+
+การทดลอง Requested Color และ Confirmed Color
+ช่วยให้เห็นความสำคัญของการยืนยันสถานะอุปกรณ์
+ก่อนนำข้อมูลมาแสดงบน Dashboard
+
+การจัดการ Device Shadow และข้อมูล Stale
+เป็นองค์ความรู้ที่สามารถนำไปประยุกต์ใช้
+กับการพัฒนาระบบ IoT และ Digital Twin
+
+การตรวจสอบ Serial Port Permission
+ยังช่วยให้เข้าใจว่า Browser มีขั้นตอนควบคุม
+การเข้าถึงอุปกรณ์เพื่อรักษาความปลอดภัย
+
+ประเด็นที่ต้องศึกษาเพิ่มเติมคือ
+การเปิด Serial Port การอ่านและเขียนข้อมูล
+การจัดการ Byte Stream และ Message Framing
+รวมถึงการเชื่อมต่อ BLE GATT
+
+องค์ความรู้ดังกล่าวจะนำไปใช้
+ในการทดลอง Browser Applications
+ใน Week 03 ต่อไป
+
+#### 2.22.33 Laboratory Conclusion
+
+การพัฒนาและทดลอง Monitor and Control
+Application ด้วย TypeScript และ Vite
+ดำเนินการสำเร็จ
+
+ผลการทดสอบผ่านครบทั้ง 12 รายการ
+คิดเป็นร้อยละ 100 ของกรณีทดสอบที่กำหนด
+
+สามารถตรวจสอบ Browser Capabilities
+ได้ครบทั้ง 5 รายการ
+และขอสิทธิ์เข้าถึง Serial Port ได้สำเร็จ
+
+TypeScript Type Checking และ Production Build
+สำเร็จด้วย Exit Code 0
+
+Production Application มีขนาดรวม
+23,795 Bytes และสามารถเปิดทดลองผ่าน Preview ได้
+
+ผลการทดลองเป็นพื้นฐานสำหรับพัฒนา
+Web Application ที่สามารถสื่อสารกับอุปกรณ์
+ผ่าน Serial และ BLE ในบทเรียนถัดไป
+
+**Laboratory Result: PASS (12/12)**
+
+**Browser Capabilities: VERIFIED (5/5)**
+
+**Serial Permission: GRANTED**
+
+**BLE Picker: PENDING**
+
+**TypeScript Type Checking: PASS**
+
+**Production Build: PASS**
+
+**Production Preview: PASS**
+
+**Physical Hardware Communication: NOT TESTED**
+
+**Experiment Type: Software Simulation and Permission Verification**
+
+
+
+---
+
+### 2.23 Common Problems and Solutions
+
+| Problem | Possible Cause | Proposed Solution |
+|---|---|---|
+| node not recognized | Node.js or PATH unavailable | Inspect installation |
+| npm not recognized | npm unavailable | Verify Node.js installation |
+| Unsupported Node version | Vite requirement | Use compatible LTS |
+| Serial API unavailable | Browser or context | Check Chrome and localhost |
+| Cannot open serial port | Port already in use | Close other serial applications |
+| Incorrect serial data | Configuration or protocol mismatch | Verify device specifications |
+| Incomplete messages | Stream chunk boundaries | Implement appropriate framing |
+| BLE device not found | Advertising or compatibility | Verify target BLE device |
+| Cannot access GATT service | Incorrect UUID or permission | Verify service specification |
+| UI displays outdated values | Stale device shadow | Mark stale and refresh |
+| Command sent repeatedly | Frequent UI events | Rate-limit or commit selection |
+| TypeScript build error | Type mismatch | Inspect reported compiler error |
+
+---
+
+### 2.24 Learning Reflection
+
+การศึกษา Week 02 ทำให้เข้าใจแนวทาง
+การพัฒนา Application ที่สามารถสื่อสาร
+กับระบบสมองกลฝังตัวผ่านเว็บเบราว์เซอร์
+
+Web Serial และ Web Bluetooth
+มีรูปแบบการสื่อสารและข้อจำกัดแตกต่างกัน
+
+Web Serial ต้องพิจารณาการรับข้อมูลแบบ Stream
+และการจัดการขอบเขต Message
+
+Web Bluetooth ใช้โครงสร้าง Service
+และ Characteristic เพื่อเข้าถึงข้อมูล
+และความสามารถของอุปกรณ์ BLE
+
+การออกแบบ Application จำเป็นต้องพิจารณา
+การแบ่งหน้าที่ระหว่าง Device และ Application
+การจัดการ Telemetry, Command และ Event
+รวมถึงความถูกต้องของสถานะอุปกรณ์
+
+แนวคิด Device Shadow ช่วยให้เข้าใจว่า
+ข้อมูลบน Dashboard เป็นข้อมูลที่ Application
+ได้รับจาก Device และอาจล้าสมัยเมื่อการเชื่อมต่อขาดหาย
+
+การแยก Transport ออกจาก Application Logic
+เป็นแนวทางที่สามารถนำไปใช้พัฒนาระบบ
+ซึ่งรองรับหลายช่องทางการสื่อสาร
+
+ในฐานะผู้สอนด้านอิเล็กทรอนิกส์และเมคาทรอนิกส์
+องค์ความรู้เหล่านี้สามารถนำไปใช้
+ออกแบบกิจกรรมการเรียนรู้ด้าน IoT,
+Virtual Laboratory และ Digital Twin ได้
+
+ผลการทดลอง Week 02 จะนำมาประกอบ
+การสะท้อนคิดเพิ่มเติมหลังจากดำเนินการจริง
+
+### 2.25 Conclusion
+
+Week 02 ครอบคลุมหลักการเข้าถึงฮาร์ดแวร์
+ผ่านเว็บเบราว์เซอร์ การเลือกช่องทางสื่อสาร
+และการออกแบบ Application ที่ทำงานร่วมกับ Device
+
+องค์ความรู้สำคัญประกอบด้วย
+Web Serial, Web Bluetooth, Protocol Framing,
+Cooperation Design, Device Shadow,
+Transport Abstraction และ Gateway Architecture
+
+Node.js, TypeScript และ Vite
+เป็นเครื่องมือสำหรับเตรียมความพร้อม
+ในการพัฒนา Monitor and Control Application
+
+การศึกษาในสัปดาห์นี้เป็นพื้นฐานสำหรับ
+การทดลอง Browser Applications ใน Week 03
+และการเชื่อมต่อกับฮาร์ดแวร์จริงในลำดับถัดไป
+
+### 2.26 References
+
+#### Course Materials
+
+1. [ND02 Week 02 - Hardware Access from the Browser](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/README.md)
+
+2. [Lesson 01 - Why Hardware Access](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/01-why-hardware-access.md)
+
+3. [Lesson 02 - Browser Hardware APIs](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/02-browser-hardware-apis.md)
+
+4. [Lesson 03 - Web Serial Concept](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/03-web-serial-concept.md)
+
+5. [Lesson 04 - Web Serial in the Wild](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/04-web-serial-in-the-wild.md)
+
+6. [Lesson 05 - Web Bluetooth Concept](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/05-web-bluetooth-concept.md)
+
+7. [Lesson 06 - Choosing the Channel](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/06-choosing-the-channel.md)
+
+8. [Lesson 07 - Cooperation Design](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/07-cooperation-design.md)
+
+9. [Lesson 08 - App Anatomy](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/08-app-anatomy.md)
+
+10. [Lesson 09 - Beyond One Device](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/09-beyond-one-device.md)
+
+11. [Lesson 10 - First App LED and Audio](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/10-first-app-led-and-audio.md)
+
+12. [Lesson 11 - Toolchain Setup](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week02/lessons/11-toolchain-setup.md)
+
+#### Supplementary Technical References
+
+13. [MDN - Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)
+
+14. [MDN - Web Bluetooth API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API)
+
+15. [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+
+16. [Vite - Getting Started](https://vite.dev/guide/)
+
+17. [Node.js Documentation](https://nodejs.org/docs/latest/api/)
+
+18. [ND01 Mini-Project 01](https://github.com/Thawach/nd01-mini-project-01)
 
 ---
 

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ND02 Device Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 24px;
+        }
+
+        main {
+            max-width: 640px;
+            margin: auto;
+        }
+
+        .card {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .value {
+            font-size: 40px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            margin: 4px;
+        }
+
+        .led {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #475569;
+            margin: 20px auto;
+        }
+
+        .led.on {
+            background: #22c55e;
+            box-shadow: 0 0 30px #22c55e;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        small {
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <h1>ND02 Device Dashboard</h1>
+
+    <p>Simulation Mode - No Hardware Connected</p>
+
+    <section class="card">
+
+        <h2>Temperature</h2>
+
+        <div class="value">
+            <span id="temperature">28.5</span> °C
+        </div>
+
+        <input
+            id="temperatureInput"
+            type="range"
+            min="0"
+            max="60"
+            step="0.5"
+            value="28.5"
+            aria-label="Simulated temperature">
+
+        <p id="temperatureStatus">NORMAL</p>
+
+        <small>
+            Adjust the slider to simulate sensor data.
+        </small>
+
+    </section>
+
+    <section class="card">
+
+        <h2>LED Control</h2>
+
+        <div id="led" class="led"></div>
+
+        <p>
+            Simulated state:
+            <strong id="ledStatus">OFF</strong>
+        </p>
+
+        <button id="onButton">
+            LED ON
+        </button>
+
+        <button id="offButton">
+            LED OFF
+        </button>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Device State JSON</h2>
+
+        <pre id="jsonOutput"></pre>
+
+    </section>
+
+</main>
+
+<script>
+    const deviceState = {
+        mode: "simulation",
+        temperature: 28.5,
+        led: false
+    };
+
+    const temperatureInput =
+        document.getElementById(
+            "temperatureInput"
+        );
+
+    function render() {
+        document.getElementById(
+            "temperature"
+        ).textContent =
+            deviceState.temperature.toFixed(1);
+
+        document.getElementById(
+            "temperatureStatus"
+        ).textContent =
+            deviceState.temperature > 35
+            ? "HIGH TEMPERATURE"
+            : "NORMAL";
+
+        document.getElementById(
+            "led"
+        ).classList.toggle(
+            "on",
+            deviceState.led
+        );
+
+        document.getElementById(
+            "ledStatus"
+        ).textContent =
+            deviceState.led ? "ON" : "OFF";
+
+        document.getElementById(
+            "jsonOutput"
+        ).textContent =
+            JSON.stringify(
+                deviceState,
+                null,
+                2
+            );
+    }
+
+    temperatureInput.addEventListener(
+        "input",
+        function () {
+            deviceState.temperature =
+                Number(this.value);
+
+            render();
+        }
+    );
+
+    document.getElementById(
+        "onButton"
+    ).addEventListener(
+        "click",
+        function () {
+            deviceState.led = true;
+
+            render();
+        }
+    );
+
+    document.getElementById(
+        "offButton"
+    ).addEventListener(
+        "click",
+        function () {
+            deviceState.led = false;
+
+            render();
+        }
+    );
+
+    render();
+</script>
+
+</body>
+</html>

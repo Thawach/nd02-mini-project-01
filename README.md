@@ -113,8 +113,6 @@ flowchart TD
 | Week 04 | The Real Board — Draft | Pending |
 | Week 05 | Learning Summary — Topic to be verified | Pending |
 
-
-
 ---
 
 ## System Architecture
@@ -5135,8 +5133,6761 @@ Node.js, TypeScript และ Vite
 
 ### Browser Apps that Reach Hardware
 
-เนื้อหาจะเพิ่มเติมจากการศึกษาและทดลอง
-ตามชุดฝึกปฏิบัติ Week 03
+### 3.1 Introduction
+
+การศึกษาในสัปดาห์ที่ 3 มุ่งเน้นการพัฒนา Web Application
+ที่สามารถสื่อสารกับอุปกรณ์ผ่านเว็บเบราว์เซอร์
+โดยใช้ Web Serial และ Web Bluetooth
+ร่วมกับ TypeScript และ Vite
+
+จากการทดลองใน Week 01 และ Week 02
+ได้ศึกษาการสร้าง User Interface การจัดการสถานะ
+การแสดงข้อมูล JSON และการควบคุม Mock Device
+ภายใน Web Application
+
+สำหรับ Week 03 จะเปลี่ยนจากการจำลองข้อมูลภายในเว็บ
+ไปสู่การรับส่งข้อมูลระหว่างโปรแกรมที่ทำงานแยกกัน
+ผ่าน Virtual Serial Port โดยใช้ Python Fake Device
+
+นอกจากนี้ยังศึกษา Bluetooth Low Energy (BLE)
+โดยใช้ Smartphone เป็นอุปกรณ์สำหรับทดลอง
+การเชื่อมต่อผ่าน Web Bluetooth API
+
+กิจกรรมการทดลองใช้ Source Code ต้นฉบับ
+จาก GitHub ของผู้สอนเป็นหลัก
+
+### 3.2 Learning Objectives
+
+- สามารถตรวจสอบ Development Environment ได้
+- เข้าใจ DOM และ Event-Driven Programming
+- สามารถจัดการ Application State ได้
+- เข้าใจหลักการทำงานของ Virtual Serial Port
+- สามารถใช้ Python จำลองอุปกรณ์ได้
+- สามารถรับข้อมูลผ่าน Web Serial API ได้
+- เข้าใจ Byte Stream และ Message Framing
+- เข้าใจรูปแบบการสื่อสาร JSON-lines
+- สามารถส่งคำสั่งควบคุมผ่าน Serial Port ได้
+- เข้าใจหลักการทำงานของ Web Bluetooth
+- เข้าใจ BLE GATT Service และ Characteristic
+- สามารถพัฒนา Monitor and Control Dashboard ได้
+- เข้าใจการจัดการ Connection และ Disconnection
+- สามารถนำความรู้ไปประยุกต์ใช้กับ IoT และ Digital Twin ได้
+
+### 3.3 Workshop Overview
+
+| Workshop | Topic | Learning Focus |
+|---|---|---|
+| 01 | Getting Started | Development Environment |
+| 02 | DOM and State | User Interface and Event Handling |
+| 03 | Serial Plumbing | Virtual Serial Port and Python |
+| 04 | Web Serial Read | Telemetry and JSON Parsing |
+| 05 | Web Serial Write | Commands and Device Control |
+| 06 | Web Bluetooth | BLE and GATT |
+| 07 | Capstone Dashboard | Integrated Monitor and Control |
+
+### 3.4 Learning Roadmap
+
+```mermaid
+flowchart TD
+    A["Workshop 01: Getting Started"]
+    A --> B["Workshop 02: DOM and State"]
+    B --> C["Workshop 03: Serial Plumbing"]
+    C --> D["Workshop 04: Web Serial Read"]
+    D --> E["Workshop 05: Web Serial Write"]
+    E --> G["Workshop 07: Capstone Dashboard"]
+    B --> F["Workshop 06: Web Bluetooth"]
+    F --> H["Week 04: Physical Hardware"]
+    G --> H
+```
+
+### 3.5 Comparison of Week 01–03
+
+| Component | Week 01 | Week 02 | Week 03 |
+|---|---|---|---|
+| Application | Device Dashboard | Monitor and Control | Device Dashboard |
+| Language | JavaScript | TypeScript | TypeScript |
+| Development Tool | Browser | Vite | Vite |
+| Device | UI Simulation | Mock Transport | Python Fake Device |
+| Communication | In-memory | In-memory | Virtual Serial Port |
+| Data Format | JSON | JSON | JSON-lines |
+| LED Control | ON/OFF | RGB Simulation | Serial Command |
+| Sensor Data | Temperature | Audio Level | Simulated Telemetry |
+| BLE | Not tested | API Detection | GATT Experiment |
+| Actual Test Results | PASS 8/8 | PASS 12/12 | Pending |
+
+### 3.6 Development Environment
+
+จากการตรวจสอบเครื่องมือบนระบบปฏิบัติการ Windows
+พบว่าเครื่องคอมพิวเตอร์มีเครื่องมือที่จำเป็น
+สำหรับการทดลอง Week 03 อยู่แล้ว
+
+#### 3.6.1 Actual Environment
+
+| Component | Actual Version / Result |
+|---|---|
+| Operating System | Windows |
+| PowerShell | 7.6.11 |
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Vite+ CLI | v1.4.0 |
+| Vite+ Managed Node.js | v26.15.0 |
+| Python | 3.11.9 |
+| pyserial | 3.5 |
+| Virtual Serial Driver | Eltima Software |
+| Virtual Serial Port Pair | COM3 and COM8 |
+| Original Workshop Project | Found |
+| package-lock.json | Found |
+
+#### 3.6.2 Environment Verification
+
+คำสั่งที่ใช้ตรวจสอบเครื่องมือ
+
+```powershell
+node --version
+
+npm --version
+
+vp --version
+
+py -3.11 --version
+
+py -3.11 -m pip show pyserial
+```
+
+ผลการตรวจสอบจริง
+
+```text
+Node.js: v26.13.0
+npm: 11.6.4
+Vite+: v1.4.0
+Python: 3.11.9
+pyserial: 3.5
+```
+
+จากผลการตรวจสอบพบว่าไม่จำเป็นต้องติดตั้ง
+Node.js, npm, Python หรือ pyserial เพิ่มเติม
+
+#### 3.6.3 Virtual Serial Port Verification
+
+ตรวจสอบ Serial Port ที่มีอยู่บน Windows
+
+```powershell
+[System.IO.Ports.SerialPort]::GetPortNames()
+```
+
+Actual output:
+
+```text
+COM5
+COM6
+COM4
+COM7
+COM3
+COM8
+```
+
+ตรวจสอบ Virtual Serial Device
+
+```powershell
+Get-PnpDevice -PresentOnly |
+    Where-Object {
+        $_.FriendlyName -match 'com0com|CNCA|CNCB|Virtual Serial|Eltima'
+    } |
+    Format-Table Status, FriendlyName -AutoSize
+```
+
+Actual output:
+
+```text
+Status FriendlyName
+------ ------------
+OK     ELTIMA Virtual Serial Port (COM3->COM8)
+OK     ELTIMA Virtual Serial Port (COM8->COM3)
+OK     Virtual Serial Bus Enumerator (Eltima Software)
+```
+
+ผลการตรวจสอบพบ Virtual Serial Port ของ Eltima
+ที่ติดตั้งอยู่เดิมบนเครื่องคอมพิวเตอร์
+
+จึงสามารถวางแผนใช้ COM3 และ COM8
+แทนการติดตั้ง com0com เพิ่มเติม
+
+#### 3.6.4 Virtual Serial Port Assignment
+
+| Port | Assigned Application |
+|---|---|
+| COM3 | Python Fake Device |
+| COM8 | Chrome Web Serial |
+
+```mermaid
+flowchart LR
+    A["Python Fake Device"]
+    A <--> B["COM3"]
+    B <-->|Virtual Serial Cable| C["COM8"]
+    C <--> D["Web Serial API"]
+    D <--> E["TypeScript Application"]
+```
+
+การกำหนด COM Port ข้างต้นเป็นแผนการทดลอง
+ยังไม่ได้เปิด Port หรือทดลองรับส่งข้อมูลจริง
+
+### 3.7 Original Workshop Project
+
+Source Code ต้นฉบับจาก GitHub ของผู้สอน
+
+[Week 03 Application Project](https://github.com/drsanti/kmutt-nd69/tree/main/nd2/docs/week03/workshops/week03-app)
+
+จากการตรวจสอบพบ Source Code ของผู้สอน
+อยู่ในเครื่องคอมพิวเตอร์แล้ว
+
+#### 3.7.1 Project Configuration
+
+| Parameter | Value |
+|---|---|
+| Project Name | week03-app |
+| Project Version | 0.1.0 |
+| Module Type | module |
+| Vite Dependency | ^7.0.0 |
+| TypeScript Dependency | ^5.6.0 |
+| Web Serial Type Definitions | ^1.0.8 |
+| Web Bluetooth Type Definitions | ^0.0.21 |
+
+#### 3.7.2 Project Scripts
+
+| Command | Responsibility |
+|---|---|
+| npm run dev | Start development server |
+| npm run check | TypeScript type checking |
+| npm run build | Production build |
+| npm run preview | Preview production application |
+
+จะใช้ Dependency ตามที่ผู้สอนกำหนด
+โดยไม่อัปเกรดให้เหมือนกับโปรเจกต์ Week 02
+
+### 3.8 System Architecture
+
+```mermaid
+flowchart TD
+    U["User"]
+    U <--> A["Web Application"]
+    A <--> B["TypeScript Application Logic"]
+    B <--> C["Communication Layer"]
+
+    C <--> D["Web Serial"]
+    C <--> E["Web Bluetooth"]
+
+    D <--> F["Virtual COM Port"]
+    F <--> G["Python Fake Device"]
+
+    E <--> H["BLE GATT Server"]
+    H <--> I["Smartphone"]
+```
+
+---
+
+### 3.9 Workshop 01: Getting Started
+
+#### 3.9.1 Introduction
+
+Workshop 01 เป็นกิจกรรมเตรียมความพร้อม
+สำหรับการพัฒนา Web Application
+ที่สามารถเข้าถึงฮาร์ดแวร์ผ่าน Browser
+
+กิจกรรมประกอบด้วยการตรวจสอบเครื่องมือ
+การเปิด Development Server
+การสลับ Workshop และการตรวจสอบ
+Browser Hardware APIs
+
+การทดลองใช้โปรเจกต์ week03-app
+จาก Source Code ต้นฉบับของผู้สอน
+
+#### 3.9.2 Learning Objectives
+
+- ตรวจสอบ Development Environment
+- ใช้งาน Vite Development Server
+- เข้าใจการจัดโครงสร้างโปรแกรมแบบ Module
+- สามารถสลับ Workshop ผ่าน main.ts
+- ตรวจสอบ Web Serial API
+- ตรวจสอบ Web Bluetooth API
+- เข้าใจ Secure Context
+- ตรวจสอบ Streams API
+
+#### 3.9.3 Source Code
+
+Source Code ต้นฉบับของผู้สอน
+
+- [Workshop 01 Documentation](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/01-getting-started.md)
+- [Environment Check Source Code](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/workshops/w01_env_check.ts)
+
+ไฟล์หลักที่เกี่ยวข้อง
+
+| File | Responsibility |
+|---|---|
+| src/main.ts | Workshop selection |
+| src/workshops/w01_env_check.ts | Browser capability detection |
+| src/lib/ui.ts | Shared UI components |
+| src/styles.css | Shared application styling |
+| package.json | Project configuration |
+| package-lock.json | Dependency version locking |
+
+#### 3.9.4 Software Architecture
+
+```mermaid
+flowchart TD
+    A["Workshop Module"]
+    A --> B["Shared Libraries"]
+    B --> C["Browser Hardware APIs"]
+    C --> D["Chromium Browser"]
+    D --> E["Operating System Drivers"]
+    E --> F["Physical or Simulated Device"]
+```
+
+Application ไม่ได้เข้าถึง Driver
+ของระบบปฏิบัติการโดยตรง
+
+การเข้าถึงอุปกรณ์ต้องดำเนินการผ่าน
+Browser Hardware APIs ภายใต้ข้อกำหนด
+ด้านความปลอดภัยและสิทธิ์ของผู้ใช้งาน
+
+#### 3.9.5 Workshop Selection
+
+โปรเจกต์ของผู้สอนใช้ main.ts
+เป็นจุดเริ่มต้นสำหรับเลือก Workshop
+
+```typescript
+import "./styles.css";
+import { run } from "./workshops/w01_env_check";
+
+run();
+```
+
+คำสั่ง import ใช้นำฟังก์ชัน run()
+จากโมดูล Workshop ที่ต้องการมาใช้งาน
+
+แต่ละ Workshop ใช้ Dependency
+และ Shared Library ร่วมกัน
+
+แนวทางนี้ช่วยลดการสร้างโปรเจกต์ซ้ำ
+และช่วยให้สามารถทดลองแต่ละบทได้อย่างต่อเนื่อง
+
+#### 3.9.6 Development Workflow
+
+```mermaid
+sequenceDiagram
+    participant U as Developer
+    participant V as VS Code
+    participant S as Vite Server
+    participant B as Browser
+
+    U->>S: npm run dev
+    S->>B: Serve application
+    U->>V: Edit main.ts
+    V->>S: Save source file
+    S->>B: Update application
+    B->>B: Execute selected workshop
+    B-->>U: Display capability results
+```
+
+Vite สามารถตรวจสอบการเปลี่ยนแปลง
+ของ Source Code ระหว่างการพัฒนา
+
+การอัปเดตอาจใช้ Hot Module Replacement
+หรือการโหลดหน้าใหม่โดยอัตโนมัติ
+ขึ้นอยู่กับ Module และ Configuration
+
+#### 3.9.7 Browser Capability Detection
+
+| Capability | Purpose |
+|---|---|
+| Web Serial | Detect serial communication API |
+| Web Bluetooth | Detect Bluetooth Low Energy API |
+| Secure Context | Verify trusted execution context |
+| Streams API | Detect stream processing capability |
+
+ตัวอย่างโค้ดเทียบเท่าสำหรับอธิบายหลักการ
+
+```typescript
+const capabilities = {
+    serial: "serial" in navigator,
+    bluetooth: "bluetooth" in navigator,
+    secureContext: window.isSecureContext,
+    streams: "ReadableStream" in window
+};
+
+console.table(capabilities);
+```
+
+การตรวจสอบดังกล่าวเป็นการตรวจพบ
+API หรือความสามารถของ Browser
+
+ยังไม่ได้ยืนยันว่าการเชื่อมต่อ
+กับอุปกรณ์จริงสามารถทำงานได้สำเร็จ
+
+#### 3.9.8 Environment Verdict
+
+โปรแกรมตรวจสอบผลรวมของความสามารถ
+ทั้งสี่รายการโดยใช้หลักการ every()
+
+ตัวอย่างเพิ่มเติม
+
+```typescript
+const allPassed = Object
+    .values(capabilities)
+    .every(value => value === true);
+```
+
+```mermaid
+flowchart TD
+    A["Start Environment Check"]
+    A --> B["Check Browser Capabilities"]
+    B --> C{"All four checks passed?"}
+    C -->|Yes| D["ready"]
+    C -->|No| E["something is missing"]
+    D --> F["Display results"]
+    E --> F
+```
+
+#### 3.9.9 Secure Context
+
+Browser Hardware APIs มีข้อกำหนด
+ด้านความปลอดภัยในการเข้าถึงอุปกรณ์
+
+| URL | General Secure Context Behavior |
+|---|---|
+| http://localhost:5173 | Trusted local context |
+| HTTPS with valid certificate | Secure context |
+| Ordinary HTTP LAN address | Generally not secure |
+
+การใช้ localhost สำหรับ Development Server
+ช่วยให้สามารถทดลอง Hardware APIs
+โดยไม่ต้องจัดเตรียม HTTPS Server เพิ่มเติม
+
+#### 3.9.10 Experimental Procedure
+
+1. ตรวจสอบ Source Code ของผู้สอนในเครื่อง
+2. เตรียมสำเนาโปรเจกต์ week03-app
+3. ตรวจสอบ Dependency ตาม package-lock.json
+4. เปิดโปรเจกต์ด้วย Visual Studio Code
+5. เปิด Vite Development Server
+6. ตรวจสอบ Workshop เริ่มต้น
+7. เปลี่ยน main.ts ให้เลือก Workshop 01
+8. ตรวจสอบการอัปเดตหน้าเว็บ
+9. ตรวจสอบ Browser Capabilities
+10. บันทึกและวิเคราะห์ผลการทดลอง
+
+คำสั่งที่ใช้สำหรับโปรเจกต์
+
+```powershell
+npm list --depth=0
+
+npm run dev
+```
+
+หากยังไม่มี Dependency ให้เตรียมด้วย npm ci
+ตาม Lockfile ของผู้สอน
+
+#### 3.9.11 Laboratory Results
+
+การทดลอง Workshop 01 ดำเนินการบนระบบปฏิบัติการ
+Windows เมื่อวันที่ 11 ธันวาคม 2026
+โดยใช้โปรเจกต์ week03-app ของผู้สอน
+และเครื่องมือที่ติดตั้งอยู่เดิม
+
+##### Actual Test Results
+
+| Test ID | Test Description | Expected Result | Actual Result | Status |
+|---|---|---|---|---|
+| W01-T01 | Node.js and npm | Available | Available | PASS |
+| W01-T02 | Start original application | Application opens | Application opened successfully | PASS |
+| W01-T03 | Web Serial | yes | yes | PASS |
+| W01-T04 | Web Bluetooth | yes | yes | PASS |
+| W01-T05 | Secure Context | yes | yes | PASS |
+| W01-T06 | Streams API | yes | yes | PASS |
+| W01-T07 | Workshop switching | Automatic browser update | Automatic page reload | PASS |
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total Test Cases | 7 |
+| Passed | 7 |
+| Failed | 0 |
+| Pending | 0 |
+| Pass Rate | 100% |
+
+ผลการทดลองผ่านครบทั้ง 7 รายการ
+คิดเป็นร้อยละ 100 ของกรณีทดสอบที่กำหนด
+
+```mermaid
+xychart-beta
+    title "Workshop 01 Laboratory Results"
+    x-axis ["Passed", "Failed", "Pending"]
+    y-axis "Number of Tests" 0 --> 7
+    bar [7, 0, 0]
+```
+
+ผลการทดสอบครอบคลุมการตรวจสอบเครื่องมือ
+การเปิด Application การตรวจพบ Browser APIs
+และการสลับ Workshop
+
+ยังไม่ครอบคลุมการรับส่งข้อมูลกับอุปกรณ์จริง
+
+#### 3.9.12 Installed Dependencies
+
+ตรวจสอบ Dependency ที่ติดตั้งภายในโปรเจกต์
+ด้วยคำสั่ง
+
+```powershell
+npm list --depth=0
+```
+
+Actual output:
+
+```text
+week03-app@0.1.0
++-- @types/w3c-web-serial@1.0.8
++-- @types/web-bluetooth@0.0.21
++-- typescript@5.9.3
+`-- vite@7.3.7
+```
+
+##### Actual Development Environment
+
+| Component | Actual Version |
+|---|---|
+| PowerShell | 7.6.11 |
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Project | week03-app@0.1.0 |
+| Vite | 7.3.7 |
+| TypeScript | 5.9.3 |
+| Web Serial Type Definitions | 1.0.8 |
+| Web Bluetooth Type Definitions | 0.0.21 |
+| Python | 3.11.9 |
+| pyserial | 3.5 |
+
+##### Dependency Comparison
+
+| Package | package.json Requirement | Installed Version |
+|---|---|---|
+| vite | ^7.0.0 | 7.3.7 |
+| typescript | ^5.6.0 | 5.9.3 |
+| @types/w3c-web-serial | ^1.0.8 | 1.0.8 |
+| @types/web-bluetooth | ^0.0.21 | 0.0.21 |
+
+เวอร์ชันที่ติดตั้งอยู่ในช่วงที่กำหนด
+ใน package.json ของผู้สอน
+
+โปรเจกต์ Week 03 ใช้ Dependency
+ของตนเองแยกจากโปรเจกต์ Week 02
+จึงไม่จำเป็นต้องใช้ Vite และ TypeScript
+เวอร์ชันเดียวกัน
+
+##### Development Server Verification
+
+เปิด Development Server ด้วยคำสั่ง
+
+```powershell
+npm run dev
+```
+
+Actual output:
+
+```text
+> week03-app@0.1.0 dev
+> vite
+
+VITE v7.3.7 ready in 280 ms
+
+Local: http://localhost:5173/
+Network: use --host to expose
+press h + enter to show help
+```
+
+| Parameter | Actual Result |
+|---|---|
+| Development Server | Vite |
+| Vite Version | 7.3.7 |
+| Reported Ready Time | 280 ms |
+| Local URL | http://localhost:5173/ |
+| Local Port | 5173 |
+| Server Startup | PASS |
+
+เวลา 280 ms เป็นระยะเวลาเตรียมความพร้อม
+ของ Development Server ตามรายงานของ Vite
+ไม่ใช่เวลาโหลดหน้าเว็บหรือเวลาเชื่อมต่อฮาร์ดแวร์
+
+##### Workshop Switching Verification
+
+Source Code เริ่มต้นของผู้สอน
+เลือก Workshop 02 ดังนี้
+
+```typescript
+import "./styles.css";
+
+import { run } from "./workshops/w02_dom_basics";
+
+run();
+```
+
+จากนั้นเปลี่ยน Workshop เป็น Workshop 01
+
+```typescript
+import "./styles.css";
+
+import { run } from "./workshops/w01_env_check";
+
+run();
+```
+
+หลังบันทึก Source Code
+พบข้อความจาก Vite ดังนี้
+
+```text
+10:57:11 AM [vite] (client) page reload src/main.ts
+```
+
+ผลการทดลองยืนยันว่า Vite ตรวจพบ
+การเปลี่ยนแปลงของไฟล์ main.ts
+และโหลดหน้าเว็บใหม่โดยอัตโนมัติ
+
+```mermaid
+sequenceDiagram
+    participant U as Developer
+    participant F as main.ts
+    participant V as Vite Server
+    participant B as Browser
+
+    U->>F: Select Workshop 01
+    U->>F: Save file
+    F->>V: Source file changed
+    V->>B: Trigger page reload
+    B->>B: Execute w01_env_check
+    B-->>U: Display environment result
+```
+
+จากหลักฐาน Console Output
+การอัปเดตครั้งนี้เป็น Automatic Page Reload
+
+ไม่ได้ระบุว่าเป็น Hot Module Replacement
+ในระดับ Module โดยตรง
+
+#### 3.9.13 Environment Result
+
+ผลการตรวจสอบ Browser Capabilities
+จากการทดลอง Workshop 01
+
+| Capability | Actual Result | Status |
+|---|---|---|
+| Web Serial | yes | PASS |
+| Web Bluetooth | yes | PASS |
+| Secure Context | yes | PASS |
+| Streams API | yes | PASS |
+| Environment Verdict | ready | PASS |
+
+ตัวอย่างการแทนผลตรวจสอบในรูปแบบ JSON
+เพื่ออธิบายข้อมูลที่ได้รับจากหน้าเว็บ
+
+```json
+{
+    "webSerial": true,
+    "webBluetooth": true,
+    "secureContext": true,
+    "streamsAPI": true,
+    "environmentStatus": "ready"
+}
+```
+
+JSON ข้างต้นเป็นการจัดรูปแบบผลการทดลอง
+สำหรับรายงาน ไม่ใช่ Console Output
+ที่คัดลอกจากโปรแกรมโดยตรง
+
+##### Environment Decision
+
+```mermaid
+flowchart TD
+    A["Start Environment Check"]
+
+    A --> B["Web Serial: yes"]
+    B --> C["Web Bluetooth: yes"]
+    C --> D["Secure Context: yes"]
+    D --> E["Streams API: yes"]
+
+    E --> F{"All checks passed?"}
+
+    F -->|Yes| G["Environment: ready"]
+    F -->|No| H["Something is missing"]
+```
+
+ผลการตรวจสอบจริงแสดงสถานะ ready
+ซึ่งสอดคล้องกับการตรวจพบความสามารถ
+ของ Browser ครบทั้งสี่รายการ
+
+##### Hardware Communication Boundary
+
+| Verification | Actual Result |
+|---|---|
+| Browser Capabilities | PASS (4/4) |
+| Environment Verdict | ready |
+| Virtual Serial Port Detection | COM3 and COM8 detected |
+| Virtual Serial Port Open | Not tested |
+| Serial Data Read | Not tested |
+| Serial Data Write | Not tested |
+| BLE Device Selection | Not tested |
+| GATT Connection | Not tested |
+| Physical Hardware Control | Not tested |
+
+การตรวจพบ API และ Virtual Serial Port
+เป็นการยืนยันความพร้อมเบื้องต้น
+
+ยังไม่สามารถใช้ยืนยันการรับส่งข้อมูลจริง
+ผ่าน Serial Port หรือ BLE ได้
+
+#### 3.9.14 Discussion
+
+ผลการทดลอง Workshop 01 แสดงให้เห็นว่า
+เครื่องมือสำหรับพัฒนา Web Application
+สามารถทำงานร่วมกับ Source Code ของผู้สอนได้
+
+การใช้ Vite และ TypeScript ช่วยจัดการ
+โครงสร้างโปรแกรมแบบ Module
+และ Dependency ของโปรเจกต์
+
+การกำหนด main.ts ให้เป็นจุดเลือก Workshop
+ช่วยให้สามารถทดลองกิจกรรมทั้งเจ็ดบท
+ภายในโปรเจกต์เดียวกันได้
+
+จากผลการทดลองสลับ Workshop
+พบว่า Vite สามารถตรวจพบการเปลี่ยนแปลง
+ของ Source Code และโหลดหน้าเว็บใหม่
+โดยไม่ต้องเริ่ม Development Server ใหม่
+
+ผลการตรวจสอบ Browser Capabilities
+ยืนยันว่า Browser มีความสามารถพื้นฐาน
+สำหรับทดลอง Web Serial และ Web Bluetooth
+
+การใช้ localhost ทำให้ Application
+ทำงานภายใต้ Secure Context
+ตามเงื่อนไขของ Browser
+
+อย่างไรก็ตาม ความสามารถของ API
+ไม่ได้หมายความว่าการเชื่อมต่อ Device
+จะสำเร็จในทุกกรณี
+
+การเลือก Port การขอสิทธิ์ การเปิด Stream
+การจัดการ Protocol และการรับส่งข้อมูล
+ยังต้องได้รับการตรวจสอบเพิ่มเติม
+
+##### Learning Reflection
+
+จากการทดลองทำให้เข้าใจการจัดโครงสร้าง
+โปรแกรม TypeScript แบบ Module
+การเลือก Entry Point และการใช้ Shared Library
+
+นอกจากนี้ยังเข้าใจความสำคัญ
+ของการตรวจสอบ Browser Capabilities
+ก่อนเริ่มพัฒนา Application
+ที่ต้องสื่อสารกับอุปกรณ์จริง
+
+แนวทางดังกล่าวสามารถนำไปใช้
+เตรียมกิจกรรมปฏิบัติการด้าน IoT
+ไมโครคอนโทรลเลอร์ และ Digital Twin
+โดยตรวจสอบเครื่องมือก่อนเริ่มทดลอง
+เพื่อลดปัญหาที่เกิดจาก Development Environment
+
+#### 3.9.15 Laboratory Conclusion
+
+การทดลอง Workshop 01: Getting Started
+ดำเนินการสำเร็จ
+
+สามารถเปิดโปรเจกต์ week03-app
+ด้วย Vite 7.3.7 และ TypeScript 5.9.3
+
+Development Server สามารถเปิดทำงานได้
+โดยรายงานเวลาเตรียมความพร้อม 280 ms
+
+การสลับ Workshop ผ่าน main.ts
+ทำให้ Browser โหลดหน้าเว็บใหม่โดยอัตโนมัติ
+
+Browser ผ่านการตรวจสอบความสามารถ
+ครบทั้งสี่รายการ และแสดงสถานะ ready
+
+ผลการทดสอบผ่านครบทั้ง 7 รายการ
+คิดเป็นร้อยละ 100 ของกรณีทดสอบที่กำหนด
+
+**Workshop 01: PASS (7/7)**
+
+**Browser Capabilities: PASS (4/4)**
+
+**Environment Verdict: ready**
+
+**Development Server: PASS**
+
+**Automatic Page Reload: PASS**
+
+**Serial Communication: NOT TESTED**
+
+**BLE Communication: NOT TESTED**
+
+---
+
+#### 3.9.12 Installed Dependencies
+
+| Package | Actual Version |
+|---|---|
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Vite | Pending |
+| TypeScript | Pending |
+| Web Serial Type Definitions | Pending |
+| Web Bluetooth Type Definitions | Pending |
+
+#### 3.9.13 Environment Result
+
+| Verification | Actual Result |
+|---|---|
+| Browser Capabilities | Pending |
+| Environment Verdict | Pending |
+| Virtual Serial Communication | Not tested |
+| BLE Connection | Not tested |
+
+#### 3.9.14 Discussion
+
+Workshop 01 แสดงให้เห็นความสำคัญ
+ของการตรวจสอบความพร้อมของ Browser
+ก่อนดำเนินการเชื่อมต่ออุปกรณ์
+
+การตรวจพบ API เป็นเงื่อนไขเบื้องต้น
+สำหรับการพัฒนา Application
+
+การเลือกอุปกรณ์ การขอสิทธิ์
+การเปิดการเชื่อมต่อ และการรับส่งข้อมูล
+ยังต้องตรวจสอบเพิ่มเติมใน Workshop ถัดไป
+
+ผลการวิเคราะห์จากการทดลองจริง
+จะเพิ่มเติมหลังจากดำเนินกิจกรรมสำเร็จ
+
+#### 3.9.15 Laboratory Conclusion
+
+ผลการทดลอง Workshop 01: Pending
+
+
+---
+
+### 3.10 Workshop 02: DOM and State
+
+#### 3.10.1 Introduction
+
+Workshop 02 มุ่งเน้นการพัฒนา User Interface
+สำหรับระบบ Monitor and Control
+โดยใช้ DOM และ Event-Driven Programming
+
+กิจกรรมนี้ใช้ TypeScript และ Shared UI Library
+ในการสร้างส่วนติดต่อผู้ใช้
+โดยไม่จำเป็นต้องใช้ JavaScript Framework
+
+โปรแกรมยังทำงานภายใน Browser
+และไม่ได้เชื่อมต่อฮาร์ดแวร์จริง
+
+องค์ประกอบของ Control Panel
+จะถูกนำไปใช้ในการทดลองสื่อสารกับอุปกรณ์
+ใน Workshop ถัดไป
+
+#### 3.10.2 Learning Objectives
+
+- เข้าใจ Document Object Model
+- เข้าใจ Event-Driven Programming
+- เข้าใจการใช้ Callback Function
+- สามารถจัดการ Connection State
+- ศึกษาการทำงานของ Color Picker
+- เข้าใจการแสดงสีด้วย Hexadecimal และ RGB
+- สามารถ Normalize ข้อมูลสำหรับ Gauge
+- เข้าใจการใช้ Event Log
+- ศึกษาการนำ Shared UI Components กลับมาใช้
+
+#### 3.10.3 Original Source Code
+
+Source Code ต้นฉบับของผู้สอน
+
+- [Workshop 02 Documentation](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/02-dom-basics.md)
+- [Workshop 02 Source Code](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/workshops/w02_dom_basics.ts)
+- [Shared UI Library](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/lib/ui.ts)
+
+ไฟล์ภายในโปรเจกต์ทดลอง
+
+| File | Responsibility |
+|---|---|
+| src/main.ts | Workshop selection |
+| src/workshops/w02_dom_basics.ts | Workshop logic |
+| src/lib/ui.ts | Shared DOM components |
+| src/styles.css | Shared visual styles |
+
+#### 3.10.4 Development Environment
+
+| Component | Actual Version |
+|---|---|
+| Operating System | Windows |
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Vite | 7.3.7 |
+| TypeScript | 5.9.3 |
+| Project | week03-app@0.1.0 |
+
+ใช้ Development Environment ที่ตรวจสอบแล้ว
+จาก Workshop 01 โดยไม่จำเป็นต้องติดตั้งซ้ำ
+
+#### 3.10.5 Workshop Selection
+
+เลือก Workshop 02 ผ่านไฟล์ main.ts
+
+```typescript
+import "./styles.css";
+
+import { run } from "./workshops/w02_dom_basics";
+
+run();
+```
+
+โปรเจกต์ใช้ฟังก์ชัน run()
+เป็นจุดเริ่มต้นของแต่ละ Workshop
+
+#### 3.10.6 Application Architecture
+
+```mermaid
+flowchart TD
+    A["main.ts"]
+    A --> B["Workshop 02"]
+    B --> C["run()"]
+    C --> D["Shared UI Library"]
+
+    D --> E["Connection Panel"]
+    D --> F["LED Color Panel"]
+    D --> G["Level Panel"]
+    D --> H["Log Panel"]
+
+    E --> I["DOM"]
+    F --> I
+    G --> I
+    H --> I
+
+    I --> J["Browser Rendering"]
+```
+
+Shared UI Library ทำหน้าที่สร้าง DOM Elements
+และจัดเตรียมฟังก์ชันสำหรับปรับปรุงการแสดงผล
+
+Workshop Logic ทำหน้าที่กำหนดพฤติกรรม
+ของแต่ละ Component
+
+#### 3.10.7 Shared UI Components
+
+| Component | Responsibility |
+|---|---|
+| el | Create DOM element |
+| title | Display workshop title |
+| panel | Group interface elements |
+| grid | Arrange panels |
+| button | Handle click event |
+| status | Display connection state |
+| swatch | Display selected color |
+| colorField | Receive color input |
+| gauge | Display normalized level |
+| slider | Receive numeric input |
+| logBox | Display event messages |
+
+การใช้ Shared UI Components
+ช่วยลดการเขียน Source Code ซ้ำ
+และทำให้สามารถนำ UI ไปใช้
+ใน Workshop อื่นได้
+
+#### 3.10.8 Document Object Model
+
+DOM เป็นโครงสร้างที่ Browser ใช้แทน
+องค์ประกอบภายในเอกสาร HTML
+
+JavaScript และ TypeScript สามารถเข้าถึง
+สร้าง และปรับปรุง DOM Elements
+เพื่อให้หน้าเว็บตอบสนองต่อผู้ใช้งาน
+
+ตัวอย่างเพิ่มเติมสำหรับอธิบายหลักการ
+
+```typescript
+const message = document.createElement("p");
+
+message.textContent = "ND02 Workshop 02";
+
+document.body.append(message);
+```
+
+| Method or Property | Purpose |
+|---|---|
+| createElement | Create HTML element |
+| textContent | Update text |
+| append | Add element to DOM |
+| className | Define CSS class |
+| style | Change visual appearance |
+
+#### 3.10.9 Event-Driven Programming
+
+โปรแกรมใช้แนวคิด Event-Driven Programming
+ในการตอบสนองต่อการกระทำของผู้ใช้
+
+```mermaid
+flowchart LR
+    A["User Action"]
+    A --> B["DOM Event"]
+    B --> C["Callback"]
+    C --> D["Component State"]
+    D --> E["DOM Update"]
+    E --> F["Browser Repaint"]
+```
+
+เมื่อผู้ใช้งานกดปุ่มหรือปรับค่าบนหน้าเว็บ
+Browser จะเรียก Callback ที่เกี่ยวข้อง
+
+Application จึงสามารถปรับปรุงการแสดงผล
+ตามเหตุการณ์ที่เกิดขึ้นได้
+
+#### 3.10.10 Callback Function
+
+Callback Function เป็นฟังก์ชันที่ถูกส่ง
+ไปเป็น Parameter ของฟังก์ชันอื่น
+
+ตัวอย่างเพิ่มเติม
+
+```typescript
+function executeTask(
+    callback: () => void
+): void {
+    callback();
+}
+
+executeTask(() => {
+    console.log("Task completed");
+});
+```
+
+ในโปรเจกต์ของผู้สอน
+Shared UI Library ใช้ Callback
+สำหรับรับเหตุการณ์จาก Button,
+Color Picker และ Slider
+
+แนวคิดนี้เป็นพื้นฐานสำคัญ
+สำหรับการรับ Telemetry และ Event
+จากระบบสื่อสารใน Workshop ถัดไป
+
+#### 3.10.11 Connection State
+
+Workshop 02 จำลองการเชื่อมต่อด้วย Stub
+
+| Action | Expected Status |
+|---|---|
+| Initial state | disconnected |
+| Connect stub | connected |
+| Disconnect | disconnected |
+
+```mermaid
+stateDiagram-v2
+    [*] --> Disconnected
+
+    Disconnected --> Connected: Connect stub
+    Connected --> Disconnected: Disconnect
+```
+
+สถานะ connected ใน Workshop นี้
+เป็นสถานะของ User Interface เท่านั้น
+
+ไม่มีการเปิด Serial Port
+หรือเชื่อมต่อ BLE Device
+
+#### 3.10.12 LED Color Control
+
+Color Picker ใช้เลือกสี RGB
+และแสดงผลในรูปแบบ Hexadecimal
+
+| Color | Hexadecimal | R | G | B |
+|---|---|---:|---:|---:|
+| Red | #ff0000 | 255 | 0 | 0 |
+| Green | #00ff00 | 0 | 255 | 0 |
+| Blue | #0000ff | 0 | 0 | 255 |
+| Yellow | #ffff00 | 255 | 255 | 0 |
+| White | #ffffff | 255 | 255 | 255 |
+| Black | #000000 | 0 | 0 | 0 |
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant P as Color Picker
+    participant C as Callback
+    participant S as Swatch
+    participant L as Log
+
+    U->>P: Select color
+    P->>C: Input event
+    C->>S: Update color
+    C->>L: Write simulated TX message
+```
+
+การเลือกสีทำให้ Swatch เปลี่ยนตาม
+และสร้างข้อความ TX ใน Event Log
+
+ตัวอย่างข้อความที่คาดหวัง
+
+```text
+→ led #ff0000
+→ led #00ff00
+→ led #0000ff
+```
+
+ข้อความข้างต้นเป็นตัวอย่างผลที่คาดหวัง
+ยังไม่ใช่ Log ที่บันทึกจากการทดลองจริง
+
+#### 3.10.13 Hexadecimal Color Representation
+
+รหัสสีแบบ Hexadecimal มีรูปแบบ
+
+```text
+#RRGGBB
+```
+
+แต่ละ Channel มีค่าระหว่าง 00 ถึง FF
+หรือ 0 ถึง 255 ในระบบเลขฐานสิบ
+
+ตัวอย่างเพิ่มเติมสำหรับการแปลงสี
+
+```typescript
+const hex = "#ff8000";
+
+const red = parseInt(hex.slice(1, 3), 16);
+const green = parseInt(hex.slice(3, 5), 16);
+const blue = parseInt(hex.slice(5, 7), 16);
+
+console.log(red, green, blue);
+```
+
+Expected output:
+
+```text
+255 128 0
+```
+
+การแปลงค่า RGB จะมีความสำคัญ
+เมื่อส่งคำสั่งควบคุม LED
+ผ่าน Serial Protocol ใน Workshop 05
+
+#### 3.10.14 Level Gauge and Normalization
+
+Slider ของ Workshop 02
+กำหนดค่าระหว่าง 0 ถึง 100
+
+Gauge รับค่าระหว่าง 0 ถึง 1
+
+จึงต้องแปลงค่าด้วยการ Normalize
+
+$$
+L = \frac{x}{100}
+$$
+
+เมื่อ x คือค่าจาก Slider
+และ L คือค่าที่ Normalize แล้ว
+
+| Slider Value | Normalized Value | Gauge Width |
+|---:|---:|---:|
+| 0 | 0.00 | 0% |
+| 25 | 0.25 | 25% |
+| 50 | 0.50 | 50% |
+| 75 | 0.75 | 75% |
+| 100 | 1.00 | 100% |
+
+```mermaid
+flowchart LR
+    A["Drive Slider"]
+    A --> B["Input Event"]
+    B --> C["Convert to Number"]
+    C --> D["Divide by 100"]
+    D --> E["Normalized Level"]
+    E --> F["Gauge Width"]
+```
+
+ตัวอย่างเสริมสำหรับอธิบายการ Normalize
+
+```typescript
+function normalize(value: number): number {
+    return value / 100;
+}
+
+console.log(normalize(75));
+```
+
+Expected output:
+
+```text
+0.75
+```
+
+Shared Gauge Component จำกัดค่าที่รับ
+ให้อยู่ในช่วง 0 ถึง 1
+ก่อนกำหนดความกว้างของแถบแสดงผล
+
+#### 3.10.15 Initial Value Observation
+
+Drive Slider ถูกกำหนดค่าเริ่มต้นเป็น 30
+
+อย่างไรก็ตาม Gauge จะได้รับค่าใหม่
+เมื่อ Callback ของ Slider ถูกเรียก
+
+Source Code ไม่ได้เรียก Callback
+เพื่อกำหนด Gauge ให้ตรงกับค่าเริ่มต้น
+ขณะสร้าง Slider โดยตรง
+
+จึงต้องตรวจสอบการแสดงผลก่อนและหลัง
+เกิด Input Event ในการทดลองจริง
+
+ยังไม่ได้แก้ไข Source Code
+เพื่อเปลี่ยนพฤติกรรมนี้
+
+#### 3.10.16 Event Log
+
+Shared UI Library รองรับข้อความ
+สามประเภท ได้แก่ TX, RX และ SYS
+
+| Log Type | Prefix | Purpose |
+|---|---|---|
+| tx | → | Outgoing command |
+| rx | ← | Incoming data |
+| sys | ! | System message |
+
+การแสดง Event Log ช่วยให้ผู้พัฒนา
+ติดตามพฤติกรรมของ Application
+และตรวจสอบการทำงานของ Callback
+
+Workshop 02 ใช้ข้อความ TX แบบจำลอง
+โดยยังไม่มีการส่งข้อมูลผ่าน Serial Port
+
+#### 3.10.17 Comparison with Week 02
+
+| Feature | Week 02 Application | Workshop 02 |
+|---|---|---|
+| Connection | Mock transport | Stub |
+| LED Color | Requested and confirmed | Selected color |
+| Command | Apply button | Color input callback |
+| Device Shadow | Implemented | Not implemented |
+| Level | Simulated audio level | Drive slider |
+| Disconnected Control | Partially disabled | Local controls available |
+| Communication | In-memory simulation | Local UI only |
+
+Workshop 02 เน้นพื้นฐาน DOM
+และ Event-Driven Programming
+
+ยังไม่ได้ออกแบบ Device Shadow
+หรือกลไกยืนยันผลจากอุปกรณ์
+
+#### 3.10.18 Experimental Procedure
+
+1. เปิดโปรเจกต์ week03-app
+2. เปิด Vite Development Server
+3. เลือก Workshop 02 ผ่าน main.ts
+4. ตรวจสอบการแสดง Control Panel
+5. กด Connect (stub)
+6. ตรวจสอบ Connection Status
+7. ตรวจสอบ System Log
+8. ทดลองเปลี่ยนสี LED
+9. ตรวจสอบสี Swatch
+10. ตรวจสอบ TX Log
+11. ทดลองปรับ Drive Slider
+12. ตรวจสอบการแสดง Level Gauge
+13. กด Disconnect
+14. ตรวจสอบการทำงานขณะ Disconnected
+15. บันทึกผลการทดลองจริง
+
+#### 3.10.19 Laboratory Results
+
+| Test ID | Test Description | Expected Result | Actual Result |
+|---|---|---|---|
+| W02-T01 | Open Workshop 02 | Control panel displayed | Pending |
+| W02-T02 | Connect stub | Status becomes connected | Pending |
+| W02-T03 | Connect system log | SYS log displayed | Pending |
+| W02-T04 | Change LED color | Swatch updated | Pending |
+| W02-T05 | Color command log | TX log displayed | Pending |
+| W02-T06 | Drive slider | Gauge updated | Pending |
+| W02-T07 | Disconnect | Status becomes disconnected | Pending |
+| W02-T08 | Controls while disconnected | Local controls remain functional | Pending |
+
+W02-T01 ถึง W02-T06 ครอบคลุม
+สาระสำคัญตาม Checkpoint ของผู้สอน
+
+W02-T07 และ W02-T08
+เป็นการตรวจสอบเพิ่มเติม
+ตามพฤติกรรมของ Source Code
+
+#### 3.10.20 Additional Observations
+
+| Observation | Actual Result |
+|---|---|
+| Initial Drive Slider value | Pending |
+| Initial Gauge display | Pending |
+| Gauge at Drive 0 | Pending |
+| Gauge at Drive 50 | Pending |
+| Gauge at Drive 100 | Pending |
+| LED color after Disconnect | Pending |
+| Drive Slider after Disconnect | Pending |
+
+#### 3.10.21 Discussion
+
+Workshop 02 แสดงหลักการสร้าง User Interface
+ที่ตอบสนองต่อเหตุการณ์ของผู้ใช้งาน
+
+การใช้ Shared UI Library ช่วยให้
+สามารถนำ Component กลับมาใช้ได้
+และแยก Logic ของ Application
+ออกจากรายละเอียดการสร้าง DOM
+
+แนวคิด Event-Driven Programming
+สามารถเชื่อมโยงกับการเขียนโปรแกรม
+ระบบสมองกลฝังตัวที่ตอบสนองต่อเหตุการณ์
+
+ผลการวิเคราะห์จากการทดลองจริง
+จะเพิ่มเติมหลังจากดำเนินการครบตามแผน
+
+#### 3.10.22 Laboratory Conclusion
+
+ผลการทดลอง Workshop 02: Pending
+
+Physical Hardware Communication: Not tested
+
+---
+
+### 3.11 Workshop 03: Serial Plumbing
+
+#### 3.11.1 Introduction
+
+Workshop 03 มุ่งเน้นการสร้างช่องทางสื่อสาร
+ระหว่าง Web Application และ Device
+
+การทดลองใช้ Python Fake Device
+ทำหน้าที่จำลองไมโครคอนโทรลเลอร์
+และใช้ Virtual Serial Port
+เป็นช่องทางรับส่งข้อมูล
+
+กิจกรรมนี้แตกต่างจาก Workshop 02
+ซึ่งเป็นการจำลองการทำงานภายใน Browser
+
+Workshop 03 มีการรับส่งข้อมูล
+ผ่าน Serial Interface ของระบบปฏิบัติการจริง
+
+อย่างไรก็ตาม ข้อมูลยังถูกสร้างจากโปรแกรม Python
+ไม่ได้มาจากเซนเซอร์หรือ ESP32-S3 จริง
+
+#### 3.11.2 Learning Objectives
+
+- เข้าใจหลักการ Virtual Serial Port
+- เข้าใจการสื่อสารแบบ Full Duplex
+- สามารถใช้งาน Python Fake Device
+- เข้าใจการเปิด Serial Port ผ่าน Browser
+- เข้าใจ Byte Stream และ Text Decoding
+- เข้าใจ JSON-lines Protocol
+- สามารถตรวจสอบ Raw Telemetry
+- เข้าใจ Sequence Number และ Timestamp
+- สามารถวิเคราะห์ช่องทางสื่อสารเบื้องต้น
+
+#### 3.11.3 Original Source Code
+
+ใช้ Source Code ต้นฉบับของผู้สอน
+
+- [Workshop 03 Documentation](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/03-serial-plumbing.md)
+- [Python Fake Device](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/device/fake_device.py)
+- [Raw Console](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/workshops/w03_raw_console.ts)
+- [Web Serial Library](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/lib/serial.ts)
+
+| File | Responsibility |
+|---|---|
+| device/fake_device.py | Simulated device |
+| src/main.ts | Workshop selection |
+| src/workshops/w03_raw_console.ts | Raw serial console |
+| src/lib/serial.ts | Serial communication |
+| src/lib/ui.ts | Shared UI components |
+
+การทดลองใช้ Source Code ของผู้สอน
+โดยปรับเฉพาะ Workshop Selection
+และหมายเลข COM Port ที่ใช้รันโปรแกรม
+
+#### 3.11.4 Development Environment
+
+| Component | Actual Version / Configuration |
+|---|---|
+| Operating System | Windows |
+| PowerShell | 7.6.11 |
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Python | 3.11.9 |
+| pyserial | 3.5 |
+| Vite | 7.3.7 |
+| TypeScript | 5.9.3 |
+| Virtual Serial Driver | Eltima |
+| Virtual Serial Pair | COM3 and COM8 |
+
+ใช้เครื่องมือที่ผ่านการตรวจสอบแล้ว
+จาก Development Environment และ Workshop 01
+
+ไม่จำเป็นต้องติดตั้ง Python, pyserial
+หรือ Virtual Serial Driver เพิ่มเติม
+
+#### 3.11.5 Virtual Serial Port
+
+Virtual Serial Port Pair ทำหน้าที่เสมือน
+สายสื่อสาร Serial ที่มีปลายสองด้าน
+
+ข้อมูลที่เขียนจาก Port ด้านหนึ่ง
+สามารถรับได้จาก Port อีกด้านหนึ่ง
+
+Virtual Serial Driver ที่ติดตั้งอยู่เดิม
+เป็น Eltima Software
+
+จึงเลือกใช้ Eltima แทน com0com
+ตามทางเลือกที่ระบุในเอกสารผู้สอน
+
+| Port | Assigned Application |
+|---|---|
+| COM3 | Python Fake Device |
+| COM8 | Browser Web Serial |
+
+```mermaid
+flowchart LR
+    A["Python Fake Device"]
+    A <--> B["COM3"]
+    B <-->|Eltima Virtual Cable| C["COM8"]
+    C <--> D["Web Serial API"]
+    D <--> E["Raw Console"]
+```
+
+Python และ Browser ต้องเปิดคนละ Port
+ภายในคู่ Virtual Serial Port เดียวกัน
+
+#### 3.11.6 Serial Configuration
+
+| Parameter | Default Configuration |
+|---|---|
+| Baud Rate | 115200 |
+| Data Bits | 8 |
+| Parity | None |
+| Stop Bits | 1 |
+| Read Timeout | 0.1 second |
+| Telemetry Rate | 5 Hz |
+| Communication | Full Duplex |
+| Protocol | JSON-lines |
+
+ค่าความถี่ 5 Hz เป็นค่าที่กำหนด
+ในโปรแกรม Fake Device
+
+ยังไม่ได้วัดอัตราการส่งข้อมูลจริง
+
+#### 3.11.7 Python Fake Device
+
+Fake Device ทำหน้าที่จำลองอุปกรณ์
+ที่สามารถสร้างข้อมูล Telemetry
+และรับคำสั่งควบคุมผ่าน Serial Port
+
+| Component | Responsibility |
+|---|---|
+| argparse | Read command-line arguments |
+| serial | Serial communication |
+| math | Generate waveform |
+| random | Generate noise |
+| json | Encode and decode messages |
+| time | Timing and timestamp |
+| seq | Telemetry sequence |
+| led_state | Simulated RGB state |
+| buf | Incoming message buffer |
+
+```mermaid
+flowchart TD
+    A["Start Fake Device"]
+    A --> B["Open COM3"]
+    B --> C["Initialize state"]
+    C --> D{"Time to send?"}
+
+    D -->|Yes| E["Generate telemetry"]
+    E --> F["Encode JSON"]
+    F --> G["Write Serial"]
+    G --> H["Increment sequence"]
+
+    H --> I["Check incoming commands"]
+    D -->|No| I
+
+    I --> J{"Command received?"}
+    J -->|Yes| K["Process command"]
+    K --> D
+    J -->|No| D
+```
+
+Fake Device สามารถรับส่งข้อมูล
+ผ่าน Serial Port เดียวกันได้
+
+อย่างไรก็ตาม Workshop 03 เน้นการตรวจสอบ
+เส้นทางรับข้อมูลจาก Device ไปยัง Browser
+
+#### 3.11.8 Telemetry Signal Generation
+
+จาก Source Code ผู้สอนกำหนดให้ Level
+เปลี่ยนแปลงตามฟังก์ชันไซน์ร่วมกับ Random Noise
+
+$$
+L(t)=0.5+0.4\sin(2t)+\varepsilon
+$$
+
+| Parameter | Value |
+|---|---|
+| Offset | 0.5 |
+| Amplitude | 0.4 |
+| Angular Frequency | 2 rad/s |
+| Noise Range | -0.05 to 0.05 |
+| Output Range | 0–1 |
+| Decimal Precision | 3 digits |
+
+โปรแกรมจำกัดค่า Level ให้อยู่ในช่วง 0–1
+ก่อนนำไปสร้าง Telemetry
+
+ข้อมูลดังกล่าวเป็นข้อมูลจำลอง
+ไม่ได้มาจากการตรวจวัดเซนเซอร์จริง
+
+ตัวอย่างเสริมสำหรับอธิบายหลักการ
+จำกัดช่วงข้อมูล
+
+```python
+def clamp_level(value):
+    return round(max(0.0, min(1.0, value)), 3)
+```
+
+ตัวอย่างนี้ใช้ประกอบการศึกษา
+ไม่ได้เพิ่มลงใน Source Code ผู้สอน
+
+#### 3.11.9 Telemetry Rate
+
+Fake Device กำหนด Telemetry Rate
+เริ่มต้นเป็น 5 Hz
+
+ความสัมพันธ์ระหว่างความถี่และคาบเวลาคือ
+
+$$
+T=\frac{1}{f}
+$$
+
+เมื่อกำหนดความถี่เป็น 5 Hz
+
+$$
+T=\frac{1}{5}=0.2\ seconds
+$$
+
+| Telemetry Rate | Nominal Period |
+|---:|---:|
+| 1 Hz | 1000 ms |
+| 5 Hz | 200 ms |
+| 10 Hz | 100 ms |
+| 20 Hz | 50 ms |
+
+ค่าดังกล่าวเป็นค่าจากการคำนวณ
+ไม่ใช่ผลการวัด Sampling Rate จริง
+
+#### 3.11.10 JSON-lines Protocol
+
+JSON-lines ใช้ JSON Object
+หนึ่งข้อความต่อหนึ่งบรรทัด
+
+จุดสิ้นสุดของข้อความกำหนดด้วย newline
+
+ตัวอย่างข้อมูล Telemetry สำหรับการอธิบาย
+
+```json
+{"type":"telemetry","seq":25,"level":0.75,"ts_ms":1796960000000}
+```
+
+| Field | Type | Description |
+|---|---|---|
+| type | string | Message type |
+| seq | number | Sequence number |
+| level | number | Normalized telemetry level |
+| ts_ms | number | Device timestamp in milliseconds |
+
+ตัวอย่าง JSON ข้างต้นเป็นข้อมูลสมมติ
+ไม่ใช่ผลที่คัดลอกจากการทดลองจริง
+
+```mermaid
+flowchart LR
+    A["Python Dictionary"]
+    A --> B["JSON Encoding"]
+    B --> C["Append newline"]
+    C --> D["Encode to Bytes"]
+    D --> E["Serial COM3"]
+    E --> F["Serial COM8"]
+    F --> G["Browser"]
+```
+
+#### 3.11.11 Web Serial Library
+
+ไฟล์ serial.ts ทำหน้าที่จัดการ
+การเชื่อมต่อ Serial Port
+และการรับส่งข้อมูลในรูปแบบ Stream
+
+| API or Function | Responsibility |
+|---|---|
+| requestPort | Request serial device |
+| port.open | Open serial port |
+| TextDecoderStream | Decode incoming bytes |
+| TextEncoderStream | Encode outgoing text |
+| reader.read | Read incoming data |
+| buffer | Accumulate incomplete messages |
+| onLine | Deliver complete line |
+| write | Send text with newline |
+| close | Close connection |
+
+การแยก Serial Library ออกจาก Workshop
+ช่วยให้สามารถนำการสื่อสารไปใช้
+ใน Workshop อื่นได้
+
+#### 3.11.12 Byte Stream and Message Framing
+
+ข้อมูลที่ได้รับจาก Serial Port
+อาจมาเป็นหลาย Chunk
+
+Application จึงต้องสะสมข้อมูล
+จนพบตัวกำหนดจุดสิ้นสุดของข้อความ
+
+```mermaid
+flowchart TD
+    A["Incoming Serial Bytes"]
+    A --> B["Decode Text"]
+    B --> C["Append to Buffer"]
+    C --> D{"Newline found?"}
+
+    D -->|No| E["Wait for next chunk"]
+    E --> A
+
+    D -->|Yes| F["Extract complete line"]
+    F --> G["Invoke onLine callback"]
+    G --> H["Display raw message"]
+    H --> D
+```
+
+Source Code ต้นฉบับใช้ newline
+ในการแยกข้อความแต่ละบรรทัด
+
+Workshop 03 ยังไม่ได้ Parse JSON
+เพื่อแสดงค่าบน Gauge
+
+#### 3.11.13 Raw Serial Console
+
+Raw Console ทำหน้าที่แสดงข้อมูล
+ที่รับผ่าน Serial Port ทีละบรรทัด
+
+| Component | Responsibility |
+|---|---|
+| Connect Button | Open serial connection |
+| Connection Status | Display connection result |
+| Line Counter | Count received lines |
+| Raw Log | Display incoming text |
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant B as Browser
+    participant V as Virtual Serial
+    participant P as Python Device
+
+    P->>V: Generate telemetry
+
+    U->>B: Click Connect
+    B->>U: Show serial port picker
+    U->>B: Select COM8
+    B->>V: Open serial port
+
+    loop Telemetry transmission
+        P->>V: Send JSON line via COM3
+        V->>B: Deliver bytes via COM8
+        B->>B: Decode and frame line
+        B-->>U: Display raw data
+    end
+```
+
+#### 3.11.14 Experimental Procedure
+
+ตรวจสอบ Python และ pyserial
+
+```powershell
+py -3.11 --version
+
+py -3.11 -c "import serial; print(serial.__version__)"
+
+py -3.11 -m serial.tools.list_ports -v
+```
+
+เปิดโปรแกรม Fake Device
+
+```powershell
+py -3.11 .\device\fake_device.py COM3
+```
+
+เปิด Development Server
+หาก Server เดิมไม่ได้ทำงานอยู่
+
+```powershell
+npm run dev
+```
+
+เลือก Workshop 03 ผ่าน main.ts
+
+```typescript
+import "./styles.css";
+
+import { run } from "./workshops/w03_raw_console";
+
+run();
+```
+
+ขั้นตอนการทดลอง
+
+1. ตรวจสอบ Virtual Serial Port COM3 และ COM8
+2. เปิด Python Fake Device ผ่าน COM3
+3. เปิด Workshop 03 ใน Chrome
+4. กด Connect
+5. เลือก COM8
+6. ตรวจสอบ Connection Status
+7. ตรวจสอบ Raw JSON Lines
+8. สังเกต Browser Line Counter
+9. สังเกต Sequence Number
+10. ตรวจสอบ Level และ Timestamp
+11. บันทึกผลการทดลองจริง
+
+#### 3.11.15 Laboratory Results
+
+การทดลอง Workshop 03: Serial Plumbing
+มีวัตถุประสงค์เพื่อศึกษาการรับส่งข้อมูล
+ระหว่าง Python Fake Device และ Web Application
+ผ่าน Virtual Serial Port ของ Windows
+
+การทดลองใช้ Virtual Serial Driver ของ Eltima
+ที่ติดตั้งอยู่เดิม โดยกำหนดคู่ COM3 และ COM8
+สำหรับ Python และ Browser ตามลำดับ
+
+##### Actual Test Results
+
+| Test ID | Test Description | Actual Result | Status |
+|---|---|---|---|
+| W03-T01 | Virtual Serial Pair | COM3 and COM8 previously detected | PASS |
+| W03-T02 | Start Python Fake Device | Telemetry received; startup log not recorded | Indirectly verified |
+| W03-T03 | Browser Serial Picker | Exact selected port not recorded | Not recorded |
+| W03-T04 | Connect Serial | Port open — listening | PASS |
+| W03-T05 | Receive Raw Data | 34 JSON lines recorded | PASS |
+| W03-T06 | Sequence Verification | Sequence 233–266, no gaps | PASS |
+| W03-T07 | Telemetry Level | All observed levels within 0–1 | PASS |
+| W03-T08 | Timestamp | Increasing timestamps | PASS |
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Defined Test Cases | 8 |
+| Directly Confirmed PASS | 6 |
+| Indirectly Verified | 1 |
+| Not Recorded | 1 |
+| Confirmed Failures | 0 |
+
+ผลการทดลองยืนยันการเปิด Serial Port
+และการรับข้อมูล Telemetry ได้สำเร็จ
+
+อย่างไรก็ตาม ยังไม่ได้บันทึกข้อความ
+จาก Python Terminal และหมายเลข Port
+ที่เลือกใน Browser โดยตรง
+
+จึงแยกการยืนยันความสำเร็จของการรับข้อมูล
+ออกจากความครบถ้วนของหลักฐานการทดลอง
+
+##### Serial Communication Result
+
+ข้อความจาก Raw Console จริง
+
+```text
+! port open — listening
+```
+
+ผลดังกล่าวแสดงว่า Application
+สามารถเปิด Serial Port ได้สำเร็จ
+และเริ่มรับข้อมูลจาก Serial Stream
+
+```mermaid
+flowchart LR
+    A["Python Fake Device"]
+    A --> B["Virtual Serial Port"]
+    B --> C["Windows Serial Interface"]
+    C --> D["Web Serial API"]
+    D --> E["Raw Console"]
+    E --> F["34 Received JSON Lines"]
+```
+
+แผนภาพแสดงเส้นทางการสื่อสาร
+ตามสถาปัตยกรรมที่กำหนดไว้ในการทดลอง
+
+#### 3.11.16 Actual Telemetry Record
+
+##### Raw Serial Data
+
+ข้อมูลที่คัดลอกจาก Raw Console
+จำนวน 34 ข้อความ
+
+```text
+! port open — listening
+
+← #1  {"type": "telemetry", "seq": 233, "level": 0.891, "ts_ms": 1796962821817}
+← #2  {"type": "telemetry", "seq": 234, "level": 0.784, "ts_ms": 1796962822039}
+← #3  {"type": "telemetry", "seq": 235, "level": 0.664, "ts_ms": 1796962822261}
+← #4  {"type": "telemetry", "seq": 236, "level": 0.453, "ts_ms": 1796962822483}
+← #5  {"type": "telemetry", "seq": 237, "level": 0.332, "ts_ms": 1796962822706}
+← #6  {"type": "telemetry", "seq": 238, "level": 0.176, "ts_ms": 1796962822927}
+← #7  {"type": "telemetry", "seq": 239, "level": 0.077, "ts_ms": 1796962823148}
+← #8  {"type": "telemetry", "seq": 240, "level": 0.157, "ts_ms": 1796962823370}
+← #9  {"type": "telemetry", "seq": 241, "level": 0.182, "ts_ms": 1796962823591}
+← #10  {"type": "telemetry", "seq": 242, "level": 0.281, "ts_ms": 1796962823813}
+← #11  {"type": "telemetry", "seq": 243, "level": 0.447, "ts_ms": 1796962824036}
+← #12  {"type": "telemetry", "seq": 244, "level": 0.643, "ts_ms": 1796962824257}
+← #13  {"type": "telemetry", "seq": 245, "level": 0.784, "ts_ms": 1796962824479}
+← #14  {"type": "telemetry", "seq": 246, "level": 0.857, "ts_ms": 1796962824701}
+← #15  {"type": "telemetry", "seq": 247, "level": 0.875, "ts_ms": 1796962824922}
+← #16  {"type": "telemetry", "seq": 248, "level": 0.874, "ts_ms": 1796962825144}
+← #17  {"type": "telemetry", "seq": 249, "level": 0.702, "ts_ms": 1796962825366}
+← #18  {"type": "telemetry", "seq": 250, "level": 0.489, "ts_ms": 1796962825588}
+← #19  {"type": "telemetry", "seq": 251, "level": 0.327, "ts_ms": 1796962825810}
+← #20  {"type": "telemetry", "seq": 252, "level": 0.246, "ts_ms": 1796962826032}
+← #21  {"type": "telemetry", "seq": 253, "level": 0.138, "ts_ms": 1796962826255}
+← #22  {"type": "telemetry", "seq": 254, "level": 0.092, "ts_ms": 1796962826478}
+← #23  {"type": "telemetry", "seq": 255, "level": 0.186, "ts_ms": 1796962826701}
+← #24  {"type": "telemetry", "seq": 256, "level": 0.332, "ts_ms": 1796962826923}
+← #25  {"type": "telemetry", "seq": 257, "level": 0.482, "ts_ms": 1796962827145}
+← #26  {"type": "telemetry", "seq": 258, "level": 0.641, "ts_ms": 1796962827367}
+← #27  {"type": "telemetry", "seq": 259, "level": 0.789, "ts_ms": 1796962827588}
+← #28  {"type": "telemetry", "seq": 260, "level": 0.926, "ts_ms": 1796962827810}
+← #29  {"type": "telemetry", "seq": 261, "level": 0.868, "ts_ms": 1796962828031}
+← #30  {"type": "telemetry", "seq": 262, "level": 0.791, "ts_ms": 1796962828253}
+← #31  {"type": "telemetry", "seq": 263, "level": 0.729, "ts_ms": 1796962828476}
+← #32  {"type": "telemetry", "seq": 264, "level": 0.535, "ts_ms": 1796962828699}
+← #33  {"type": "telemetry", "seq": 265, "level": 0.326, "ts_ms": 1796962828920}
+← #34  {"type": "telemetry", "seq": 266, "level": 0.202, "ts_ms": 1796962829142}
+```
+
+##### Telemetry Data Structure
+
+ตัวอย่างข้อมูลจริงจากข้อความแรก
+
+```json
+{
+    "type": "telemetry",
+    "seq": 233,
+    "level": 0.891,
+    "ts_ms": 1796962821817
+}
+```
+
+| Field | Actual Value | Description |
+|---|---|---|
+| type | telemetry | Message classification |
+| seq | 233 | Device sequence number |
+| level | 0.891 | Normalized telemetry level |
+| ts_ms | 1796962821817 | Device timestamp |
+
+หมายเลข #1 ใน Raw Console
+เป็นตัวนับบรรทัดที่ Browser ได้รับ
+
+ส่วน seq เป็นตัวนับข้อความจาก Device
+
+ทั้งสองค่าไม่จำเป็นต้องเริ่มต้นพร้อมกัน
+เนื่องจาก Device สามารถเริ่มส่งข้อมูล
+ก่อน Browser เปิด Serial Port
+
+##### Descriptive Statistics
+
+| Parameter | Actual Result |
+|---|---:|
+| Recorded Messages | 34 |
+| First Sequence Number | 233 |
+| Last Sequence Number | 266 |
+| Minimum Level | 0.077 |
+| Maximum Level | 0.926 |
+| Mean Level | 0.50818 |
+| Level Range | 0.849 |
+| First Timestamp | 1796962821817 |
+| Last Timestamp | 1796962829142 |
+
+##### Sequence Continuity Analysis
+
+จำนวนข้อความที่คาดว่าจะได้รับ
+ภายในช่วง Sequence ที่บันทึก
+
+$$
+N_{expected}=Seq_{last}-Seq_{first}+1
+$$
+
+$$
+N_{expected}=266-233+1=34
+$$
+
+จำนวนข้อความที่ได้รับจริงเท่ากับ 34
+
+$$
+Missing\ Messages=34-34=0
+$$
+
+$$
+Observed\ Loss\ Rate=
+\frac{0}{34}\times100=0\%
+$$
+
+| Verification | Actual Result |
+|---|---|
+| Expected Messages in Recorded Range | 34 |
+| Received Messages | 34 |
+| Missing Sequence Numbers | 0 |
+| Duplicate Sequence Numbers | 0 |
+| Sequence Continuity | PASS |
+
+ไม่พบ Sequence Number ที่ขาดหาย
+หรือซ้ำกันในชุดข้อมูลที่บันทึก
+
+ผลดังกล่าวครอบคลุมเฉพาะช่วง
+Sequence 233–266
+
+ไม่สามารถนำไปสรุปอัตราการสูญหาย
+ตลอดระยะเวลาการทำงานทั้งหมดได้
+
+##### Actual Signal Characteristics
+
+ค่าระดับ Telemetry ทั้ง 34 ข้อความ
+สามารถนำมาแสดงด้วย Mermaid ดังนี้
+
+```mermaid
+xychart-beta
+    title "Actual Received Telemetry"
+    x-axis "Sequence Number" 233 --> 266
+    y-axis "Normalized Level" 0 --> 1
+    line [0.891, 0.784, 0.664, 0.453, 0.332, 0.176, 0.077, 0.157, 0.182, 0.281, 0.447, 0.643, 0.784, 0.857, 0.875, 0.874, 0.702, 0.489, 0.327, 0.246, 0.138, 0.092, 0.186, 0.332, 0.482, 0.641, 0.789, 0.926, 0.868, 0.791, 0.729, 0.535, 0.326, 0.202]
+```
+
+ข้อมูลมีลักษณะเพิ่มขึ้นและลดลงเป็นคาบ
+สอดคล้องกับหลักการสร้างข้อมูลใน
+fake_device.py ของผู้สอน
+
+สมการที่ใช้สร้างสัญญาณจำลองคือ
+
+$$
+L(t)=0.5+0.4\sin(2t)+\varepsilon
+$$
+
+โดย Random Noise มีค่าอยู่ในช่วง
+-0.05 ถึง 0.05
+
+ค่าเฉลี่ยจากข้อมูลที่บันทึกเท่ากับ 0.50818
+ซึ่งใกล้เคียงกับ Offset 0.5
+ที่กำหนดใน Source Code
+
+ค่า Level ทุกข้อความที่บันทึก
+อยู่ภายในช่วง 0–1
+
+##### Telemetry Timing Analysis
+
+ระยะเวลาระหว่างข้อความแรก
+และข้อความสุดท้าย
+
+$$
+\Delta t=1796962829142-1796962821817
+$$
+
+$$
+\Delta t=7325\ ms
+$$
+
+ข้อมูล 34 ข้อความมีช่วงเวลา
+ระหว่างข้อความทั้งหมด 33 ช่วง
+
+$$
+T_{avg}=\frac{7325}{33}
+$$
+
+$$
+T_{avg}=221.97\ ms
+$$
+
+ประมาณอัตราการส่งข้อมูลจาก Timestamp
+
+$$
+f_{actual}=\frac{1000}{221.97}
+$$
+
+$$
+f_{actual}\approx4.505\ Hz
+$$
+
+| Timing Parameter | Actual Result |
+|---|---:|
+| Number of Samples | 34 |
+| Number of Intervals | 33 |
+| Observation Duration | 7.325 s |
+| Minimum Interval | 221 ms |
+| Maximum Interval | 223 ms |
+| Mean Interval | 221.97 ms |
+| Sample Standard Deviation of Interval | 0.684 ms |
+| Estimated Telemetry Rate | 4.505 Hz |
+
+ระยะเวลาระหว่างข้อความที่บันทึก
+มีค่าอยู่ระหว่าง 221–223 milliseconds
+
+ผลดังกล่าวแสดงความสม่ำเสมอ
+ของ Timestamp ในช่วงที่นำมาวิเคราะห์
+
+ยังไม่ได้วัดระยะเวลาที่ Browser
+รับหรือแสดงข้อมูลแต่ละข้อความโดยตรง
+
+##### Comparison with Default Telemetry Rate
+
+โปรแกรม fake_device.py ของผู้สอน
+กำหนดค่า Telemetry Rate เริ่มต้นเป็น 5 Hz
+
+คาบเวลาตามค่าที่กำหนด
+
+$$
+T_{target}=\frac{1000}{5}=200\ ms
+$$
+
+| Parameter | Default Target | Observed Result |
+|---|---:|---:|
+| Telemetry Rate | 5.000 Hz | 4.505 Hz |
+| Telemetry Interval | 200 ms | 221.97 ms |
+| Rate Deviation | 0% | -9.90% |
+
+```mermaid
+xychart-beta
+    title "Target and Observed Telemetry Rate"
+    x-axis ["Default Target", "Observed"]
+    y-axis "Telemetry Rate (Hz)" 0 --> 6
+    bar [5.000, 4.505]
+```
+
+ค่าที่ประมาณได้จาก Timestamp
+ต่ำกว่าความถี่เริ่มต้นที่กำหนดประมาณ 9.90%
+
+อย่างไรก็ตาม ยังไม่ได้บันทึก Startup Log
+เพื่อยืนยัน Parameter ที่ใช้รัน Python โดยตรง
+
+ผลการเปรียบเทียบนี้จึงใช้ค่า Default Rate
+ใน Source Code เป็นค่าอ้างอิง
+
+##### Timing Behavior Discussion
+
+จากการตรวจสอบ Source Code พบว่า
+องค์ประกอบที่อาจมีผลต่อระยะเวลาการส่งข้อมูล
+ประกอบด้วย
+
+- Serial Read Timeout
+- Python Sleep Interval
+- การกำหนดเวลาส่งข้อมูลรอบถัดไป
+- Windows Process Scheduling
+
+โปรแกรม Fake Device ใช้ Serial Read
+ที่กำหนด Timeout เป็น 0.1 วินาที
+
+เมื่อไม่มีข้อมูลคำสั่งเข้ามา
+โปรแกรมยังมีการหยุดรอช่วงเวลาสั้น ๆ
+ก่อนทำงานรอบถัดไป
+
+องค์ประกอบเหล่านี้อาจทำให้
+อัตราการส่งข้อมูลจริงแตกต่างจากค่าที่กำหนด
+
+การทดลองครั้งนี้ยังไม่ได้แยกวัด
+ระยะเวลาการทำงานของแต่ละองค์ประกอบ
+จึงไม่สามารถยืนยันสาเหตุของความคลาดเคลื่อน
+ได้โดยตรง
+
+##### Communication Evidence Summary
+
+| Evidence | Result |
+|---|---|
+| Virtual Serial Driver Detection | PASS |
+| Planned Python Port | COM3 |
+| Planned Browser Port | COM8 |
+| Exact Python Startup Log | Not recorded |
+| Exact Selected Browser Port | Not recorded |
+| Serial Port Open | PASS |
+| Raw JSON Reception | PASS |
+| Received Message Count | 34 |
+| Sequence Continuity | PASS |
+| Observed Level Range | PASS |
+| Timestamp Continuity | PASS |
+| Actual Serial Write | Not tested |
+| Physical Hardware | Not tested |
+
+#### 3.11.17 Limitations
+
+การทดลองมีข้อจำกัดดังนี้
+
+- ใช้ข้อมูลจาก Python Fake Device
+- ใช้ Virtual Serial Port แทนสายสื่อสารจริง
+- วิเคราะห์ข้อมูลที่บันทึกเพียง 34 ข้อความ
+- ไม่ได้บันทึกข้อความ Python Startup Log
+- ไม่ได้บันทึกหมายเลข Port ที่เลือกใน Browser
+- ยังไม่ได้วัด End-to-End Latency
+- ยังไม่ได้วัด Serial Throughput
+- ยังไม่ได้ทดสอบ Fragmented Chunk โดยเฉพาะ
+- ยังไม่ได้ทดสอบ Serial Write
+- ยังไม่ได้เชื่อมต่อ ESP32-S3 จริง
+- ยังไม่ได้ทดสอบความเสถียรระยะยาว
+
+ค่า Telemetry Rate ที่คำนวณได้
+มาจาก Timestamp ที่ Device สร้างขึ้น
+
+ไม่ใช่การวัดเวลาระหว่างการรับข้อมูล
+หรือการวาด Gauge ของ Browser
+
+ผลการทดลองจึงไม่สามารถนำไปสรุป
+ประสิทธิภาพด้าน Latency และ Throughput
+ของระบบทั้งหมดได้
+
+#### 3.11.18 Discussion
+
+ผลการทดลอง Workshop 03 ยืนยันว่า
+Web Application สามารถเปิด Serial Port
+และรับข้อมูลในรูปแบบ JSON-lines ได้สำเร็จ
+
+กิจกรรมนี้แตกต่างจาก Workshop 02
+เนื่องจากข้อมูลไม่ได้เกิดจากการปรับค่า
+ภายใน User Interface โดยตรง
+
+ข้อมูลถูกสร้างจากโปรแกรม Device
+ที่ทำงานแยกจาก Browser
+และส่งผ่าน Serial Interface
+
+##### Comparison with Workshop 02
+
+| Feature | Workshop 02 | Workshop 03 |
+|---|---|---|
+| Connection | Stub | Serial Port |
+| Device | Local UI | Python Fake Device |
+| Data Source | Slider | Simulated waveform |
+| Transport | None | Virtual Serial |
+| Message Format | Local event | JSON-lines |
+| Sequence Number | None | Available |
+| Timestamp | None | Available |
+| Raw Data Reception | Not tested | PASS |
+| Physical Hardware | Not tested | Not tested |
+
+##### Layered Communication Architecture
+
+```mermaid
+flowchart TD
+    A["Device Data Generation"]
+    A --> B["JSON Encoding"]
+    B --> C["Serial Transport"]
+    C --> D["Byte Stream"]
+    D --> E["Text Decoding"]
+    E --> F["Line Framing"]
+    F --> G["Raw Console"]
+    G --> H["Workshop 04: Protocol Parsing"]
+    H --> I["Live Telemetry Gauge"]
+```
+
+การแยกหน้าที่ของระบบสื่อสาร
+ออกเป็นหลาย Layer
+ช่วยให้สามารถตรวจสอบปัญหา
+ได้ตามลำดับการทำงาน
+
+เมื่อสามารถรับ Raw JSON Lines ได้แล้ว
+จึงสามารถพัฒนา Protocol Parser
+และส่วนแสดงข้อมูล Telemetry ต่อไปได้
+
+##### Application to Teaching and Learning
+
+การใช้ Python Fake Device
+ร่วมกับ Virtual Serial Port
+สามารถนำไปใช้จัดกิจกรรมการเรียนรู้
+ด้านไมโครคอนโทรลเลอร์และ IoT
+
+นักศึกษาสามารถทดลองสร้างข้อมูล
+และพัฒนา Application สำหรับรับข้อมูล
+ก่อนนำไปเชื่อมต่อกับอุปกรณ์จริง
+
+| Learning Activity | Expected Learning Outcome |
+|---|---|
+| Generate simulated signal | Understand sensor data models |
+| Encode JSON | Understand data structures |
+| Send through serial port | Understand communication interfaces |
+| Inspect raw messages | Develop debugging skills |
+| Analyze sequence numbers | Understand message continuity |
+| Analyze timestamps | Understand telemetry timing |
+| Compare target and actual rate | Understand timing limitations |
+
+กิจกรรมดังกล่าวเป็นข้อเสนอ
+สำหรับการนำองค์ความรู้ไปใช้ในการสอน
+
+ยังไม่ได้ประเมินผลการเรียนรู้
+กับนักศึกษาจริง
+
+##### Learning Reflection
+
+จากการทดลองทำให้เข้าใจความแตกต่าง
+ระหว่างการจำลองข้อมูลภายใน Application
+กับการจำลอง Device ที่ส่งข้อมูล
+ผ่าน Communication Interface
+
+การใช้ Virtual Serial Port
+ช่วยให้สามารถพัฒนาและตรวจสอบระบบ
+โดยไม่ต้องรอ Firmware หรือฮาร์ดแวร์จริง
+
+Sequence Number และ Timestamp
+เป็นข้อมูลสำคัญสำหรับตรวจสอบ
+ความต่อเนื่องและช่วงเวลาของ Telemetry
+
+ผลการวิเคราะห์ยังแสดงให้เห็นว่า
+ความถี่ที่กำหนดในโปรแกรม
+อาจแตกต่างจากความถี่ที่เกิดขึ้นจริง
+
+องค์ความรู้ดังกล่าวมีความสำคัญ
+ต่อการพัฒนาระบบ Monitor and Control
+ระบบ IoT และ Digital Twin
+
+#### 3.11.19 Laboratory Conclusion
+
+การทดลอง Workshop 03: Serial Plumbing
+บรรลุเป้าหมายหลักด้านการรับข้อมูล
+ผ่าน Serial Port
+
+สามารถรับข้อความ JSON-lines
+และบันทึกข้อมูลได้จำนวน 34 ข้อความ
+
+Sequence Number อยู่ในช่วง 233–266
+โดยไม่พบ Sequence Number ที่ขาดหาย
+ในชุดข้อมูลที่บันทึกไว้
+
+ค่า Level อยู่ระหว่าง 0.077–0.926
+และมีค่าเฉลี่ย 0.50818
+
+จากการวิเคราะห์ Timestamp
+พบคาบเวลาเฉลี่ย 221.97 milliseconds
+และประมาณ Telemetry Rate ได้ 4.505 Hz
+
+ผลการทดลองเป็นพื้นฐานสำหรับ
+Workshop 04 ซึ่งจะนำ Raw JSON
+ไป Parse และแสดงผลบน Live Gauge
+
+**Core Serial Read Objective: PASS**
+
+**Received Telemetry Samples: 34**
+
+**Sequence Continuity: PASS**
+
+**Observed Sequence Gaps: 0**
+
+**Estimated Telemetry Rate: 4.505 Hz**
+
+**Complete Test Record: 6/8 Direct PASS,
+1 Indirectly Verified, 1 Not Recorded**
+
+**Serial Write: NOT TESTED**
+
+**Physical Hardware: NOT TESTED**
+
+---
+
+### 3.12 Workshop 04: Web Serial Read
+
+#### 3.12.1 Introduction
+
+Workshop 04 มุ่งเน้นการพัฒนา
+Live Telemetry Application
+ที่สามารถรับข้อมูลผ่าน Serial Port
+และแสดงผลบน User Interface
+
+จาก Workshop 03 สามารถรับข้อมูล
+ในรูปแบบ JSON-lines ได้สำเร็จ
+
+Workshop 04 จะนำข้อมูลที่ได้รับ
+มาแปลงเป็น Telemetry Object
+และนำค่า Level ไปแสดงบน Gauge
+
+#### 3.12.2 Learning Objectives
+
+- เข้าใจ Web Serial Read Pipeline
+- เข้าใจ ReadableStream
+- เข้าใจ TextDecoderStream
+- เข้าใจ Message Framing
+- สามารถแปลง JSON เป็น Telemetry Object
+- เข้าใจ TypeScript Interface
+- เข้าใจ Callback สำหรับรับข้อมูล
+- สามารถแสดง Live Telemetry
+- เข้าใจการแบ่งหน้าที่ของ Communication Layers
+
+#### 3.12.3 Original Source Code
+
+- [Workshop 04 Documentation](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/04-serial-read.md)
+- [Workshop 04 Source Code](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/workshops/w04_serial_read.ts)
+- [Serial Library](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/lib/serial.ts)
+- [Protocol Library](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/lib/protocol.ts)
+- [Shared UI Library](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/lib/ui.ts)
+
+ใช้ Source Code ต้นฉบับของผู้สอน
+โดยเปลี่ยนเฉพาะ Workshop Selection
+ในไฟล์ main.ts
+
+#### 3.12.4 Development Environment
+
+| Component | Verified Environment |
+|---|---|
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Vite | 7.3.7 |
+| TypeScript | 5.9.3 |
+| Python | 3.11.9 |
+| pyserial | 3.5 |
+| Virtual Serial Driver | Eltima |
+| Virtual Serial Pair | COM3 and COM8 |
+| Workshop 03 Serial Reception | PASS |
+
+ไม่จำเป็นต้องติดตั้งเครื่องมือเพิ่มเติม
+
+#### 3.12.5 Workshop Selection
+
+```typescript
+import "./styles.css";
+
+import { run } from "./workshops/w04_serial_read";
+
+run();
+```
+
+#### 3.12.6 System Architecture
+
+```mermaid
+flowchart LR
+    A["Python Fake Device"]
+    A --> B["Serial Transport"]
+    B --> C["Text Decoder"]
+    C --> D["Line Buffer"]
+    D --> E["Protocol Parser"]
+    E --> F["Telemetry Object"]
+    F --> G["Live Gauge"]
+    D --> H["RX Log"]
+```
+
+Application รับข้อมูลจาก Serial Interface
+และแปลงข้อมูลตามลำดับการทำงาน
+
+แต่ละ Layer มีหน้าที่แตกต่างกัน
+และสามารถตรวจสอบแยกจากกันได้
+
+#### 3.12.7 Communication Layers
+
+| Layer | Responsibility |
+|---|---|
+| Transport | Transfer bytes |
+| Framing | Extract complete lines |
+| Meaning | Parse and classify messages |
+| UI | Render telemetry |
+
+การแยกหน้าที่ดังกล่าวช่วยให้
+สามารถนำ Serial Library และ Protocol Library
+กลับมาใช้ใน Workshop อื่นได้
+
+#### 3.12.8 Web Serial Read Pipeline
+
+```mermaid
+flowchart TD
+    A["Request Serial Port"]
+    A --> B["Open Port"]
+    B --> C["ReadableStream"]
+    C --> D["TextDecoderStream"]
+    D --> E["Read Text Chunk"]
+    E --> F["Append to Buffer"]
+    F --> G{"Newline found?"}
+
+    G -->|No| E
+    G -->|Yes| H["Extract Line"]
+
+    H --> I["RX Log"]
+    H --> J["Parse Telemetry"]
+
+    J --> K{"Telemetry recognized?"}
+    K -->|Yes| L["Update Gauge"]
+    K -->|No| M["Do not update Gauge"]
+
+    L --> G
+    M --> G
+```
+
+Serial Interface ส่งข้อมูลในรูปแบบ Byte Stream
+
+โปรแกรมใช้ TextDecoderStream
+เพื่อแปลง Byte เป็นข้อความ
+และใช้ Buffer สะสมข้อมูล
+ก่อนแยกข้อความตาม newline
+
+#### 3.12.9 Telemetry Data Model
+
+| Field | Data Type | Meaning |
+|---|---|---|
+| type | string | Message classification |
+| seq | number | Sequence number |
+| level | number | Normalized level |
+| ts_ms | number | Device timestamp |
+
+ตัวอย่างข้อมูลจริงจาก Workshop 03
+
+```json
+{
+    "type": "telemetry",
+    "seq": 233,
+    "level": 0.891,
+    "ts_ms": 1796962821817
+}
+```
+
+#### 3.12.10 Protocol Parser
+
+Protocol Parser มีหน้าที่แปลงข้อความ JSON
+เป็นข้อมูลที่ Application สามารถนำไปใช้ได้
+
+ตัวอย่างย่อเพื่ออธิบายหลักการ
+
+```typescript
+const data = JSON.parse(line);
+
+if (data.type === "telemetry") {
+    console.log(data.level);
+}
+```
+
+Source Code ต้นฉบับใช้ฟังก์ชัน parseTelemetry()
+สำหรับแปลง JSON และตรวจสอบประเภทข้อความ
+
+หากข้อความไม่ตรงกับเงื่อนไข
+หรือไม่สามารถ Parse JSON ได้
+ฟังก์ชันจะคืนค่า null
+
+อย่างไรก็ตาม Parser ยังไม่ได้ตรวจสอบ
+ชนิดและช่วงค่าของทุก Field อย่างครบถ้วน
+
+#### 3.12.11 Live Telemetry Binding
+
+เมื่อได้รับ Telemetry Object
+Application จะนำค่า level ไปแสดงบน Gauge
+
+```mermaid
+sequenceDiagram
+    participant D as Device
+    participant S as Serial Library
+    participant P as Protocol Parser
+    participant U as User Interface
+
+    D->>S: JSON line
+    S->>P: Complete message
+    P-->>U: Telemetry level
+    U->>U: Update Gauge
+```
+
+ความกว้างของ Gauge คำนวณจาก
+
+$$
+Gauge\ Width=L\times100\%
+$$
+
+ตัวอย่างการคำนวณจากข้อมูลจริง Workshop 03
+
+| Sequence | Level | Calculated Gauge Width |
+|---:|---:|---:|
+| 233 | 0.891 | 89.1% |
+| 236 | 0.453 | 45.3% |
+| 239 | 0.077 | 7.7% |
+| 246 | 0.857 | 85.7% |
+| 260 | 0.926 | 92.6% |
+| 266 | 0.202 | 20.2% |
+
+ตารางแสดงค่าที่คำนวณจากข้อมูล Workshop 03
+ยังไม่ใช่ผลการวัด Gauge จาก Workshop 04
+
+#### 3.12.12 Event-Driven Serial Reading
+
+Web Serial ใช้ Stream สำหรับรับข้อมูลต่อเนื่อง
+
+เมื่อได้รับข้อความครบหนึ่งบรรทัด
+Serial Library จะเรียก onLine callback
+
+Application จึงสามารถปรับปรุง Gauge
+ตามข้อมูลใหม่ได้โดยไม่ต้องให้ผู้ใช้งาน
+กดปุ่มเพื่ออ่านข้อมูลแต่ละครั้ง
+
+#### 3.12.13 Message Framing
+
+ข้อความ JSON อาจถูกแบ่งเป็นหลาย Chunk
+ระหว่างการรับข้อมูล
+
+ตัวอย่างข้อมูลสมมติ
+
+| Chunk | Content |
+|---|---|
+| 1 | `{"type":"telemetry",` |
+| 2 | `"seq":233,"level":0.891,` |
+| 3 | `"ts_ms":1796962821817}` followed by newline |
+
+โปรแกรมต้องสะสมข้อมูลทั้งหมด
+ก่อนนำข้อความไป Parse
+
+```mermaid
+flowchart LR
+    A["Chunk 1"]
+    B["Chunk 2"]
+    C["Chunk 3"]
+
+    A --> D["Receive Buffer"]
+    B --> D
+    C --> D
+
+    D --> E["Complete JSON Line"]
+    E --> F["Protocol Parser"]
+    F --> G["Gauge"]
+```
+
+การรับ JSON ได้ครบหนึ่งบรรทัด
+ไม่ได้พิสูจน์ว่ามีการทดสอบ
+ข้อความที่ถูกแบ่งข้าม Chunk แล้ว
+
+การยืนยัน Fragmented Message Handling
+ต้องมีหลักฐานการแบ่ง Chunk โดยเฉพาะ
+
+#### 3.12.14 Debugging by Layer
+
+| Symptom | Investigation Layer |
+|---|---|
+| Cannot open Port | Transport |
+| No incoming bytes | Transport |
+| Bytes received but no complete line | Framing |
+| JSON rejected | Meaning |
+| Valid JSON but Gauge frozen | Parser or UI |
+| Level outside expected range | Runtime validation |
+
+#### 3.12.15 Experimental Procedure
+
+1. ปิดแท็บ Workshop 03 เพื่อคืน Serial Port
+2. คง Python Fake Device ให้ทำงาน
+3. เลือก Workshop 04 ผ่าน main.ts
+4. เปิด Application ใน Chrome
+5. กด Connect
+6. เลือก COM8 ตามแผนการทดลอง
+7. ตรวจสอบ Connection Status
+8. ตรวจสอบ Live Gauge
+9. ตรวจสอบ RX Log
+10. ตรวจสอบข้อมูล Telemetry
+11. ศึกษา Communication Layers
+12. บันทึกผลการทดลองจริง
+
+คำสั่งเปิด Python กรณีไม่ได้ทำงานอยู่
+
+```powershell
+py -3.11 .\device\fake_device.py COM3
+```
+
+#### 3.12.16 Laboratory Results
+
+การทดลอง Workshop 04: Web Serial Read
+มีวัตถุประสงค์เพื่อศึกษาการรับข้อมูลผ่าน Serial Port
+การแปลงข้อมูล JSON และการแสดงผล
+Live Telemetry บน User Interface
+
+การทดลองใช้ Python Fake Device ร่วมกับ
+Eltima Virtual Serial Port ที่ติดตั้งอยู่เดิม
+
+##### Actual Test Results
+
+| Test ID | Test Description | Actual Result | Status |
+|---|---|---|---|
+| W04-T01 | Open Workshop 04 | Application displayed | PASS |
+| W04-T02 | Connect Serial | COM8 connected successfully | PASS |
+| W04-T03 | Receive Telemetry | Continuous RX JSON lines | PASS |
+| W04-T04 | Live Gauge | Gauge changes continuously | PASS |
+| W04-T05 | Telemetry Binding | Gauge follows received level | PASS |
+| W04-T06 | Sequence Continuity | Increasing sequence numbers | PASS |
+| W04-T07 | Automatic Update | Gauge updates automatically | PASS |
+| W04-T08 | Communication Layers | Four layers identified | PASS |
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Defined Test Cases | 8 |
+| Passed | 8 |
+| Failed | 0 |
+| Pending within defined tests | 0 |
+| Pass Rate | 100% |
+
+```mermaid
+xychart-beta
+    title "Workshop 04 Laboratory Results"
+    x-axis ["Passed", "Failed", "Pending"]
+    y-axis "Number of Tests" 0 --> 8
+    bar [8, 0, 0]
+```
+
+ผลการทดลองผ่านครบทั้ง 8 รายการ
+ตามกรณีทดสอบที่กำหนด
+
+W04-T08 เป็นการตรวจสอบความเข้าใจ
+เกี่ยวกับการแบ่งหน้าที่ของระบบสื่อสาร
+ส่วน W04-T01 ถึง W04-T07
+เป็นการตรวจสอบพฤติกรรมของ Application
+
+##### Additional Instructor Checkpoint
+
+| Verification | Actual Result |
+|---|---|
+| Fragmented JSON across chunks | Not tested |
+| Complete JSON line reception | PASS |
+| Continuous telemetry reception | PASS |
+
+ยังไม่ได้ทดลองแบ่งข้อความ JSON
+ออกเป็นหลาย Chunk โดยเจตนา
+
+จึงไม่สามารถยืนยัน Fragmented Message Handling
+จากการทดลองครั้งนี้ได้โดยตรง
+
+#### 3.12.17 Actual Telemetry Record
+
+##### Python Fake Device Startup
+
+คำสั่งที่ใช้เปิด Python Fake Device
+
+```powershell
+py -3.11 .\device\fake_device.py COM3
+```
+
+Actual Python Terminal Output:
+
+```text
+fake_device on COM3 @ 115200 — telemetry 5.0 Hz, Ctrl-C to stop
+```
+
+ผลการทดลองยืนยันว่า Python Fake Device
+เปิดใช้งานผ่าน COM3 โดยกำหนด
+Baud Rate เป็น 115200
+และ Telemetry Rate เริ่มต้นเป็น 5 Hz
+
+##### Communication Configuration
+
+| Parameter | Actual Result |
+|---|---|
+| Operating System | Windows |
+| Python | 3.11.9 |
+| pyserial | 3.5 |
+| Virtual Serial Driver | Eltima |
+| Python Port | COM3 |
+| Browser Port | COM8 |
+| Baud Rate | 115200 |
+| Configured Telemetry Rate | 5.0 Hz |
+| Serial Connection | PASS |
+| Live Telemetry Reception | PASS |
+
+```mermaid
+flowchart LR
+    A["Python Fake Device"]
+    A --> B["COM3"]
+    B --> C["Eltima Virtual Serial"]
+    C --> D["COM8"]
+    D --> E["Web Serial API"]
+    E --> F["JSON Parser"]
+    F --> G["Live Gauge"]
+```
+
+ก่อนเริ่ม Python รอบล่าสุด
+พบข้อความรายงานจากการทำงานรอบก่อนหน้า
+
+```text
+1364 telemetry messages sent
+```
+
+ตัวเลขดังกล่าวเป็นจำนวนข้อความที่โปรแกรม
+รายงานว่าส่งออกในรอบก่อนหน้า
+
+ไม่ใช่จำนวนข้อความที่ Browser
+ได้รับและตรวจสอบแล้วทั้งหมด
+
+##### Actual RX Log
+
+ข้อมูลที่บันทึกจาก Workshop 04
+จำนวน 8 ข้อความ
+
+```text
+{"type": "telemetry", "seq": 697, "level": 0.908, "ts_ms": 1796963229990}
+← {"type": "telemetry", "seq": 698, "level": 0.903, "ts_ms": 1796963230212}
+← {"type": "telemetry", "seq": 699, "level": 0.862, "ts_ms": 1796963230435}
+← {"type": "telemetry", "seq": 700, "level": 0.628, "ts_ms": 1796963230656}
+← {"type": "telemetry", "seq": 701, "level": 0.489, "ts_ms": 1796963230878}
+← {"type": "telemetry", "seq": 702, "level": 0.344, "ts_ms": 1796963231100}
+← {"type": "telemetry", "seq": 703, "level": 0.234, "ts_ms": 1796963231323}
+← {"type": "telemetry", "seq": 704, "level": 0.15, "ts_ms": 1796963231544}
+```
+
+##### Telemetry Data Analysis
+
+| Sequence | Actual Level | Timestamp (ms) | Relative Time (ms) | Calculated Gauge Width |
+|---:|---:|---:|---:|---:|
+| 697 | 0.908 | 1796963229990 | 0 | 90.8% |
+| 698 | 0.903 | 1796963230212 | 222 | 90.3% |
+| 699 | 0.862 | 1796963230435 | 445 | 86.2% |
+| 700 | 0.628 | 1796963230656 | 666 | 62.8% |
+| 701 | 0.489 | 1796963230878 | 888 | 48.9% |
+| 702 | 0.344 | 1796963231100 | 1110 | 34.4% |
+| 703 | 0.234 | 1796963231323 | 1333 | 23.4% |
+| 704 | 0.150 | 1796963231544 | 1554 | 15.0% |
+
+ความกว้างของ Gauge คำนวณจาก
+
+$$
+Gauge\ Width=L\times100\%
+$$
+
+ตัวอย่างข้อความ Sequence 697
+
+$$
+Gauge\ Width=0.908\times100=90.8\%
+$$
+
+ค่า Gauge Width ในตาราง
+เป็นค่าที่คำนวณจาก Telemetry จริง
+
+ไม่ได้เป็นผลการวัดความกว้าง
+ของแถบ Gauge บนหน้าจอโดยตรง
+
+##### Actual Telemetry Graph
+
+```mermaid
+xychart-beta
+    title "Workshop 04 Recorded Telemetry"
+    x-axis ["697", "698", "699", "700", "701", "702", "703", "704"]
+    y-axis "Normalized Level" 0 --> 1
+    line [0.908, 0.903, 0.862, 0.628, 0.489, 0.344, 0.234, 0.150]
+```
+
+ข้อมูลที่บันทึกแสดงการลดลงของ Level
+จาก 0.908 เป็น 0.150
+
+เนื่องจากบันทึกข้อมูลเพียงช่วงเวลาสั้น
+จึงยังไม่สามารถใช้ข้อมูลชุดนี้
+วิเคราะห์คาบของสัญญาณทั้งหมดได้
+
+##### Descriptive Statistics
+
+| Parameter | Actual Result |
+|---|---:|
+| Recorded Messages | 8 |
+| Minimum Level | 0.150 |
+| Maximum Level | 0.908 |
+| Mean Level | 0.56475 |
+| Level Range | 0.758 |
+| First Sequence | 697 |
+| Last Sequence | 704 |
+| Missing Sequence Numbers | 0 |
+| Duplicate Sequence Numbers | 0 |
+
+##### Sequence Continuity
+
+จำนวนข้อความที่คาดว่าจะได้รับ
+ภายในช่วง Sequence ที่บันทึก
+
+$$
+N_{expected}=704-697+1=8
+$$
+
+จำนวนข้อความที่บันทึกได้จริงเท่ากับ 8
+
+$$
+Observed\ Loss\ Rate=
+\frac{8-8}{8}\times100=0\%
+$$
+
+ไม่พบ Sequence Number ที่ขาดหาย
+หรือซ้ำกันในชุดข้อมูลที่บันทึก
+
+ผลดังกล่าวไม่สามารถใช้สรุป
+อัตราการสูญหายตลอดระยะเวลาการทำงานได้
+
+##### Telemetry Interval Analysis
+
+| Interval | Duration (ms) |
+|---|---:|
+| 697 to 698 | 222 |
+| 698 to 699 | 223 |
+| 699 to 700 | 221 |
+| 700 to 701 | 222 |
+| 701 to 702 | 222 |
+| 702 to 703 | 223 |
+| 703 to 704 | 221 |
+
+ระยะเวลาระหว่างข้อความแรก
+และข้อความสุดท้าย
+
+$$
+\Delta t=1796963231544-1796963229990
+$$
+
+$$
+\Delta t=1554\ ms
+$$
+
+คาบเวลาเฉลี่ยคำนวณจาก
+
+$$
+T_{avg}=\frac{1554}{7}=222\ ms
+$$
+
+ประมาณความถี่ของ Telemetry
+
+$$
+f_{actual}=\frac{1000}{222}
+$$
+
+$$
+f_{actual}\approx4.505\ Hz
+$$
+
+| Timing Parameter | Actual Result |
+|---|---:|
+| Samples | 8 |
+| Intervals | 7 |
+| Observation Duration | 1.554 s |
+| Minimum Interval | 221 ms |
+| Maximum Interval | 223 ms |
+| Mean Interval | 222 ms |
+| Estimated Telemetry Rate | 4.505 Hz |
+| Configured Telemetry Rate | 5.0 Hz |
+
+##### Target and Observed Rate Comparison
+
+ความคลาดเคลื่อนของความถี่
+เมื่อเทียบกับค่าที่กำหนด
+
+$$
+Deviation=
+\frac{4.5045-5}{5}\times100
+$$
+
+$$
+Deviation\approx-9.91\%
+$$
+
+| Parameter | Configured | Observed |
+|---|---:|---:|
+| Telemetry Rate | 5.000 Hz | 4.505 Hz |
+| Telemetry Interval | 200 ms | 222 ms |
+| Rate Deviation | 0% | -9.91% |
+| Period Deviation | 0% | +11.00% |
+
+```mermaid
+xychart-beta
+    title "Configured and Observed Telemetry Rate"
+    x-axis ["Configured", "Observed"]
+    y-axis "Rate (Hz)" 0 --> 6
+    bar [5.000, 4.505]
+```
+
+ความถี่ที่ประมาณได้ต่ำกว่า
+ค่าที่กำหนดในโปรแกรมประมาณร้อยละ 9.91
+
+ผลการทดลองสะท้อนให้เห็นว่า
+Configured Rate และ Actual Rate
+อาจแตกต่างกันได้
+
+การคำนวณครั้งนี้ใช้ Timestamp
+ที่ Python สร้างขึ้น
+ไม่ใช่เวลารับข้อมูลของ Browser
+
+##### Comparison with Workshop 03
+
+| Parameter | Workshop 03 | Workshop 04 |
+|---|---:|---:|
+| Recorded Messages | 34 | 8 |
+| Missing Sequence Numbers | 0 | 0 |
+| Minimum Interval | 221 ms | 221 ms |
+| Maximum Interval | 223 ms | 223 ms |
+| Mean Interval | 221.97 ms | 222.00 ms |
+| Estimated Telemetry Rate | 4.505 Hz | 4.505 Hz |
+| Raw JSON Reception | PASS | PASS |
+| JSON Parsing | Not tested | PASS |
+| Live Gauge | Not tested | PASS |
+
+```mermaid
+xychart-beta
+    title "Telemetry Rate Comparison"
+    x-axis ["Target", "Workshop 03", "Workshop 04"]
+    y-axis "Rate (Hz)" 0 --> 6
+    bar [5.000, 4.505, 4.505]
+```
+
+อัตรา Telemetry ที่ประมาณได้
+จากทั้งสอง Workshop มีค่าใกล้เคียงกัน
+
+อย่างไรก็ตาม ผลดังกล่าวไม่ได้ใช้ยืนยัน
+ประสิทธิภาพการ Parse JSON
+หรือระยะเวลาการ Render ของ Browser
+
+##### Live Gauge Verification
+
+| Verification | Actual Result |
+|---|---|
+| Gauge responds to received data | PASS |
+| Gauge changes continuously | PASS |
+| Automatic update | PASS |
+| Additional manual input required | No |
+| Measured rendering latency | Not measured |
+| Exact gauge width measurement | Not measured |
+
+ผลการทดลองยืนยันพฤติกรรม
+การอัปเดต Gauge จากข้อมูล Telemetry
+
+ไม่ได้วัดระยะเวลาการแสดงผล
+ในระดับ Frame หรือ Millisecond
+
+##### Communication Layer Verification
+
+| Layer | Responsibility | Verification |
+|---|---|---|
+| Transport | Transfer serial bytes | PASS |
+| Framing | Extract complete JSON lines | Normal reception verified |
+| Meaning | Parse telemetry messages | PASS for observed data |
+| UI | Display telemetry level | PASS |
+
+```mermaid
+flowchart TD
+    A["Transport: Serial Bytes"]
+    A --> B["Framing: Complete Lines"]
+    B --> C["Meaning: Telemetry Object"]
+    C --> D["UI: Live Gauge"]
+```
+
+สามารถอธิบายหน้าที่ของระบบสื่อสาร
+ได้ครบทั้งสี่ส่วน
+
+การทดสอบ Framing ในกรณีที่ข้อความ
+ถูกแบ่งเป็นหลาย Chunk โดยเฉพาะ
+ยังไม่ได้ดำเนินการ
+
+#### 3.12.18 Limitations
+
+การทดลอง Workshop 04 มีข้อจำกัดดังนี้
+
+- ใช้ข้อมูลจาก Python Fake Device
+- ใช้ Virtual Serial Port
+- วิเคราะห์ข้อมูลจากตัวอย่าง 8 ข้อความ
+- ยังไม่ได้ทดลอง Fragmented JSON โดยเฉพาะ
+- ยังไม่ได้ทดสอบ Malformed JSON ทุกกรณี
+- ยังไม่ได้ทดสอบข้อมูลที่อยู่นอกช่วง
+- ยังไม่ได้วัด End-to-End Latency
+- ยังไม่ได้วัด Browser Rendering Time
+- ยังไม่ได้ทดสอบการส่งคำสั่ง Serial
+- ยังไม่ได้ทดสอบความเสถียรระยะยาว
+- ยังไม่ได้เชื่อมต่อ ESP32-S3 จริง
+
+ผลการทดลองจึงยืนยันการรับข้อมูล
+และแสดง Live Telemetry
+ภายใต้เงื่อนไขที่กำหนดไว้เท่านั้น
+
+#### 3.12.19 Discussion
+
+ผลการทดลองแสดงให้เห็นว่า
+Web Application สามารถนำข้อมูล
+ที่ได้รับผ่าน Serial Interface
+มาแปลงเป็นข้อมูลสำหรับ User Interface ได้
+
+Workshop 04 เพิ่มความสามารถ
+จากการแสดงข้อความดิบใน Workshop 03
+เป็นการแสดง Live Telemetry Gauge
+
+การแปลงข้อมูล JSON ทำให้ Application
+สามารถเลือกใช้ Field ที่ต้องการได้
+
+ในกรณีนี้ใช้ค่า level
+สำหรับกำหนดความกว้างของ Gauge
+
+การใช้ Callback ช่วยให้ Application
+ตอบสนองต่อข้อมูลที่ได้รับใหม่
+โดยไม่ต้องอาศัยการกดปุ่มอ่านข้อมูล
+จากผู้ใช้งานแต่ละครั้ง
+
+##### Software Layer Architecture
+
+```mermaid
+flowchart TD
+    A["Python Fake Device"]
+    A --> B["Serial Transport"]
+    B --> C["Byte Stream"]
+    C --> D["Text Decoder"]
+    D --> E["Message Framing"]
+    E --> F["JSON Parser"]
+    F --> G["Telemetry Object"]
+    G --> H["Live Gauge"]
+    E --> I["RX Log"]
+```
+
+การแบ่งหน้าที่ของโปรแกรม
+ออกเป็น Transport, Framing, Meaning และ UI
+ช่วยให้สามารถตรวจสอบปัญหา
+ตามลำดับการทำงานของระบบได้
+
+หาก Application รับข้อมูลได้
+แต่ไม่สามารถแสดงผลบน Gauge
+สามารถตรวจสอบ Protocol Parser
+และการเชื่อมโยงข้อมูลกับ UI เพิ่มเติมได้
+
+##### Timing Discussion
+
+จากการวิเคราะห์ Timestamp
+พบว่าคาบเวลาเฉลี่ยของ Telemetry
+มีค่าเท่ากับ 222 milliseconds
+
+ซึ่งมากกว่าคาบเวลาที่กำหนดไว้
+ในโปรแกรมประมาณ 22 milliseconds
+
+ค่าที่แตกต่างกันอาจเกิดจาก
+Serial Read Timeout, Sleep Interval
+และการจัดตารางการทำงานของระบบปฏิบัติการ
+
+ยังไม่ได้ทดลองแยกสาเหตุ
+จึงไม่สามารถยืนยันได้ว่า
+ปัจจัยใดเป็นสาเหตุหลักของความคลาดเคลื่อน
+
+##### Application to Teaching and Learning
+
+องค์ความรู้จาก Workshop 04
+สามารถนำไปใช้จัดกิจกรรมการเรียนรู้
+เกี่ยวกับการพัฒนา IoT Dashboard
+
+| Learning Activity | Expected Learning Outcome |
+|---|---|
+| Receive Serial Stream | Understand data communication |
+| Decode text | Understand byte-to-text conversion |
+| Frame messages | Understand communication protocols |
+| Parse JSON | Understand structured data |
+| Bind telemetry to UI | Understand real-time monitoring |
+| Analyze timestamps | Understand sampling interval |
+| Compare actual and target rates | Understand timing limitations |
+
+ตัวอย่างกิจกรรมต่อยอด ได้แก่
+
+- Dashboard ตรวจวัดอุณหภูมิ
+- Dashboard ตรวจวัดความชื้น
+- ระบบแสดงความเร็วรอบมอเตอร์
+- ระบบแสดงระดับการสั่นสะเทือน
+- ระบบตรวจสอบระดับเสียง
+- Digital Twin สำหรับอุปกรณ์สมองกลฝังตัว
+
+กิจกรรมดังกล่าวเป็นข้อเสนอ
+สำหรับการประยุกต์ใช้ในการเรียนการสอน
+
+ยังไม่ได้ทดลองประเมินผล
+กับนักศึกษาจริง
+
+##### Learning Reflection
+
+จากการทดลองทำให้เข้าใจ
+กระบวนการนำข้อมูลจาก Serial Interface
+มาแสดงผลบน Web Application
+
+การแยกหน้าที่ของ Serial Library,
+Protocol Parser และ UI Components
+ช่วยให้สามารถพัฒนาโปรแกรม
+และตรวจสอบปัญหาได้อย่างเป็นระบบ
+
+ผลการทดลองยังแสดงให้เห็นว่า
+ความถี่ที่กำหนดในโปรแกรม
+อาจแตกต่างจากความถี่ที่เกิดขึ้นจริง
+
+องค์ความรู้เรื่อง Telemetry และ Timing
+สามารถนำไปใช้ในการพัฒนา
+Monitor and Control Application
+และระบบ Digital Twin
+
+Workshop ถัดไปจะศึกษา
+การส่งคำสั่งกลับไปยัง Device
+เพื่อพัฒนาการสื่อสารแบบสองทิศทาง
+
+#### 3.12.20 Laboratory Conclusion
+
+การทดลอง Workshop 04: Web Serial Read
+ดำเนินการสำเร็จตามกรณีทดสอบที่กำหนด
+
+Python Fake Device สามารถทำงานผ่าน COM3
+และ Web Application เชื่อมต่อผ่าน COM8
+
+Application สามารถรับ JSON Telemetry
+แปลงข้อมูล และแสดงค่า Level
+บน Live Gauge โดยอัตโนมัติ
+
+ผลการทดสอบผ่านครบทั้ง 8 รายการ
+
+ข้อมูลที่บันทึกจำนวน 8 ข้อความ
+มี Sequence ต่อเนื่องระหว่าง 697–704
+
+ไม่พบ Sequence Number ที่ขาดหาย
+ในชุดข้อมูลที่บันทึกไว้
+
+จากการวิเคราะห์ Timestamp
+พบคาบเวลาเฉลี่ย 222 milliseconds
+และประมาณความถี่ได้ 4.505 Hz
+
+ผลการทดลองเป็นพื้นฐานสำหรับ
+Workshop 05: Web Serial Write
+ซึ่งจะเพิ่มเติมการส่งคำสั่งควบคุม Device
+
+**Workshop 04: PASS (8/8)**
+
+**Python COM3: VERIFIED**
+
+**Browser COM8: VERIFIED**
+
+**JSON Telemetry Reception: PASS**
+
+**Live Gauge: PASS**
+
+**Sequence Continuity: PASS**
+
+**Configured Telemetry Rate: 5.0 Hz**
+
+**Estimated Telemetry Rate: 4.505 Hz**
+
+**Fragmented JSON: NOT TESTED**
+
+**Serial Write: NOT TESTED**
+
+**Physical Hardware: NOT TESTED**
+
+---
+
+### 3.13 Workshop 05: Web Serial Write
+
+#### 3.13.1 Introduction
+
+Workshop 05 มุ่งเน้นการพัฒนา
+Monitor and Control Application
+ที่สามารถรับส่งข้อมูลผ่าน Serial Port
+ได้ทั้งสองทิศทาง
+
+จาก Workshop 04 สามารถรับข้อมูล Telemetry
+และแสดงผลบน Live Gauge ได้สำเร็จ
+
+Workshop 05 เพิ่มความสามารถ
+ในการส่งคำสั่งจาก Browser
+ไปยัง Python Fake Device
+
+คำสั่งหลักประกอบด้วย
+LED Command และ Telemetry Rate Command
+
+#### 3.13.2 Learning Objectives
+
+- เข้าใจการสื่อสารสองทิศทาง
+- เข้าใจ Web Serial Write Pipeline
+- เข้าใจ WritableStream
+- เข้าใจ TextEncoderStream
+- สามารถสร้าง JSON Command
+- สามารถแปลง Hexadecimal เป็น RGB
+- สามารถส่งคำสั่ง LED ไปยัง Device
+- สามารถปรับ Telemetry Rate
+- สามารถตรวจสอบผลการตอบสนองของ Device
+- เข้าใจความแตกต่างระหว่าง Command และ Confirmation
+- สามารถวิเคราะห์ความถี่ของ Telemetry
+
+#### 3.13.3 Original Source Code
+
+- [Workshop 05 Documentation](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/05-serial-cmd.md)
+- [Workshop 05 Source Code](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/workshops/w05_serial_cmd.ts)
+- [Protocol Library](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/lib/protocol.ts)
+- [Serial Library](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/lib/serial.ts)
+- [Python Fake Device](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/device/fake_device.py)
+
+| File | Responsibility |
+|---|---|
+| main.ts | Workshop selection |
+| w05_serial_cmd.ts | Monitor and control logic |
+| protocol.ts | Command encoding and telemetry parsing |
+| serial.ts | Serial transport |
+| ui.ts | Shared UI components |
+| fake_device.py | Device simulation and command processing |
+
+#### 3.13.4 Development Environment
+
+| Component | Verified Configuration |
+|---|---|
+| Operating System | Windows |
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Vite | 7.3.7 |
+| TypeScript | 5.9.3 |
+| Python | 3.11.9 |
+| pyserial | 3.5 |
+| Virtual Serial Driver | Eltima |
+| Python Port | COM3 |
+| Browser Port | COM8 |
+| Baud Rate | 115200 |
+
+ใช้เครื่องมือเดิมที่ผ่านการตรวจสอบแล้ว
+จาก Workshop ก่อนหน้า
+
+ไม่จำเป็นต้องติดตั้ง Dependency
+หรือ Virtual Serial Driver เพิ่มเติม
+
+#### 3.13.5 Workshop Selection
+
+เลือก Workshop 05 ผ่าน main.ts
+
+```typescript
+import "./styles.css";
+
+import { run } from "./workshops/w05_serial_cmd";
+
+run();
+```
+
+การทดลองปรับเฉพาะ Workshop Selection
+โดยไม่แก้ไข Logic ของ Source Code ผู้สอน
+
+#### 3.13.6 System Architecture
+
+```mermaid
+flowchart LR
+    subgraph B["Browser"]
+        A["Color Picker"]
+        C["Rate Slider"]
+        D["Command Encoder"]
+        E["Telemetry Parser"]
+        F["Live Gauge"]
+
+        A --> D
+        C --> D
+        E --> F
+    end
+
+    subgraph P["Python Fake Device"]
+        G["Command Receiver"]
+        H["Device State"]
+        I["Telemetry Generator"]
+
+        G --> H
+        H --> I
+    end
+
+    D -->|COM8 to COM3| G
+    I -->|COM3 to COM8| E
+```
+
+ระบบมีการรับส่งข้อมูลสองทิศทาง
+
+Browser ส่งคำสั่งควบคุม
+และ Device ส่งข้อมูล Telemetry กลับมา
+
+#### 3.13.7 User Interface Components
+
+| Component | Function |
+|---|---|
+| Connect | Open serial connection |
+| Status | Display connection state |
+| Color Picker | Select requested LED color |
+| Swatch | Display selected color |
+| Rate Slider | Select telemetry rate |
+| Gauge | Display received telemetry |
+| Log | Display TX, RX and system messages |
+
+#### 3.13.8 Web Serial Write Pipeline
+
+```mermaid
+flowchart TD
+    A["User Input"]
+    A --> B["Command Encoder"]
+    B --> C["JSON String"]
+    C --> D["Append newline"]
+    D --> E["TextEncoderStream"]
+    E --> F["WritableStream"]
+    F --> G["Serial Port"]
+    G --> H["Device"]
+```
+
+Application แปลงคำสั่งเป็นข้อความ JSON
+
+Serial Library เติม newline
+เพื่อกำหนดจุดสิ้นสุดของข้อความ
+
+จากนั้นแปลงข้อความเป็น Byte
+และส่งข้อมูลผ่าน Serial Port
+
+#### 3.13.9 Communication Protocol
+
+โปรเจกต์ใช้ JSON-lines Protocol
+สำหรับทั้ง Telemetry และ Command
+
+| Direction | Type | Fields |
+|---|---|---|
+| Device to App | telemetry | type, seq, level, ts_ms |
+| App to Device | led | type, r, g, b |
+| App to Device | rate | type, hz |
+
+ตัวอย่าง Telemetry
+
+```json
+{"type":"telemetry","seq":100,"level":0.75,"ts_ms":1796963230000}
+```
+
+ตัวอย่าง LED Command
+
+```json
+{"type":"led","r":255,"g":0,"b":0}
+```
+
+ตัวอย่าง Rate Command
+
+```json
+{"type":"rate","hz":10}
+```
+
+ข้อมูลข้างต้นเป็นตัวอย่างอธิบาย Protocol
+ไม่ใช่ผลการทดลองจริงของ Workshop 05
+
+#### 3.13.10 LED Command
+
+คำสั่ง LED ประกอบด้วยข้อมูล RGB
+
+| Field | Type | Description |
+|---|---|---|
+| type | string | Command type |
+| r | number | Red channel |
+| g | number | Green channel |
+| b | number | Blue channel |
+
+ช่วงค่าของ RGB ตาม Data Model
+คือ 0 ถึง 255
+
+| Color | Hexadecimal | R | G | B |
+|---|---|---:|---:|---:|
+| Red | #ff0000 | 255 | 0 | 0 |
+| Green | #00ff00 | 0 | 255 | 0 |
+| Blue | #0000ff | 0 | 0 | 255 |
+| White | #ffffff | 255 | 255 | 255 |
+| Black | #000000 | 0 | 0 | 0 |
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant B as Browser
+    participant P as Python Device
+
+    U->>B: Select color
+    B->>B: Convert Hex to RGB
+    B->>B: Update swatch
+    B->>B: Generate JSON command
+    B->>P: Send LED command
+    P->>P: Update LED state
+    P->>P: Print RGB confirmation
+```
+
+#### 3.13.11 Hexadecimal to RGB Conversion
+
+รหัสสีแบบ Hexadecimal
+ประกอบด้วยข้อมูลสาม Channel
+
+```text
+#RRGGBB
+```
+
+แต่ละ Channel ใช้ข้อมูล 8 บิต
+
+ตัวอย่างเสริมสำหรับอธิบาย Bitwise Operation
+
+```typescript
+const value = parseInt("ff8000", 16);
+
+const r = (value >> 16) & 255;
+const g = (value >> 8) & 255;
+const b = value & 255;
+
+console.log(r, g, b);
+```
+
+Expected output:
+
+```text
+255 128 0
+```
+
+การใช้ Bitwise Operation
+ช่วยแยกข้อมูล RGB
+ออกจากค่าตัวเลข 24 บิต
+
+#### 3.13.12 Telemetry Rate Command
+
+Rate Command ใช้กำหนดความถี่
+ในการสร้างข้อมูล Telemetry
+
+```json
+{"type":"rate","hz":10}
+```
+
+| Parameter | Configuration |
+|---|---|
+| UI Slider Minimum | 1 Hz |
+| UI Slider Maximum | 20 Hz |
+| UI Initial Value | 5 Hz |
+| Device Rate Clamp Minimum | 0.1 Hz |
+| Device Rate Clamp Maximum | 100 Hz |
+
+ความสัมพันธ์ระหว่างความถี่และคาบเวลา
+
+$$
+T=\frac{1}{f}
+$$
+
+| Configured Rate | Nominal Period |
+|---:|---:|
+| 1 Hz | 1000 ms |
+| 5 Hz | 200 ms |
+| 10 Hz | 100 ms |
+| 20 Hz | 50 ms |
+
+ค่าคาบเวลาในตาราง
+เป็นค่าตามการคำนวณทางทฤษฎี
+
+ยังไม่ใช่ผลการวัดจริงของ Workshop 05
+
+#### 3.13.13 Configured Rate and Actual Rate
+
+จากการทดลอง Workshop 03 และ 04
+พบว่าความถี่ที่ประมาณได้จาก Timestamp
+มีค่าประมาณ 4.505 Hz
+
+ขณะที่ค่าเริ่มต้นของ Device
+ถูกกำหนดไว้ที่ 5 Hz
+
+ความถี่ที่เกิดขึ้นจริง
+อาจแตกต่างจากค่าที่กำหนด
+เนื่องจากการทำงานของโปรแกรม Python
+และการจัดตารางของระบบปฏิบัติการ
+
+Fake Device มี Serial Read Timeout
+และ Sleep Interval
+ซึ่งอาจส่งผลต่อระยะเวลาในแต่ละรอบ
+
+Workshop 05 จะทดลองเปลี่ยน Rate
+และวิเคราะห์ผลที่เกิดขึ้นจริงเพิ่มเติม
+
+#### 3.13.14 Bidirectional Communication
+
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant V as Virtual Serial
+    participant P as Python Device
+
+    P->>V: Telemetry JSON
+    V->>B: RX telemetry
+    B->>B: Update gauge
+
+    B->>V: TX rate command
+    V->>P: Deliver command
+    P->>P: Update telemetry rate
+
+    loop Continuous monitoring
+        P->>V: New telemetry
+        V->>B: RX telemetry
+        B->>B: Update gauge
+    end
+```
+
+ระบบสามารถรับ Telemetry
+พร้อมกับส่งคำสั่งควบคุม Device
+
+#### 3.13.15 Command Verification
+
+การสร้าง TX Log ไม่สามารถใช้ยืนยัน
+ว่า Device ได้รับคำสั่งสำเร็จ
+
+ต้องตรวจสอบหลักฐานเพิ่มเติม
+
+| Evidence | Interpretation |
+|---|---|
+| Swatch updated | UI responds to user input |
+| TX log displayed | Command generated |
+| Python RGB output | LED command processed |
+| Python rate output | Rate command processed |
+| Telemetry interval changes | Device behavior changed |
+
+Fake Device เก็บค่า RGB
+ไว้ในตัวแปร led_state
+
+แต่ยังไม่ได้ส่งค่า RGB กลับมา
+ภายในข้อมูล Telemetry
+
+ดังนั้น Swatch แสดง Requested Color
+ไม่ใช่ Device-confirmed Color
+
+#### 3.13.16 Device-side Validation
+
+Python Fake Device ตรวจประเภทคำสั่ง
+และจำกัด Rate ให้อยู่ในช่วงที่กำหนด
+
+ตัวอย่างแนวคิดการจำกัดค่า
+
+```python
+def clamp_rate(hz):
+    return max(0.1, min(100.0, hz))
+```
+
+ตัวอย่างนี้ใช้ประกอบการอธิบาย
+ไม่ได้เพิ่มลงในโปรแกรมต้นฉบับ
+
+การตรวจสอบข้อมูลใน Device
+มีความสำคัญเนื่องจากคำสั่ง
+อาจมาจาก Client อื่นได้
+
+อย่างไรก็ตาม Source Code ปัจจุบัน
+ยังไม่ได้ตรวจสอบชนิดและช่วงค่า
+ของทุก Field อย่างครบถ้วน
+
+#### 3.13.17 Experimental Procedure
+
+1. ปิดแท็บ Workshop 04 เพื่อคืน COM8
+2. คง Python Fake Device ให้ทำงานผ่าน COM3
+3. เลือก Workshop 05 ผ่าน main.ts
+4. เปิด Application ใน Chrome
+5. กด Connect และเลือก COM8
+6. ตรวจสอบการรับ Telemetry
+7. ทดลองเลือกสีแดง
+8. ตรวจสอบ TX Log และ Python Terminal
+9. ทดลองสีเขียว สีน้ำเงิน สีขาว และสีดำ
+10. ปรับ Telemetry Rate เป็น 1 Hz
+11. ตรวจสอบคำสั่งและความถี่ที่เกิดขึ้น
+12. ทดลอง Rate 5 Hz, 10 Hz และ 20 Hz
+13. ตรวจสอบว่า Gauge ยังทำงานต่อเนื่อง
+14. เก็บข้อมูล RX และ TX จริง
+15. วิเคราะห์ผลการทดลอง
+
+#### 3.13.18 Laboratory Results
+
+การทดลอง Workshop 05: Web Serial Write
+มีวัตถุประสงค์เพื่อศึกษาการรับส่งข้อมูล
+แบบสองทิศทางระหว่าง Web Application
+และ Python Fake Device
+
+การทดลองใช้ Python 3.11.9 และ pyserial 3.5
+ร่วมกับ Eltima Virtual Serial Port
+คู่ COM3 และ COM8 ที่ติดตั้งอยู่เดิม
+
+##### Actual Test Results
+
+| Test ID | Test Description | Actual Result | Status |
+|---|---|---|---|
+| W05-T01 | Open Workshop 05 | Application displayed | PASS |
+| W05-T02 | Connect Serial | COM8 connected | PASS |
+| W05-T03 | LED command generation | TX JSON displayed | PASS |
+| W05-T04 | LED command reception | Correct RGB reported by experimenter | PASS |
+| W05-T05 | Rate command reception | Rate reception reported by experimenter | PASS |
+| W05-T06 | Device behavior | Rate variation observed; controlled verification pending | Pending |
+| W05-T07 | Bidirectional communication | TX and RX logs interleaved | PASS |
+| W05-T08 | Continuous monitoring | Gauge updates during commands | PASS |
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Defined Test Cases | 8 |
+| Reported Passed | 7 |
+| Failed | 0 |
+| Pending | 1 |
+| Reported Pass Rate | 87.5% |
+
+```mermaid
+xychart-beta
+    title "Workshop 05 Laboratory Results"
+    x-axis ["Passed", "Failed", "Pending"]
+    y-axis "Number of Tests" 0 --> 8
+    bar [7, 0, 1]
+```
+
+ผลการทดลองยืนยันการเปิด Application
+การเชื่อมต่อ Serial Port
+การสร้างคำสั่ง LED และ Rate
+และการรับข้อมูล Telemetry ต่อเนื่อง
+
+ผลการยืนยันการรับคำสั่งของ Python
+อ้างอิงจากรายงานของผู้ทดลอง
+
+ข้อความยืนยันจาก Python Terminal
+ยังไม่ได้บันทึกแยกจาก Browser Log
+
+##### Additional Instructor Exercises
+
+| Exercise | Result |
+|---|---|
+| Invalid command handling | Not tested |
+| Unknown command handling | Not tested |
+| Device-confirmed LED swatch | Not implemented |
+| Physical RGB LED control | Not tested |
+
+#### 3.13.19 Actual Command Record
+
+##### Communication Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Python | 3.11.9 |
+| pyserial | 3.5 |
+| Vite | 7.3.7 |
+| TypeScript | 5.9.3 |
+| Virtual Serial Driver | Eltima |
+| Python Port | COM3 |
+| Browser Port | COM8 |
+| Baud Rate | 115200 |
+| Protocol | JSON-lines |
+
+##### Actual LED Commands
+
+ตัวอย่างคำสั่งที่คัดเลือกจาก Browser Log จริง
+
+```text
+→ {"type":"led","r":32,"g":197,"b":238}
+→ {"type":"led","r":32,"g":46,"b":238}
+→ {"type":"led","r":235,"g":32,"b":238}
+→ {"type":"led","r":32,"g":238,"b":132}
+→ {"type":"led","r":183,"g":238,"b":32}
+→ {"type":"led","r":32,"g":238,"b":170}
+→ {"type":"led","r":32,"g":39,"b":238}
+→ {"type":"led","r":32,"g":176,"b":238}
+```
+
+คำสั่งดังกล่าวเกิดขึ้นระหว่าง
+การเปลี่ยนสีผ่าน Color Picker
+
+ข้อมูล RGB สามารถแปลงกลับเป็น
+รหัสสี Hexadecimal ได้ดังนี้
+
+| Red | Green | Blue | Hexadecimal |
+|---:|---:|---:|---|
+| 32 | 197 | 238 | #20c5ee |
+| 32 | 46 | 238 | #202eee |
+| 235 | 32 | 238 | #eb20ee |
+| 32 | 238 | 132 | #20ee84 |
+| 183 | 238 | 32 | #b7ee20 |
+| 32 | 238 | 170 | #20eeaa |
+| 32 | 39 | 238 | #2027ee |
+| 32 | 176 | 238 | #20b0ee |
+
+การปรับ Color Picker อย่างต่อเนื่อง
+ทำให้เกิด Input Events หลายครั้ง
+
+Application จึงสร้างคำสั่ง LED
+หลายข้อความระหว่างการเลือกสี
+
+```mermaid
+flowchart LR
+    A["Color Picker"]
+    A --> B["Input Event"]
+    B --> C["Hex to RGB"]
+    C --> D["JSON Command"]
+    D --> E["TX Log"]
+    D --> F["Serial Write"]
+    F --> G["Python Device"]
+```
+
+##### LED Command Evidence
+
+| Verification | Result |
+|---|---|
+| LED command generated | PASS |
+| RGB fields present | PASS |
+| Observed RGB values within 0–255 | PASS |
+| Python receives RGB | PASS — experimenter reported |
+| Exact Python confirmation log | Not recorded |
+| LED state returned in Telemetry | Not implemented |
+| Physical LED response | Not tested |
+
+TX Log ยืนยันว่า Application
+สร้างข้อความคำสั่งได้
+
+แต่ไม่สามารถใช้ยืนยัน
+การรับคำสั่งของ Device ได้เพียงลำพัง
+
+##### Actual Rate Commands
+
+ข้อมูลคำสั่ง Rate จาก Browser Log จริง
+
+```text
+→ {"type":"rate","hz":4}
+→ {"type":"rate","hz":5}
+→ {"type":"rate","hz":6}
+→ {"type":"rate","hz":7}
+→ {"type":"rate","hz":8}
+→ {"type":"rate","hz":9}
+→ {"type":"rate","hz":10}
+→ {"type":"rate","hz":11}
+→ {"type":"rate","hz":12}
+→ {"type":"rate","hz":11}
+→ {"type":"rate","hz":10}
+→ {"type":"rate","hz":9}
+→ {"type":"rate","hz":8}
+```
+
+ผลการทดลองพบคำสั่ง Rate จำนวน 13 ข้อความ
+
+ค่าที่ Browser ขอส่งมีช่วงตั้งแต่
+4 ถึง 12 Hz
+
+คำสั่ง Rate สุดท้ายที่บันทึกคือ 8 Hz
+
+ค่า 8 Hz ปรากฏบน User Interface
+ในข้อมูลที่ผู้ทดลองส่งมาด้วย
+
+อย่างไรก็ตาม ค่า Requested Rate
+ต้องแยกจากค่า Device-confirmed Rate
+
+เนื่องจากยังไม่มีข้อความยืนยัน
+จาก Python Terminal โดยตรง
+
+##### Actual Bidirectional Communication Record
+
+ตัวอย่างช่วงข้อมูลที่มี TX และ RX
+ปรากฏสลับกันจากการทดลองจริง
+
+```text
+← {"type": "telemetry", "seq": 34444, "level": 0.691, "ts_ms": 1796967181648}
+→ {"type":"rate","hz":4}
+→ {"type":"rate","hz":5}
+← {"type": "telemetry", "seq": 34445, "level": 0.686, "ts_ms": 1796967181719}
+→ {"type":"rate","hz":6}
+→ {"type":"rate","hz":7}
+→ {"type":"rate","hz":8}
+→ {"type":"rate","hz":9}
+→ {"type":"rate","hz":10}
+→ {"type":"rate","hz":11}
+→ {"type":"rate","hz":12}
+← {"type": "telemetry", "seq": 34446, "level": 0.873, "ts_ms": 1796967181998}
+← {"type": "telemetry", "seq": 34447, "level": 0.933, "ts_ms": 1796967182109}
+```
+
+ข้อมูลดังกล่าวแสดงว่า Application
+ยังสามารถรับ Telemetry
+ระหว่างที่มีการสร้างคำสั่งควบคุม
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant B as Browser
+    participant V as Virtual Serial
+    participant P as Python Device
+
+    P->>V: Telemetry
+    V->>B: RX JSON
+    B->>B: Update Gauge
+
+    U->>B: Adjust Rate
+    B->>B: Generate TX Command
+    B->>V: Serial Write
+    V->>P: Command
+
+    P->>V: Subsequent Telemetry
+    V->>B: RX JSON
+    B->>B: Update Gauge
+```
+
+แผนภาพแสดงสถาปัตยกรรมการสื่อสาร
+ตามการออกแบบของ Source Code ผู้สอน
+
+#### 3.13.20 Telemetry Rate Analysis
+
+##### Dataset Selection
+
+ข้อมูลที่ผู้ทดลองส่งมาประกอบด้วย
+Browser Log สองชุดที่มีข้อมูลซ้ำกัน
+
+การวิเคราะห์เลือกใช้ Browser TX/RX Log
+ชุดที่มีข้อมูลครบถ้วนกว่า
+
+ไม่นำข้อมูลซ้ำมารวมกัน
+เพื่อป้องกันการนับจำนวนข้อความผิดพลาด
+
+##### Dataset Summary
+
+| Parameter | Actual Result |
+|---|---:|
+| Telemetry Messages | 214 |
+| First Sequence | 34375 |
+| Last Sequence | 34588 |
+| First Timestamp | 1796967174452 |
+| Last Timestamp | 1796967211451 |
+| Observation Duration | 36.999 seconds |
+| Missing Sequence Numbers | 0 |
+| Duplicate Sequence Numbers | 0 |
+
+จำนวนข้อความตามช่วง Sequence
+
+$$
+N=34588-34375+1=214
+$$
+
+ระยะเวลาระหว่างข้อความแรก
+และข้อความสุดท้าย
+
+$$
+\Delta t=1796967211451-1796967174452
+$$
+
+$$
+\Delta t=36999\ ms
+$$
+
+ไม่พบ Sequence Number ที่ขาดหาย
+ใน Browser Log ชุดที่ครบถ้วน
+
+ข้อมูลชุดแรกไม่มี Sequence 34541
+แต่พบข้อความนี้ใน Browser Log ชุดที่สอง
+
+จึงไม่สรุปว่ามี Serial Packet Loss
+จากความแตกต่างของข้อมูลที่คัดลอกมา
+
+##### Telemetry Rate Calculation
+
+ความถี่ของ Telemetry สามารถประมาณได้
+จาก Timestamp ของข้อความที่มี Sequence ต่อเนื่อง
+
+$$
+T_{avg}=\frac{ts_{last}-ts_{first}}{N-1}
+$$
+
+$$
+f_{observed}=\frac{1000}{T_{avg}}
+$$
+
+หรือ
+
+$$
+f_{observed}=
+\frac{(N-1)\times1000}{ts_{last}-ts_{first}}
+$$
+
+เลือกช่วงที่ไม่มี TX Command แทรก
+เพื่อลดผลกระทบจากการเปลี่ยน Parameter
+
+ยังไม่ได้ยืนยัน Device Rate
+ในทุกช่วงจาก Python Terminal
+
+##### Measurement A: Before LED Commands
+
+| Parameter | Actual Result |
+|---|---:|
+| First Sequence | 34375 |
+| Last Sequence | 34402 |
+| Number of Samples | 28 |
+| First Timestamp | 1796967174452 |
+| Last Timestamp | 1796967177448 |
+| Duration | 2996 ms |
+| Mean Interval | 110.96 ms |
+| Estimated Rate | 9.012 Hz |
+
+$$
+f_A=\frac{27\times1000}{2996}
+$$
+
+$$
+f_A\approx9.012\ Hz
+$$
+
+ค่า Device Rate ที่ตั้งไว้ในช่วงนี้
+ไม่ได้รับการบันทึกโดยตรง
+
+##### Measurement B: After LED Commands
+
+| Parameter | Actual Result |
+|---|---:|
+| First Sequence | 34427 |
+| Last Sequence | 34444 |
+| Number of Samples | 18 |
+| First Timestamp | 1796967179760 |
+| Last Timestamp | 1796967181648 |
+| Duration | 1888 ms |
+| Mean Interval | 111.06 ms |
+| Estimated Rate | 9.004 Hz |
+
+$$
+f_B=\frac{17\times1000}{1888}
+$$
+
+$$
+f_B\approx9.004\ Hz
+$$
+
+อัตรา Telemetry ในช่วงนี้
+ใกล้เคียงกับช่วงก่อนส่งคำสั่ง LED
+
+##### Measurement C: After Requested Rate 12 Hz
+
+ข้อมูลที่บันทึกหลังคำสั่ง TX Rate 12 Hz
+
+```text
+→ {"type":"rate","hz":12}
+← {"type": "telemetry", "seq": 34446, "level": 0.873, "ts_ms": 1796967181998}
+← {"type": "telemetry", "seq": 34447, "level": 0.933, "ts_ms": 1796967182109}
+← {"type": "telemetry", "seq": 34448, "level": 0.863, "ts_ms": 1796967182220}
+← {"type": "telemetry", "seq": 34449, "level": 0.88, "ts_ms": 1796967182330}
+```
+
+| Parameter | Actual Result |
+|---|---:|
+| Last Requested Rate in Selected Window | 12 Hz |
+| First Sequence | 34446 |
+| Last Sequence | 34449 |
+| Number of Samples | 4 |
+| Duration | 332 ms |
+| Mean Interval | 110.67 ms |
+| Estimated Rate | 9.036 Hz |
+
+$$
+f_C=\frac{3\times1000}{332}
+$$
+
+$$
+f_C\approx9.036\ Hz
+$$
+
+ข้อมูลช่วงนี้มีเพียง 4 ข้อความ
+
+จึงเป็นการประมาณความถี่เบื้องต้น
+ยังไม่ใช่ผลวัด Steady-state Rate
+ที่ได้รับการยืนยันจาก Device
+
+##### Measurement D: After Requested Rate 8 Hz
+
+เลือกช่วงข้อมูลหลังคำสั่ง TX Rate 8 Hz
+โดยไม่รวมช่วงเปลี่ยนค่า Slider
+หรือช่วงส่งคำสั่ง LED
+
+| Parameter | Actual Result |
+|---|---:|
+| Last Requested Rate | 8 Hz |
+| First Sequence | 34520 |
+| Last Sequence | 34535 |
+| Number of Samples | 16 |
+| First Timestamp | 1796967197133 |
+| Last Timestamp | 1796967200463 |
+| Duration | 3330 ms |
+| Mean Interval | 222.00 ms |
+| Estimated Rate | 4.505 Hz |
+
+$$
+f_D=\frac{15\times1000}{3330}
+$$
+
+$$
+f_D\approx4.505\ Hz
+$$
+
+ผลการวิเคราะห์แสดงว่า
+อัตราการสร้าง Telemetry ในช่วงนี้
+ลดลงจากช่วงประมาณ 9 Hz
+
+##### Observed Rate Summary
+
+| Measurement | Sequence Range | Mean Interval | Estimated Rate |
+|---|---|---:|---:|
+| A: Before LED Commands | 34375–34402 | 110.96 ms | 9.012 Hz |
+| B: After LED Commands | 34427–34444 | 111.06 ms | 9.004 Hz |
+| C: After TX Rate 12 Hz | 34446–34449 | 110.67 ms | 9.036 Hz |
+| D: After TX Rate 8 Hz | 34520–34535 | 222.00 ms | 4.505 Hz |
+
+```mermaid
+xychart-beta
+    title "Observed Telemetry Rate by Selected Window"
+    x-axis ["A", "B", "C", "D"]
+    y-axis "Estimated Rate (Hz)" 0 --> 12
+    bar [9.012, 9.004, 9.036, 4.505]
+```
+
+ผลการวิเคราะห์พบการเปลี่ยนแปลง
+ของอัตราการสร้าง Telemetry จริง
+
+อย่างไรก็ตาม ยังไม่ได้ยืนยัน
+ความสัมพันธ์เชิงสาเหตุระหว่าง
+Rate Command แต่ละข้อความ
+กับค่า Rate ที่ Device นำไปใช้งาน
+
+##### Configured and Actual Rate Comparison
+
+| Requested or Configured Rate | Nominal Period | Observed Period | Estimated Actual Rate | Evidence |
+|---:|---:|---:|---:|---|
+| 1 Hz | 1000 ms | Not measured | Not measured | No dedicated experiment |
+| 5 Hz | 200 ms | 222.00 ms | 4.505 Hz | Workshop 04 startup and RX |
+| 8 Hz | 125 ms | 222.00 ms | 4.505 Hz | Workshop 05 after TX |
+| 10 Hz | 100 ms | Not measured | Not measured | TX recorded; no isolated window |
+| 12 Hz | 83.33 ms | 110.67 ms | 9.036 Hz | Workshop 05 short RX window |
+| 20 Hz | 50 ms | Not measured | Not measured | No dedicated experiment |
+
+หมายเหตุ:
+
+ข้อมูล 5 Hz มาจากผลการทดลอง
+Workshop 04 ซึ่งมี Python Startup Log ยืนยัน
+
+ข้อมูล 8 Hz และ 12 Hz มาจาก
+การวิเคราะห์ย้อนหลังของ Workshop 05
+
+ค่า Rate ในสองช่วงนี้
+เป็น Requested Rate จาก Browser
+ยังไม่ได้ยืนยันด้วย Python Terminal
+
+##### Timing Deviation
+
+หากใช้ Requested Rate เป็นค่าอ้างอิง
+สามารถคำนวณความแตกต่างได้ดังนี้
+
+$$
+Deviation=
+\frac{f_{observed}-f_{requested}}
+{f_{requested}}\times100
+$$
+
+| Requested Rate | Estimated Rate | Relative Deviation |
+|---:|---:|---:|
+| 5 Hz | 4.505 Hz | -9.91% |
+| 8 Hz | 4.505 Hz | -43.69% |
+| 12 Hz | 9.036 Hz | -24.70% |
+
+ค่าความแตกต่างสำหรับ 8 Hz และ 12 Hz
+เป็นการเปรียบเทียบกับ Requested Rate
+
+ไม่ใช่การวัดความคลาดเคลื่อน
+จาก Device-confirmed Rate โดยตรง
+
+#### 3.13.21 Limitations
+
+การทดลอง Workshop 05 มีข้อจำกัดดังนี้
+
+- ใช้ Python Fake Device แทน ESP32-S3
+- ใช้ Virtual Serial Port แทน Physical Serial
+- ไม่มีการควบคุม RGB LED จริง
+- ไม่มีการบันทึก Python Command Log โดยตรง
+- ไม่ได้แยกทดลองความถี่ 1, 5, 10 และ 20 Hz
+- คำสั่ง Rate บางช่วงเปลี่ยนอย่างต่อเนื่อง
+- ไม่ได้วัดเวลาในการส่งคำสั่งแบบ End-to-End
+- ไม่ได้วัด Command Processing Latency
+- ไม่ได้ทดสอบ Invalid Command
+- ไม่ได้ทดสอบการทำงานระยะยาว
+- ไม่มี LED Acknowledgement ใน Telemetry
+
+ผลการวิเคราะห์ความถี่ใช้ Timestamp
+ที่ Device สร้างขึ้น
+
+ไม่ได้ใช้เวลาที่ Browser รับข้อมูล
+
+จึงไม่สามารถสรุป Serial Throughput
+หรือ Browser Rendering Latency ได้โดยตรง
+
+#### 3.13.22 Discussion
+
+##### Bidirectional Communication
+
+Workshop 05 เพิ่มความสามารถ
+จากการรับข้อมูล Telemetry
+เป็นการสร้างและส่งคำสั่งควบคุม
+
+Browser สามารถแสดงข้อมูล RX
+ร่วมกับข้อความ TX ระหว่างการทำงาน
+
+ผลดังกล่าวแสดงรูปแบบการสื่อสาร
+สำหรับ Monitor and Control Application
+
+```mermaid
+flowchart LR
+    A["User Interface"]
+    A --> B["Command Encoder"]
+    B --> C["Serial Transport"]
+    C --> D["Python Device"]
+
+    D --> E["Telemetry Generator"]
+    E --> C
+    C --> F["Telemetry Parser"]
+    F --> G["Live Gauge"]
+```
+
+##### Blocking I/O and Timing
+
+จากการศึกษา fake_device.py
+พบว่าการอ่าน Serial กำหนด Timeout
+ไว้ที่ 0.1 วินาที
+
+เมื่อไม่มีข้อมูลคำสั่งเข้ามา
+โปรแกรมมี Sleep Interval
+เพิ่มเติม 0.01 วินาที
+
+| Operation | Configured Time |
+|---|---:|
+| Serial Read Timeout | 100 ms |
+| Sleep Interval | 10 ms |
+| Approximate combined wait when no data | 110 ms |
+
+เมื่อไม่มีข้อมูลเข้ามา
+ระยะเวลาการวนรอบของโปรแกรม
+อาจอยู่ใกล้เคียง 110 ms หรือมากกว่า
+
+หากกำหนดช่วงส่ง Telemetry
+ให้สั้นกว่าหรือไม่สอดคล้องกับ
+ระยะเวลาการวนรอบของโปรแกรม
+
+อัตราการส่งข้อมูลจริง
+อาจแตกต่างจากค่าที่กำหนด
+
+```mermaid
+flowchart TD
+    A["Check telemetry schedule"]
+    A --> B{"Time reached?"}
+    B -->|Yes| C["Send telemetry"]
+    B -->|No| D["Read serial commands"]
+    C --> D
+    D --> E{"Incoming data?"}
+    E -->|Yes| F["Process command"]
+    E -->|No| G["Sleep"]
+    F --> A
+    G --> A
+```
+
+เมื่อกำหนด Rate เป็น 8 Hz
+คาบเวลาตามทฤษฎีเท่ากับ 125 ms
+
+หากการตรวจสอบเวลารอบแรก
+เกิดขึ้นที่ประมาณ 111 ms
+โปรแกรมอาจต้องรอตรวจสอบอีกรอบ
+ที่ประมาณ 222 ms
+
+จึงอาจอธิบายได้ว่า
+เหตุใดจึงพบอัตราประมาณ 4.505 Hz
+
+อย่างไรก็ตาม การอธิบายดังกล่าว
+เป็นสมมติฐานจาก Source Code
+และ Timestamp ที่ได้รับ
+
+ยังไม่ได้ทดลองแยกสาเหตุโดยตรง
+
+##### Command Burst Behavior
+
+ระหว่างเปลี่ยนสี LED
+พบข้อความ TX จำนวนมาก
+ปรากฏสลับกับ Telemetry
+
+Color Picker ใช้ Input Event
+จึงสามารถสร้างคำสั่งหลายข้อความ
+ภายในการเปลี่ยนสีครั้งเดียว
+
+ผลดังกล่าวเป็นประเด็นสำคัญ
+สำหรับการออกแบบระบบควบคุมจริง
+
+| Design Consideration | Purpose |
+|---|---|
+| Debouncing | Reduce rapid repeated commands |
+| Throttling | Limit command transmission rate |
+| Command queue | Manage pending commands |
+| Acknowledgement | Confirm device reception |
+| Requested state | Track user-selected value |
+| Confirmed state | Track device-reported value |
+
+แนวทางดังกล่าวเป็นข้อเสนอสำหรับ
+การพัฒนา Application ในอนาคต
+
+ยังไม่ได้เพิ่มลงใน Source Code ผู้สอน
+
+##### Relationship to Digital Twin
+
+การพัฒนา Digital Twin จำเป็นต้องแยก
+สถานะที่ผู้ใช้ร้องขอ
+ออกจากสถานะที่ Device ยืนยันแล้ว
+
+```mermaid
+flowchart TD
+    A["User Request"]
+    A --> B["Requested State"]
+    B --> C["Command Transmission"]
+    C --> D["Device Processing"]
+    D --> E["Device Feedback"]
+    E --> F["Confirmed State"]
+    F --> G["Digital Twin Update"]
+```
+
+Workshop 05 มีความสามารถด้าน
+การสร้างคำสั่งและการรับ Telemetry
+
+แต่ยังไม่มีข้อมูล LED State
+ที่ส่งกลับมายืนยันกับ Browser
+
+จึงยังไม่ถือว่าเป็น
+Device State Synchronization
+ที่สมบูรณ์
+
+##### Application to Teaching and Learning
+
+Workshop 05 สามารถนำไปใช้
+เป็นกิจกรรมเรียนรู้สำหรับนักศึกษา
+ด้านอิเล็กทรอนิกส์และเมคคาทรอนิกส์
+
+| Learning Activity | Expected Learning Outcome |
+|---|---|
+| Generate RGB commands | Understand command encoding |
+| Read TX and RX logs | Understand bidirectional communication |
+| Analyze timestamps | Understand telemetry frequency |
+| Compare requested and observed rates | Understand timing limitations |
+| Inspect blocking read operations | Understand blocking I/O |
+| Study command bursts | Understand event frequency |
+| Design device feedback | Understand state synchronization |
+
+กิจกรรมดังกล่าวเป็นข้อเสนอ
+สำหรับประยุกต์ใช้ในการเรียนการสอน
+
+ยังไม่ได้ทดลองประเมินผล
+กับนักศึกษาจริง
+
+##### Learning Reflection
+
+จากการทดลองทำให้เข้าใจว่า
+การส่งคำสั่งและการยืนยันผลคำสั่ง
+เป็นคนละขั้นตอนของระบบสื่อสาร
+
+การแสดงข้อความ TX บน Application
+ไม่เพียงพอต่อการยืนยันว่า
+Device ประมวลผลคำสั่งสำเร็จแล้ว
+
+นอกจากนี้ ความถี่ที่กำหนดในโปรแกรม
+อาจไม่ตรงกับความถี่ที่เกิดขึ้นจริง
+
+การใช้ Timestamp และ Sequence Number
+ช่วยให้สามารถวิเคราะห์พฤติกรรม
+ของระบบได้จากข้อมูลที่บันทึกไว้
+
+องค์ความรู้ดังกล่าวสามารถนำไปใช้
+ในการพัฒนา Monitor and Control,
+IoT Dashboard และ Digital Twin
+
+#### 3.13.23 Laboratory Conclusion
+
+การทดลอง Workshop 05: Web Serial Write
+ผ่านการทดสอบตามรายงาน 7 จาก 8 รายการ
+
+สามารถเปิด Application
+เชื่อมต่อ Serial Port
+สร้าง LED Command และ Rate Command
+พร้อมรับข้อมูล Telemetry ได้ต่อเนื่อง
+
+ข้อมูลจาก Browser Log
+มี Telemetry จำนวน 214 ข้อความ
+
+ไม่พบ Sequence Number ที่ขาดหาย
+ในช่วงข้อมูลที่บันทึกครบถ้วน
+
+จากการวิเคราะห์ Timestamp ย้อนหลัง
+พบอัตรา Telemetry ประมาณ
+9.004–9.036 Hz ในบางช่วง
+และประมาณ 4.505 Hz ในอีกช่วงหนึ่ง
+
+ผลดังกล่าวยืนยันการเปลี่ยนแปลง
+ของอัตรา Telemetry ที่สังเกตได้
+
+อย่างไรก็ตาม ยังต้องตรวจสอบ
+Device-confirmed Rate
+และทดลองแต่ละ Rate แบบควบคุม
+ก่อนปิดกรณีทดสอบ W05-T06
+
+**Workshop 05: PARTIAL PASS (7/8)**
+
+**Reported Pass Rate: 87.5%**
+
+**Serial Read: PASS**
+
+**LED Command Generation: PASS**
+
+**LED Command Reception: PASS — EXPERIMENTER REPORTED**
+
+**Rate Command Reception: PASS — EXPERIMENTER REPORTED**
+
+**Exact Python Command Log: NOT RECORDED**
+
+**TX/RX Interleaving: PASS**
+
+**Recorded Telemetry: 214 messages**
+
+**Observed Sequence Gaps: 0**
+
+**Observed Rate Variation: VERIFIED**
+
+**Controlled Rate Verification: PENDING**
+
+**Physical Hardware: NOT TESTED**
+
+---
+
+
+### 3.14 Workshop 06: Web Bluetooth
+
+#### 3.14.1 Introduction
+
+Workshop 06 มุ่งเน้นการศึกษา
+การสื่อสารระหว่าง Web Application
+และอุปกรณ์ Bluetooth Low Energy
+
+จาก Workshop 03–05 ได้ศึกษาการรับส่งข้อมูล
+ผ่าน Virtual Serial Port
+
+Workshop 06 เปลี่ยนช่องทางสื่อสาร
+เป็น Bluetooth แบบไร้สาย
+โดยใช้ Smartphone เป็น BLE Peripheral
+
+Smartphone ทำหน้าที่เป็น GATT Server
+เพื่อให้ Browser สามารถเชื่อมต่อ
+และอ่านข้อมูลจาก Characteristic ได้
+
+#### 3.14.2 Learning Objectives
+
+- เข้าใจหลักการ Bluetooth Low Energy
+- เข้าใจ Central และ Peripheral
+- เข้าใจ GATT Client และ GATT Server
+- เข้าใจ Service และ Characteristic
+- เข้าใจ UUID
+- สามารถค้นหา BLE Device ผ่าน Browser
+- สามารถเชื่อมต่อ GATT Server
+- สามารถอ่าน Battery Level Characteristic
+- เข้าใจความแตกต่างระหว่าง Read, Write และ Notify
+- สามารถเปรียบเทียบ Web Serial กับ Web Bluetooth
+
+#### 3.14.3 Original Source Code
+
+- [Workshop 06 Documentation](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/06-web-bluetooth.md)
+- [Workshop 06 Source Code](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/workshops/w06_web_bluetooth.ts)
+- [nRF Connect Documentation](https://github.com/nordicsemi/Android-nRF-Connect/blob/main/documentation/README.md)
+
+| File | Responsibility |
+|---|---|
+| src/main.ts | Workshop selection |
+| src/workshops/w06_web_bluetooth.ts | BLE connection and characteristic read |
+| src/lib/ui.ts | Shared UI components |
+
+ใช้ Source Code ต้นฉบับของผู้สอน
+โดยเปลี่ยนเฉพาะ Workshop Selection
+
+#### 3.14.4 Development Environment
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows |
+| Browser | Google Chrome |
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Vite | 7.3.7 |
+| TypeScript | 5.9.3 |
+| Web Bluetooth Type Definitions | 0.0.21 |
+| Smartphone | Pending verification |
+| nRF Connect | Pending verification |
+| Bluetooth Adapter | Pending verification |
+
+Workshop 06 ไม่จำเป็นต้องใช้
+Python Fake Device หรือ Virtual Serial Port
+
+#### 3.14.5 Workshop Selection
+
+```typescript
+import "./styles.css";
+import { run } from "./workshops/w06_web_bluetooth";
+
+run();
+```
+
+#### 3.14.6 System Architecture
+
+```mermaid
+flowchart LR
+    A["Browser Application"]
+    A <--> B["Web Bluetooth API"]
+    B <--> C["Windows Bluetooth Adapter"]
+    C <-->|BLE| D["Smartphone"]
+    D <--> E["GATT Server"]
+    E --> F["Battery Service"]
+    F --> G["Battery Level Characteristic"]
+```
+
+Browser ใช้ Web Bluetooth API
+เป็นตัวกลางสำหรับเข้าถึง BLE Peripheral
+
+การเข้าถึงอุปกรณ์ต้องผ่าน
+กระบวนการเลือกอุปกรณ์และขอสิทธิ์
+
+#### 3.14.7 BLE Roles
+
+| Role | Device |
+|---|---|
+| Central | Browser and PC |
+| Peripheral | Smartphone |
+| GATT Client | Browser Application |
+| GATT Server | nRF Connect |
+
+Central ทำหน้าที่เริ่มการเชื่อมต่อ
+
+Peripheral เปิดให้ค้นพบและเชื่อมต่อ
+
+GATT Server จัดเตรียมข้อมูล
+ที่ GATT Client สามารถเข้าถึงได้
+
+#### 3.14.8 GATT Hierarchy
+
+```mermaid
+flowchart TD
+    A["BLE Peripheral"]
+    A --> B["GATT Server"]
+    B --> C["Service"]
+    C --> D["Characteristic"]
+    D --> E["Value"]
+```
+
+| Layer | Meaning |
+|---|---|
+| Service | Group of related attributes |
+| Characteristic | Data item and supported operations |
+| Value | Actual data |
+
+#### 3.14.9 Battery Service Configuration
+
+| Parameter | Configuration |
+|---|---|
+| Service | battery_service |
+| Service UUID | 180F |
+| Characteristic | battery_level |
+| Characteristic UUID | 2A19 |
+| Data Type | Unsigned 8-bit integer |
+| Required Operation | Read |
+| Expected Value Range | 0–100 |
+
+ตัวอย่างค่าที่ใช้กำหนดในการทดลอง
+
+| Hexadecimal | Decimal |
+|---|---:|
+| 00 | 0 |
+| 19 | 25 |
+| 2A | 42 |
+| 32 | 50 |
+| 4B | 75 |
+| 64 | 100 |
+
+ค่าข้างต้นเป็นตัวอย่างการกำหนดข้อมูล
+ยังไม่ใช่ผลการอ่านจาก Smartphone จริง
+
+#### 3.14.10 BLE Advertising
+
+BLE Advertising ช่วยให้อุปกรณ์
+สามารถประกาศข้อมูลเพื่อให้ Central ค้นพบ
+
+ข้อมูล Advertising อาจประกอบด้วย
+Device Name และ Service UUID
+
+```mermaid
+sequenceDiagram
+    participant P as Smartphone
+    participant B as Browser
+
+    P-->>B: BLE Advertising
+    B->>B: Device Discovery
+    B->>P: Connection Request
+    P-->>B: Connection Established
+```
+
+การประกาศ Service UUID
+ไม่ได้หมายความว่าอุปกรณ์
+มี GATT Service ที่ใช้งานได้เสมอไป
+
+ต้องกำหนด GATT Server
+ให้ตรงกับข้อมูลที่ Application ต้องการ
+
+#### 3.14.11 Web Bluetooth Connection
+
+Source Code ของผู้สอน
+ใช้ requestDevice สำหรับค้นหา
+และขอสิทธิ์เข้าถึง BLE Device
+
+หลังจากผู้ใช้เลือกอุปกรณ์แล้ว
+Application เรียก gatt.connect()
+เพื่อเปิดการเชื่อมต่อ
+
+| API | Responsibility |
+|---|---|
+| requestDevice | Request device selection |
+| gatt.connect | Establish GATT connection |
+| getPrimaryService | Discover service |
+| getCharacteristic | Discover characteristic |
+| readValue | Read characteristic value |
+| getUint8 | Decode unsigned byte |
+
+#### 3.14.12 Characteristic Reading
+
+ลำดับการอ่าน Battery Level
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant B as Browser
+    participant P as BLE Peripheral
+
+    U->>B: Scan and connect
+    B-->>U: Device picker
+    U->>B: Select device
+    B->>P: GATT connect
+    B->>P: Discover Battery Service
+    B->>P: Discover Battery Level
+    B->>P: Read value
+    P-->>B: Characteristic value
+    B->>B: Decode uint8
+    B-->>U: Display battery level
+```
+
+ตัวอย่างเพิ่มเติมสำหรับอธิบาย
+การอ่านค่าจาก DataView
+
+```typescript
+const buffer = new ArrayBuffer(1);
+const data = new DataView(buffer);
+
+data.setUint8(0, 42);
+
+console.log(data.getUint8(0));
+```
+
+Expected output:
+
+```text
+42
+```
+
+ตัวอย่างนี้ใช้ศึกษาการแปลงข้อมูล
+ไม่ได้เพิ่มลงใน Source Code ผู้สอน
+และไม่ได้อ่านค่า BLE จริง
+
+#### 3.14.13 Read, Write and Notify
+
+| Operation | Description | Workshop Status |
+|---|---|---|
+| Read | Client requests current value | Planned experiment |
+| Write | Client sends a value | Not implemented |
+| Notify | Server pushes updated values | Additional exercise |
+
+Workshop ต้นฉบับเน้นการค้นหา
+เชื่อมต่อ และอ่าน Characteristic
+
+ยังไม่ได้ Implement ระบบควบคุม
+หรือการรับ Telemetry แบบ Notification
+
+#### 3.14.14 Comparison with Web Serial
+
+| Feature | Web Serial | Web Bluetooth |
+|---|---|---|
+| Transport | Serial | BLE |
+| Data Format | Byte stream | GATT attributes |
+| Device Selection | requestPort | requestDevice |
+| Connection | port.open | gatt.connect |
+| Data Read | ReadableStream | readValue |
+| Data Write | WritableStream | Characteristic write |
+| Continuous Data | Stream | Notification |
+| Experiment Device | Python | Smartphone |
+
+ทั้งสอง API ต้องพิจารณา
+ความพร้อมของ Browser
+และสิทธิ์ในการเข้าถึงอุปกรณ์
+
+#### 3.14.15 Experimental Procedure
+
+1. ปิดการเชื่อมต่อ Workshop 05
+2. หยุด Python Fake Device
+3. ตรวจสอบ Bluetooth Adapter บน Windows
+4. เปิด Bluetooth บน PC และ Smartphone
+5. เปิด nRF Connect
+6. กำหนด GATT Server
+7. เพิ่ม Battery Service
+8. เพิ่ม Battery Level Characteristic
+9. กำหนด Read Property และ Permission
+10. เปิด Connectable Advertising
+11. เลือก Workshop 06 ผ่าน main.ts
+12. เปิด Application ใน Chrome
+13. กด Scan and connect
+14. เลือก Smartphone
+15. ตรวจสอบ GATT Connection
+16. ตรวจสอบ Battery Level
+17. บันทึกผลการทดลองจริง
+
+#### 3.14.16 Laboratory Results
+
+การทดลอง Workshop 06: Web Bluetooth
+มีวัตถุประสงค์เพื่อศึกษาการสื่อสาร
+ระหว่าง Web Application และอุปกรณ์ BLE
+
+การทดลองใช้ Google Chrome บน Windows
+ร่วมกับ Smartphone ระบบปฏิบัติการ Android
+ซึ่งทำหน้าที่เป็น BLE Peripheral
+
+##### Actual Test Results
+
+| Test ID | Test Description | Actual Result | Status |
+|---|---|---|---|
+| W06-T01 | Open Workshop 06 | Application displayed | PASS |
+| W06-T02 | BLE Advertising | Advertising active | PASS |
+| W06-T03 | Device Discovery | Smartphone discovered | PASS |
+| W06-T04 | GATT Connection | Connection successful | PASS |
+| W06-T05 | Battery Service | Service accessible | PASS |
+| W06-T06 | Battery Characteristic | Characteristic accessible | PASS |
+| W06-T07 | Characteristic Read | Battery Level displayed | PASS |
+| W06-T08 | GATT Knowledge | Service, Characteristic and Value identified | PASS |
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total Test Cases | 8 |
+| Passed | 8 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported Pass Rate | 100% |
+
+```mermaid
+xychart-beta
+    title "Workshop 06 Laboratory Results"
+    x-axis ["Passed", "Failed", "Pending"]
+    y-axis "Number of Tests" 0 --> 8
+    bar [8, 0, 0]
+```
+
+ผลการทดลองผ่านครบทั้ง 8 รายการ
+ตามรายงานของผู้ทดลอง
+
+W06-T01 ถึง W06-T07
+เป็นการตรวจสอบพฤติกรรมของระบบ
+
+W06-T08 เป็นการตรวจสอบความเข้าใจ
+เกี่ยวกับโครงสร้างข้อมูล GATT
+
+ยังไม่ได้บันทึก Browser Log
+และค่า Characteristic ที่อ่านได้โดยละเอียด
+
+#### 3.14.17 Actual BLE Record
+
+##### Development Environment
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows |
+| Browser | Google Chrome |
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Vite | 7.3.7 |
+| TypeScript | 5.9.3 |
+| Smartphone OS | Android |
+| Communication | Bluetooth Low Energy |
+| Web Bluetooth API | Previously verified |
+
+##### BLE Communication Architecture
+
+```mermaid
+flowchart LR
+    subgraph PC["Windows Computer"]
+        A["Chrome"]
+        B["Web Bluetooth API"]
+        C["Bluetooth Adapter"]
+
+        A <--> B
+        B <--> C
+    end
+
+    subgraph PHONE["Android Smartphone"]
+        D["BLE Peripheral"]
+        E["GATT Server"]
+        F["Battery Service"]
+        G["Battery Level"]
+
+        D <--> E
+        E --> F
+        F --> G
+    end
+
+    C <-->|Bluetooth Low Energy| D
+```
+
+Browser ทำหน้าที่เป็น GATT Client
+และ Smartphone ทำหน้าที่เป็น GATT Server
+
+การรับข้อมูลไม่จำเป็นต้องใช้
+Python Fake Device หรือ Virtual Serial Port
+
+##### Actual BLE Verification
+
+| Parameter | Actual Result |
+|---|---|
+| Smartphone Operating System | Android |
+| Smartphone Model | Not recorded |
+| nRF Connect Version | Not recorded |
+| BLE Advertising | PASS |
+| Device Discovery | PASS |
+| Discovered Device Name | Not recorded |
+| GATT Connection | PASS |
+| Battery Service Access | PASS |
+| Battery Characteristic Access | PASS |
+| Characteristic Read | PASS |
+| Configured Characteristic Value | Not recorded |
+| Observed Battery Level | Not recorded |
+| Browser BLE Log | Not recorded |
+| Additional Observations | Not recorded |
+
+ผล PASS ในตารางอ้างอิงจาก
+การยืนยันของผู้ทดลอง
+
+ค่า Battery Level ที่อ่านได้
+ไม่ได้ถูกบันทึกเป็นตัวเลข
+
+จึงไม่สามารถนำไปเปรียบเทียบ
+กับค่าที่กำหนดไว้ใน GATT Server ได้
+
+##### GATT Data Model
+
+จากการศึกษา Source Code ของผู้สอน
+พบว่า Application ใช้ Battery Service
+และ Battery Level Characteristic
+
+| Attribute | Name | UUID |
+|---|---|---|
+| Service | Battery Service | 180F |
+| Characteristic | Battery Level | 2A19 |
+| Value | Unsigned 8-bit integer | Not applicable |
+
+```mermaid
+flowchart TD
+    A["Android BLE Peripheral"]
+    A --> B["GATT Server"]
+    B --> C["Battery Service: 180F"]
+    C --> D["Battery Level: 2A19"]
+    D --> E["Unsigned 8-bit Value"]
+```
+
+โปรแกรมอ่านข้อมูลจาก Characteristic
+แล้วแปลงข้อมูลหนึ่งไบต์เป็นตัวเลข
+ด้วย getUint8(0)
+
+ค่าที่อ่านได้จะถูกแสดงในหน่วยเปอร์เซ็นต์
+
+##### BLE Connection Sequence
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant B as Browser
+    participant P as Smartphone
+
+    P-->>B: BLE Advertising
+
+    U->>B: Scan and connect
+    B-->>U: Device picker
+    U->>B: Select Smartphone
+
+    B->>P: GATT connect
+    P-->>B: Connection established
+
+    B->>P: Discover Battery Service
+    B->>P: Discover Battery Characteristic
+    B->>P: Read characteristic value
+    P-->>B: Return value
+
+    B->>B: Decode unsigned byte
+    B-->>U: Display Battery Level
+```
+
+แผนภาพแสดงลำดับการทำงาน
+ตาม Source Code และกระบวนการทดลอง
+
+ไม่ใช่ Packet Capture
+หรือบันทึกเวลาการสื่อสารจริง
+
+##### Evidence Summary
+
+| Verification | Result |
+|---|---|
+| Web Bluetooth API availability | PASS |
+| BLE Advertising | PASS — experimenter reported |
+| Smartphone Discovery | PASS — experimenter reported |
+| GATT Connection | PASS — experimenter reported |
+| Service Access | PASS — experimenter reported |
+| Characteristic Access | PASS — experimenter reported |
+| Characteristic Reading | PASS — experimenter reported |
+| Exact Battery Value | Not recorded |
+| Exact Browser Log | Not recorded |
+| BLE Write | Not tested |
+| BLE Notification | Not tested |
+
+#### 3.14.18 Limitations
+
+การทดลอง Workshop 06 มีข้อจำกัดดังนี้
+
+- ไม่ได้บันทึกชื่อและรุ่นของ Smartphone
+- ไม่ได้บันทึกเวอร์ชันของ nRF Connect
+- ไม่ได้บันทึกค่า Battery Level ที่อ่านได้
+- ไม่ได้คัดลอกข้อความ Browser BLE Log
+- ยังไม่ได้ทดสอบ BLE Write
+- ยังไม่ได้ทดสอบ BLE Notification
+- ยังไม่ได้ทดสอบการเชื่อมต่อใหม่หลังสัญญาณขาดหาย
+- ยังไม่ได้วัด Connection Latency
+- ยังไม่ได้วัดระยะการสื่อสาร
+- ยังไม่ได้วัด BLE Throughput
+- ยังไม่ได้ทดลองกับ ESP32-S3
+
+ผลการทดลองยืนยันความสำเร็จ
+ตามกรณีทดสอบที่ผู้ทดลองรายงาน
+
+แต่ยังไม่มีข้อมูลเชิงปริมาณ
+สำหรับวิเคราะห์ประสิทธิภาพการสื่อสาร BLE
+
+นอกจากนี้ Battery Level ที่อ่านจาก Smartphone
+อาจเป็นค่าจำลองจาก GATT Server
+
+ไม่จำเป็นต้องเป็นระดับแบตเตอรี่จริง
+ของอุปกรณ์
+
+#### 3.14.19 Discussion
+
+##### Web Bluetooth Communication
+
+ผลการทดลอง Workshop 06 แสดงให้เห็นว่า
+Browser สามารถใช้ Web Bluetooth API
+ในการค้นหาและเข้าถึงข้อมูลของ BLE Peripheral
+
+การสื่อสารใช้โครงสร้างข้อมูล GATT
+ซึ่งแตกต่างจากการรับส่ง Byte Stream
+ผ่าน Web Serial
+
+การเข้าถึงข้อมูลต้องระบุ Service
+และ Characteristic ที่เกี่ยวข้อง
+
+Application จึงสามารถเลือกอ่านข้อมูล
+ที่ต้องการจากอุปกรณ์ได้
+
+##### Comparison with Previous Workshops
+
+| Feature | Workshop 03–05 | Workshop 06 |
+|---|---|---|
+| Communication API | Web Serial | Web Bluetooth |
+| Device | Python Fake Device | Android Smartphone |
+| Transport | Virtual Serial Port | BLE |
+| Physical Connection | Virtual interface | Wireless |
+| Data Structure | JSON-lines | GATT attributes |
+| Device Selection | requestPort | requestDevice |
+| Connection | port.open | gatt.connect |
+| Data Reading | ReadableStream | readValue |
+| Data Writing | Tested in Workshop 05 | Not tested |
+| Continuous Telemetry | Tested | Not tested |
+| Device Discovery | Serial picker | BLE picker |
+
+##### Communication Abstraction
+
+```mermaid
+flowchart TD
+    A["Monitor and Control Application"]
+
+    A --> B["Application Logic"]
+
+    B --> C["Serial Transport"]
+    B --> D["Bluetooth Transport"]
+
+    C --> E["Serial Device"]
+    D --> F["BLE Device"]
+
+    E --> G["Device Data"]
+    F --> G
+```
+
+การแยก Application Logic
+ออกจาก Communication Transport
+
+ช่วยให้สามารถออกแบบ Application
+ที่รองรับช่องทางสื่อสารหลายรูปแบบได้
+
+อย่างไรก็ตาม Workshop ปัจจุบัน
+ยังไม่ได้รวม Web Serial และ Web Bluetooth
+ไว้ภายใต้ Transport Interface เดียวกัน
+
+##### Read, Write and Notify
+
+| Operation | Purpose | Workshop 06 Result |
+|---|---|---|
+| Read | Request current characteristic value | PASS |
+| Write | Send data to peripheral | Not tested |
+| Notify | Receive updated values automatically | Not tested |
+
+การอ่าน Characteristic แบบ Read
+เหมาะสำหรับข้อมูลที่ต้องการอ่านเป็นครั้งคราว
+
+ส่วน Notification สามารถนำไปใช้
+กับข้อมูลเซนเซอร์ที่เปลี่ยนแปลงต่อเนื่อง
+
+การควบคุม Device ผ่าน BLE
+จำเป็นต้องมี Characteristic
+ที่รองรับการเขียนข้อมูลเพิ่มเติม
+
+##### Application to Teaching and Learning
+
+องค์ความรู้จาก Workshop 06
+สามารถนำไปประยุกต์ใช้จัดกิจกรรมการเรียนรู้
+ด้านไมโครคอนโทรลเลอร์และ IoT
+
+| Learning Activity | Expected Learning Outcome |
+|---|---|
+| Configure BLE Advertising | Understand device discovery |
+| Configure GATT Server | Understand BLE data organization |
+| Identify Service UUID | Understand service identification |
+| Identify Characteristic UUID | Understand data identification |
+| Read characteristic | Understand BLE data access |
+| Decode a byte | Understand binary data representation |
+| Compare communication APIs | Select appropriate communication methods |
+
+ตัวอย่างกิจกรรมต่อยอด ได้แก่
+
+- ระบบอ่านอุณหภูมิผ่าน BLE
+- ระบบติดตามสถานะแบตเตอรี่
+- ระบบตรวจวัดระดับเสียง
+- ระบบควบคุม LED ผ่าน BLE
+- ระบบควบคุมมอเตอร์ไร้สาย
+- Digital Twin ที่เชื่อมต่อผ่าน BLE
+
+กิจกรรมเหล่านี้เป็นข้อเสนอ
+สำหรับการนำความรู้ไปใช้ในการสอน
+
+ยังไม่ได้ทดลองหรือประเมินผล
+กับนักศึกษาจริง
+
+##### Learning Reflection
+
+จากการทดลองทำให้เข้าใจว่า
+การสื่อสารผ่าน Bluetooth Low Energy
+มีโครงสร้างข้อมูลที่แตกต่าง
+จากการสื่อสารผ่าน Serial Port
+
+การศึกษา Service และ Characteristic
+ช่วยให้เข้าใจวิธีจัดเตรียมข้อมูล
+สำหรับ Application ที่เชื่อมต่ออุปกรณ์
+
+การเลือกช่องทางสื่อสารควรพิจารณา
+ลักษณะของข้อมูล ความถี่ในการรับส่ง
+ความเข้ากันได้ของอุปกรณ์
+และข้อกำหนดของระบบ
+
+องค์ความรู้ดังกล่าวสามารถนำไปใช้
+ในการพัฒนาระบบ IoT
+Monitor and Control และ Digital Twin
+
+#### 3.14.20 Laboratory Conclusion
+
+การทดลอง Workshop 06: Web Bluetooth
+ดำเนินการสำเร็จตามรายงานของผู้ทดลอง
+
+สามารถเปิด Application
+ค้นพบ Android Smartphone
+เชื่อมต่อ GATT Server
+เข้าถึง Battery Service
+และอ่าน Battery Level Characteristic ได้
+
+ผลการทดลองผ่านครบทั้ง 8 รายการ
+คิดเป็นร้อยละ 100 ของกรณีทดสอบที่กำหนด
+
+อย่างไรก็ตาม ไม่ได้บันทึกค่า Battery Level
+และข้อความ Browser Log โดยละเอียด
+
+ผลการทดลองจึงยืนยันความสำเร็จ
+ด้านการทำงานตามขอบเขตที่กำหนด
+โดยยังไม่มีหลักฐานเชิงปริมาณ
+สำหรับวิเคราะห์ประสิทธิภาพ BLE
+
+**Workshop 06: REPORTED PASS (8/8)**
+
+**Smartphone OS: Android**
+
+**BLE Advertising: PASS**
+
+**BLE Device Discovery: PASS**
+
+**GATT Connection: PASS**
+
+**Battery Service Access: PASS**
+
+**Characteristic Read: PASS**
+
+**Exact Battery Level: NOT RECORDED**
+
+**Browser BLE Log: NOT RECORDED**
+
+**BLE Notification: NOT TESTED**
+
+**BLE Write: NOT TESTED**
+
+---
+
+
+
+### 3.15 Workshop 07: Capstone Dashboard
+
+#### 3.15.1 Introduction
+
+Workshop 07 เป็นกิจกรรมบูรณาการ
+องค์ความรู้จาก Workshop ก่อนหน้า
+
+มีวัตถุประสงค์เพื่อพัฒนา
+Monitor and Control Application
+ที่สามารถรับข้อมูล ส่งคำสั่ง
+และจัดการวงจรชีวิตการเชื่อมต่อได้
+
+การทดลองใช้ Python Fake Device
+ร่วมกับ Eltima Virtual Serial Port
+โดยยังไม่เชื่อมต่อ ESP32-S3 จริง
+
+#### 3.15.2 Learning Objectives
+
+- สามารถพัฒนา Monitor and Control Dashboard
+- เข้าใจ Bidirectional Communication
+- สามารถจัดการ Serial Connection
+- สามารถรับและแสดง Live Telemetry
+- สามารถส่งคำสั่ง LED และ Rate
+- เข้าใจ Connection Lifecycle
+- สามารถทดลอง Disconnect และ Reconnect
+- สามารถวิเคราะห์ Actual Telemetry Rate
+- เข้าใจข้อจำกัดของ Blocking I/O
+- เตรียมความพร้อมสำหรับเชื่อมต่อ Physical Hardware
+
+#### 3.15.3 Original Source Code
+
+- [Workshop 07 Documentation](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/07-dashboard.md)
+- [Capstone Dashboard Source Code](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/workshops/w07_dashboard.ts)
+- [Serial Library](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/lib/serial.ts)
+- [Protocol Library](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/lib/protocol.ts)
+- [Shared UI Library](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/src/lib/ui.ts)
+- [Python Fake Device](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/week03-app/device/fake_device.py)
+
+| File | Responsibility |
+|---|---|
+| main.ts | Workshop selection |
+| w07_dashboard.ts | Integrated dashboard |
+| serial.ts | Serial communication |
+| protocol.ts | Message encoding and parsing |
+| ui.ts | Shared user interface |
+| fake_device.py | Device simulation |
+
+การทดลองใช้ Source Code ของผู้สอน
+โดยเปลี่ยนเฉพาะ Workshop Selection
+
+#### 3.15.4 Development Environment
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows |
+| PowerShell | 7.6.11 |
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Vite | 7.3.7 |
+| TypeScript | 5.9.3 |
+| Python | 3.11.9 |
+| pyserial | 3.5 |
+| Virtual Serial Driver | Eltima |
+| Python Port | COM3 |
+| Browser Port | COM8 |
+| Baud Rate | 115200 |
+
+#### 3.15.5 Workshop Selection
+
+```typescript
+import "./styles.css";
+
+import { run } from "./workshops/w07_dashboard";
+
+run();
+```
+
+#### 3.15.6 System Architecture
+
+```mermaid
+flowchart LR
+    A["User"]
+    A --> B["Dashboard"]
+    B --> C["Command Encoder"]
+    C --> D["Serial Transport"]
+
+    D <-->|COM8 and COM3| E["Python Fake Device"]
+
+    E --> F["Telemetry"]
+    F --> D
+
+    D --> G["Telemetry Parser"]
+    G --> H["Live Gauge"]
+    D --> I["RX Log"]
+```
+
+Dashboard รวมความสามารถด้าน
+Monitoring และ Control
+
+Device ส่งข้อมูล Telemetry
+และ Application ส่งคำสั่งควบคุม
+ผ่าน Serial Interface
+
+#### 3.15.7 Dashboard Components
+
+| Component | Responsibility |
+|---|---|
+| Connection Status | Display connection state |
+| Connect Button | Open serial port |
+| Disconnect Button | Close serial port |
+| Color Picker | Select LED color |
+| Color Swatch | Display requested color |
+| Rate Slider | Select telemetry rate |
+| Live Gauge | Display telemetry level |
+| Log | Display RX and system messages |
+
+#### 3.15.8 Connection Lifecycle
+
+Connection Lifecycle เป็นกระบวนการ
+จัดการการเชื่อมต่ออุปกรณ์
+ตั้งแต่เปิดการเชื่อมต่อ
+จนถึงการคืนทรัพยากร
+
+```mermaid
+stateDiagram-v2
+    [*] --> Disconnected
+    Disconnected --> Connected: Connect succeeds
+    Connected --> Disconnected: Disconnect succeeds
+    Disconnected --> Error: Connection fails
+```
+
+หลังเชื่อมต่อสำเร็จ
+Connect Button ถูกปิดการใช้งาน
+
+หลัง Disconnect สำเร็จ
+Connect Button สามารถใช้งานได้อีกครั้ง
+
+#### 3.15.9 Asynchronous Programming
+
+การเปิดและปิด Serial Port
+เป็นการทำงานแบบ Asynchronous
+
+Application ใช้ async และ await
+เพื่อรอผลของการดำเนินการ
+
+ตัวอย่างแนวคิด
+
+```typescript
+async function execute() {
+    await connectDevice();
+    updateConnectionState();
+}
+```
+
+ตัวอย่างดังกล่าวใช้ประกอบการอธิบาย
+ไม่ใช่ฟังก์ชันที่เพิ่มลงในโปรเจกต์
+
+#### 3.15.10 Serial Resource Management
+
+Serial Port เป็นทรัพยากร
+ที่ไม่ควรถูกเปิดซ้ำโดยหลายโปรแกรม
+ในเวลาเดียวกัน
+
+การ Disconnect ที่สมบูรณ์
+ต้องคืนทรัพยากรที่เกี่ยวข้องกับ
+ReadableStream และ WritableStream
+
+```mermaid
+flowchart TD
+    A["Disconnect request"]
+    A --> B["Close writer"]
+    B --> C["Cancel reader"]
+    C --> D["Close serial port"]
+    D --> E["Clear device reference"]
+    E --> F["Update connection status"]
+    F --> G["Enable Connect Button"]
+```
+
+แผนภาพแสดงลำดับการทำงานที่ตั้งใจไว้
+
+ความสำเร็จของการคืนทรัพยากร
+ต้องตรวจสอบจากการทดลองจริง
+
+#### 3.15.11 LED Command
+
+LED Command ใช้ส่งค่า RGB
+จาก Application ไปยัง Device
+
+ตัวอย่างข้อความ
+
+```json
+{"type":"led","r":255,"g":0,"b":0}
+```
+
+Python Fake Device ประมวลผลคำสั่ง
+และแสดงค่าที่ได้รับใน Terminal
+
+การเปลี่ยน Swatch เพียงอย่างเดียว
+ไม่สามารถยืนยันการรับคำสั่งของ Device
+
+#### 3.15.12 Telemetry Rate Command
+
+Rate Command ใช้กำหนดความถี่
+ในการสร้าง Telemetry
+
+```json
+{"type":"rate","hz":10}
+```
+
+| Configured Rate | Nominal Period |
+|---:|---:|
+| 1 Hz | 1000 ms |
+| 5 Hz | 200 ms |
+| 10 Hz | 100 ms |
+| 20 Hz | 50 ms |
+
+ค่าที่กำหนดในโปรแกรม
+อาจแตกต่างจากความถี่ที่เกิดขึ้นจริง
+
+#### 3.15.13 Bidirectional Communication
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant B as Dashboard
+    participant P as Python Device
+
+    U->>B: Connect
+    B->>B: Open serial port
+
+    P-->>B: Telemetry
+    B->>B: Update gauge
+
+    U->>B: Select LED color
+    B->>P: LED command
+
+    U->>B: Adjust rate
+    B->>P: Rate command
+
+    P-->>B: Subsequent telemetry
+
+    U->>B: Disconnect
+    B->>B: Close serial port
+
+    U->>B: Reconnect
+    B->>B: Open serial port again
+```
+
+#### 3.15.14 Source Code and Documentation Observations
+
+จากการเปรียบเทียบเอกสาร Workshop
+กับ Source Code ปัจจุบัน
+พบรายละเอียดที่ต้องตรวจสอบเพิ่มเติม
+
+| Feature | Source-level Observation |
+|---|---|
+| RX logging | Implemented |
+| TX logging | No explicit TX logging in w07 |
+| Connect button lock | After successful connection |
+| Connecting state | Not fully implemented |
+| Disconnect | Implemented; runtime verification pending |
+| Automatic reconnect | Not implemented |
+| Stale indicator | Not implemented |
+| Device-confirmed LED state | Not implemented |
+
+การทดลองจะรักษา Source Code ต้นฉบับ
+
+หากพบความแตกต่างจากเอกสาร
+จะบันทึกผลตามพฤติกรรมที่สังเกตได้จริง
+
+#### 3.15.15 Controlled Telemetry Rate Experiment
+
+##### Research Question
+
+เมื่อเปลี่ยนค่า Telemetry Rate
+จาก Browser ไปยัง Python Fake Device
+
+ความถี่ที่เกิดขึ้นจริง
+สัมพันธ์กับค่าที่กำหนดอย่างไร
+
+##### Experimental Variables
+
+| Variable | Description |
+|---|---|
+| Independent Variable | Configured Telemetry Rate |
+| Dependent Variable | Estimated Actual Rate |
+| Controlled Variable | Python Process |
+| Controlled Variable | Serial Port Pair |
+| Controlled Variable | Baud Rate |
+| Controlled Variable | No LED input during measurement |
+| Samples per window | 8 |
+
+##### Experimental Conditions
+
+| Condition | Configured Rate |
+|---|---:|
+| A | 1 Hz |
+| B | 5 Hz |
+| C | 10 Hz |
+| D | 20 Hz |
+
+แต่ละเงื่อนไขต้องตรวจสอบ
+ข้อความยืนยันจาก Python Terminal
+
+ก่อนเก็บข้อมูลต้องรอให้ Device
+ทำงานด้วยค่า Rate ที่กำหนด
+
+#### 3.15.16 Telemetry Rate Calculation
+
+คาบเวลาเฉลี่ยคำนวณจาก
+
+$$
+T_{avg}=
+\frac{ts_{last}-ts_{first}}{N-1}
+$$
+
+ความถี่ที่ประมาณได้คำนวณจาก
+
+$$
+f_{observed}=\frac{1000}{T_{avg}}
+$$
+
+ความแตกต่างของความถี่คำนวณจาก
+
+$$
+Deviation=
+\frac{f_{observed}-f_{configured}}
+{f_{configured}}\times100
+$$
+
+การคำนวณใช้ข้อมูลที่มี Sequence ต่อเนื่อง
+และอยู่ในช่วง Rate เดียวกัน
+
+#### 3.15.17 Supplemental Analysis Tool
+
+ใช้ JavaScript ผ่าน Chrome DevTools
+สำหรับอ่านข้อมูล RX Log ล่าสุด
+
+```mermaid
+flowchart TD
+    A["Read RX DOM elements"]
+    A --> B["Parse JSON"]
+    B --> C["Select latest 8 samples"]
+    C --> D["Verify sequence continuity"]
+    D --> E["Verify timestamps"]
+    E --> F["Calculate intervals"]
+    F --> G["Estimate frequency"]
+    G --> H["Report results"]
+```
+
+เครื่องมือดังกล่าวอ่านข้อมูลจาก DOM
+โดยไม่แก้ไข Source Code ผู้สอน
+
+ไม่ส่งคำสั่ง Serial เพิ่มเติม
+และไม่เปลี่ยนแปลง Device State
+
+#### 3.15.18 Experimental Procedure
+
+1. หยุด Workshop 06 และ BLE Advertising
+2. เปิด Python Fake Device ผ่าน COM3
+3. เลือก Workshop 07 ผ่าน main.ts
+4. เปิด Application ใน Chrome
+5. กด Connect และเลือก COM8
+6. ตรวจสอบ Connection Status
+7. ตรวจสอบ Connect Button
+8. ตรวจสอบ Live Gauge และ RX Log
+9. ทดลองเปลี่ยนสี LED
+10. ตรวจสอบ RGB จาก Python Terminal
+11. ทดลอง Rate 1 Hz
+12. ตรวจสอบ Rate และบันทึก Telemetry
+13. ทดลอง Rate 5 Hz
+14. ทดลอง Rate 10 Hz
+15. ทดลอง Rate 20 Hz
+16. วิเคราะห์ Actual Telemetry Rate
+17. ปรับ Rate กลับเป็น 5 Hz
+18. กด Disconnect
+19. ตรวจสอบการหยุดรับข้อมูล
+20. กด Connect อีกครั้ง
+21. ทดลอง Connection Lifecycle ซ้ำ 3 รอบ
+22. บันทึกผลจริง
+
+#### 3.15.19 Laboratory Results
+
+การทดลอง Workshop 07: Capstone Dashboard
+เป็นการบูรณาการองค์ความรู้จาก Workshop ก่อนหน้า
+โดยรวมการรับข้อมูล การส่งคำสั่งควบคุม
+และการจัดการวงจรชีวิตการเชื่อมต่อ
+
+การทดลองใช้ Source Code ต้นฉบับของผู้สอน
+ร่วมกับ Python Fake Device
+และ Eltima Virtual Serial Port
+
+##### Actual Test Results
+
+| Test ID | Test Description | Actual Result | Status |
+|---|---|---|---|
+| W07-T01 | Open dashboard | Application displayed | PASS |
+| W07-T02 | Connect serial | COM8 connected | PASS |
+| W07-T03 | Connect button lock | Connect disabled | PASS |
+| W07-T04 | Live telemetry | Gauge updates continuously | PASS |
+| W07-T05 | LED command | Python confirms RGB | PASS |
+| W07-T06 | Rate command | Python confirms 1, 5, 10 and 20 Hz | PASS |
+| W07-T07 | Rate behavior | Observed frequency changes | PASS |
+| W07-T08 | Disconnect | Successful without reported error | PASS |
+| W07-T09 | Disconnected state | Status changes and RX stops | PASS |
+| W07-T10 | Reconnect | Successful without page refresh | PASS |
+| W07-T11 | Repeated lifecycle | Three cycles successful | PASS |
+| W07-T12 | Monitoring and control | Gauge updates during commands | PASS |
+
+##### Test Summary
+
+| Parameter | Result |
+|---|---:|
+| Total Test Cases | 12 |
+| Passed | 12 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported Pass Rate | 100% |
+| Connection Lifecycle Cycles | 3/3 |
+| Rate Commands Confirmed | 4/4 |
+| Quantitative Rate Measurements | 2/4 |
+
+```mermaid
+xychart-beta
+    title "Workshop 07 Functional Test Results"
+    x-axis ["Passed", "Failed", "Pending"]
+    y-axis "Number of Tests" 0 --> 12
+    bar [12, 0, 0]
+```
+
+ผลการทดลองผ่านครบทั้ง 12 รายการ
+ตามกรณีทดสอบที่กำหนด
+
+การส่งคำสั่ง Rate ผ่านครบทั้งสี่ค่า
+ส่วนการวัดความถี่เชิงปริมาณ
+ดำเนินการแล้วสองค่า ได้แก่ 1 Hz และ 5 Hz
+
+ความถี่ 10 Hz และ 20 Hz
+ยังไม่ได้วัดโดยเฉพาะ
+
+การขาดข้อมูลวัดทั้งสองค่า
+ไม่ถือเป็นความล้มเหลวของการส่งคำสั่ง
+
+#### 3.15.20 Actual Command Record
+
+##### Communication Configuration
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows |
+| Python | 3.11.9 |
+| pyserial | 3.5 |
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Vite | 7.3.7 |
+| TypeScript | 5.9.3 |
+| Virtual Serial Driver | Eltima |
+| Python Port | COM3 |
+| Browser Port | COM8 |
+| Serial Baud Rate | 115200 |
+| Protocol | JSON-lines |
+
+##### Actual LED Command Record
+
+ตัวอย่างข้อความจาก Python Terminal จริง
+
+```text
+led → rgb(32,238,235)
+led → rgb(32,238,224)
+led → rgb(32,238,204)
+led → rgb(32,238,197)
+led → rgb(32,238,176)
+led → rgb(32,238,104)
+led → rgb(32,235,238)
+led → rgb(32,214,238)
+led → rgb(32,66,238)
+led → rgb(32,238,204)
+```
+
+ข้อความดังกล่าวเป็นข้อมูลที่คัดเลือก
+จาก Python Terminal ของการทดลองจริง
+
+Python Fake Device ได้รับคำสั่ง LED
+และปรับค่า RGB ภายใน Device State
+
+##### RGB Conversion Analysis
+
+| Red | Green | Blue | Hexadecimal |
+|---:|---:|---:|---|
+| 32 | 238 | 235 | #20eeeb |
+| 32 | 238 | 224 | #20eee0 |
+| 32 | 238 | 204 | #20eecc |
+| 32 | 238 | 197 | #20eec5 |
+| 32 | 238 | 176 | #20eeb0 |
+| 32 | 238 | 104 | #20ee68 |
+| 32 | 235 | 238 | #20ebee |
+| 32 | 66 | 238 | #2042ee |
+
+ข้อมูล RGB มาจากข้อความจริง
+ที่ Python รายงานหลังประมวลผลคำสั่ง
+
+ส่วนค่า Hexadecimal เป็นผลการคำนวณ
+จากข้อมูล RGB ดังกล่าว
+
+##### LED Command Processing
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant B as Browser
+    participant V as Virtual Serial
+    participant P as Python Device
+
+    U->>B: Select LED color
+    B->>B: Convert Hex to RGB
+    B->>B: Update color swatch
+    B->>V: Send LED JSON command
+    V->>P: Deliver serial message
+    P->>P: Parse JSON
+    P->>P: Update led_state
+    P->>P: Print RGB confirmation
+```
+
+แผนภาพแสดงกระบวนการตาม Source Code
+
+ผลจาก Python Terminal ยืนยันว่า
+คำสั่ง LED ถูกประมวลผลภายใน Device
+
+อย่างไรก็ตาม ยังไม่ได้ทดลอง
+การเปลี่ยนสี RGB LED บนฮาร์ดแวร์จริง
+
+##### Actual Rate Command Record
+
+ข้อมูล Rate Command จาก Python Terminal
+
+```text
+rate → 4.0 Hz
+rate → 3.0 Hz
+rate → 2.0 Hz
+rate → 1.0 Hz
+rate → 2.0 Hz
+rate → 3.0 Hz
+rate → 4.0 Hz
+rate → 5.0 Hz
+rate → 4.0 Hz
+rate → 5.0 Hz
+rate → 6.0 Hz
+rate → 7.0 Hz
+rate → 8.0 Hz
+rate → 9.0 Hz
+rate → 10.0 Hz
+rate → 12.0 Hz
+rate → 13.0 Hz
+rate → 14.0 Hz
+rate → 15.0 Hz
+rate → 16.0 Hz
+rate → 17.0 Hz
+rate → 18.0 Hz
+rate → 19.0 Hz
+rate → 20.0 Hz
+```
+
+ผลการทดลองพบว่า Python
+สามารถรับและประมวลผล Rate Command
+ได้ตามค่าที่ปรากฏใน Terminal
+
+##### Target Rate Verification
+
+| Requested Rate | Python-confirmed Rate | Command Reception |
+|---:|---:|---|
+| 1 Hz | 1.0 Hz | PASS |
+| 5 Hz | 5.0 Hz | PASS |
+| 10 Hz | 10.0 Hz | PASS |
+| 20 Hz | 20.0 Hz | PASS |
+
+การยืนยัน Rate Command ครบทั้งสี่ค่า
+แสดงว่า Application สามารถส่งคำสั่ง
+ไปปรับค่า Rate ภายใน Python Fake Device ได้
+
+การยืนยันค่า Rate ที่กำหนด
+ต้องแยกจากการวัดความถี่ที่เกิดขึ้นจริง
+
+##### Command Evidence Summary
+
+| Verification | Result |
+|---|---|
+| LED command reception | PASS |
+| RGB processing | PASS |
+| Exact Python RGB evidence | Recorded |
+| Rate command reception | PASS |
+| Target rate commands | PASS 4/4 |
+| Exact Python rate evidence | Recorded |
+| Physical LED output | Not tested |
+| Device-confirmed swatch | Not implemented |
+
+#### 3.15.21 Actual Telemetry Rate Analysis
+
+##### Measurement Method
+
+การวิเคราะห์ใช้ JavaScript ผ่าน Chrome DevTools
+เพื่ออ่านข้อมูล RX Log จากหน้าเว็บ
+
+เลือกข้อมูล Telemetry ล่าสุดจำนวน 8 ข้อความ
+ตรวจสอบ Sequence Number และ Timestamp
+
+ก่อนคำนวณคาบเวลาและความถี่
+
+เครื่องมือวิเคราะห์ไม่ได้แก้ไข Source Code
+และไม่ได้ส่งคำสั่งเพิ่มเติมไปยัง Device
+
+```mermaid
+flowchart TD
+    A["Read RX Log"]
+    A --> B["Parse JSON"]
+    B --> C["Select 8 telemetry samples"]
+    C --> D{"Sequence continuous?"}
+    D -->|No| E["Reject measurement window"]
+    D -->|Yes| F{"Timestamps increasing?"}
+    F -->|No| E
+    F -->|Yes| G["Calculate mean interval"]
+    G --> H["Calculate observed frequency"]
+    H --> I["Compare with requested rate"]
+```
+
+##### Calculation Formula
+
+คาบเวลาตามค่าที่กำหนด
+
+$$
+T_{nominal}=\frac{1000}{f_{configured}}
+$$
+
+คาบเวลาเฉลี่ยจาก Timestamp
+
+$$
+T_{avg}=\frac{ts_{last}-ts_{first}}{N-1}
+$$
+
+ความถี่ที่ประมาณได้
+
+$$
+f_{observed}=\frac{1000}{T_{avg}}
+$$
+
+ความแตกต่างของความถี่
+
+$$
+Deviation=
+\frac{f_{observed}-f_{configured}}
+{f_{configured}}\times100
+$$
+
+##### Measurement A: Configured Rate 1 Hz
+
+Actual Chrome DevTools Output:
+
+```json
+{
+  "requestedHz": 1,
+  "sampleCount": 8,
+  "firstSequence": 262,
+  "lastSequence": 269,
+  "firstTimestamp": 1796970200148,
+  "lastTimestamp": 1796970207143,
+  "durationMs": 6995,
+  "meanIntervalMs": 999.286,
+  "minIntervalMs": 997,
+  "maxIntervalMs": 1001,
+  "observedHz": 1.001,
+  "deviationPercent": 0.07,
+  "sequenceContinuous": true
+}
+```
+
+| Parameter | Actual Result |
+|---|---:|
+| Configured Rate | 1 Hz |
+| Sample Count | 8 |
+| Number of Intervals | 7 |
+| First Sequence | 262 |
+| Last Sequence | 269 |
+| Observation Duration | 6995 ms |
+| Mean Interval | 999.286 ms |
+| Minimum Interval | 997 ms |
+| Maximum Interval | 1001 ms |
+| Estimated Actual Rate | 1.001 Hz |
+| Relative Deviation | +0.07% |
+| Sequence Continuity | PASS |
+
+คำนวณคาบเวลาเฉลี่ย
+
+$$
+T_{avg}=\frac{6995}{7}
+=999.286\ ms
+$$
+
+คำนวณความถี่
+
+$$
+f_{observed}=\frac{7000}{6995}
+\approx1.001\ Hz
+$$
+
+ผลการทดลองพบว่าความถี่
+ใกล้เคียงกับค่าที่กำหนดไว้ที่ 1 Hz
+
+ความคลาดเคลื่อนในช่วงข้อมูลนี้
+มีค่าประมาณ +0.07%
+
+##### Measurement B: Configured Rate 5 Hz
+
+Actual Chrome DevTools Output:
+
+```json
+{
+  "requestedHz": 5,
+  "sampleCount": 8,
+  "firstSequence": 400,
+  "lastSequence": 407,
+  "firstTimestamp": 1796970261701,
+  "lastTimestamp": 1796970263255,
+  "durationMs": 1554,
+  "meanIntervalMs": 222,
+  "minIntervalMs": 221,
+  "maxIntervalMs": 223,
+  "observedHz": 4.505,
+  "deviationPercent": -9.91,
+  "sequenceContinuous": true
+}
+```
+
+| Parameter | Actual Result |
+|---|---:|
+| Configured Rate | 5 Hz |
+| Sample Count | 8 |
+| Number of Intervals | 7 |
+| First Sequence | 400 |
+| Last Sequence | 407 |
+| Observation Duration | 1554 ms |
+| Mean Interval | 222 ms |
+| Minimum Interval | 221 ms |
+| Maximum Interval | 223 ms |
+| Estimated Actual Rate | 4.505 Hz |
+| Relative Deviation | -9.91% |
+| Sequence Continuity | PASS |
+
+คำนวณคาบเวลาเฉลี่ย
+
+$$
+T_{avg}=\frac{1554}{7}=222\ ms
+$$
+
+คำนวณความถี่
+
+$$
+f_{observed}=\frac{7000}{1554}
+\approx4.505\ Hz
+$$
+
+คาบเวลาเฉลี่ยที่วัดได้
+มีค่ามากกว่าคาบเวลาที่กำหนด 22 ms
+
+##### Measurement C: Configured Rate 10 Hz
+
+| Parameter | Actual Result |
+|---|---|
+| Requested Rate | 10 Hz |
+| Python-confirmed Rate | 10.0 Hz |
+| Command Reception | PASS |
+| Nominal Interval | 100 ms |
+| Actual Interval | Not measured |
+| Actual Frequency | Not measured |
+
+##### Measurement D: Configured Rate 20 Hz
+
+| Parameter | Actual Result |
+|---|---|
+| Requested Rate | 20 Hz |
+| Python-confirmed Rate | 20.0 Hz |
+| Command Reception | PASS |
+| Nominal Interval | 50 ms |
+| Actual Interval | Not measured |
+| Actual Frequency | Not measured |
+
+##### Configured and Observed Rate Summary
+
+| Configured Rate | Python Confirmed | Samples | Nominal Interval | Mean Interval | Observed Rate | Deviation |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 Hz | 1.0 Hz | 8 | 1000 ms | 999.286 ms | 1.001 Hz | +0.07% |
+| 5 Hz | 5.0 Hz | 8 | 200 ms | 222 ms | 4.505 Hz | -9.91% |
+| 10 Hz | 10.0 Hz | Not measured | 100 ms | Not measured | Not measured | N/A |
+| 20 Hz | 20.0 Hz | Not measured | 50 ms | Not measured | Not measured | N/A |
+
+```mermaid
+xychart-beta
+    title "Configured Rate (first bar) and Observed Rate (second bar)"
+    x-axis ["1 Hz", "5 Hz"]
+    y-axis "Telemetry Rate (Hz)" 0 --> 6
+    bar [1.000, 5.000]
+    bar [1.001, 4.505]
+```
+
+กราฟแสดงเฉพาะเงื่อนไขที่มีข้อมูลวัดจริง
+
+ไม่ได้นำค่า 10 Hz และ 20 Hz
+มาแสดงเป็นค่าความถี่ที่วัดได้
+
+##### Rate Change Verification
+
+เปรียบเทียบความถี่ที่ประมาณได้
+ระหว่างเงื่อนไข 1 Hz และ 5 Hz
+
+$$
+Rate\ Ratio=
+\frac{7000/1554}{7000/6995}
+$$
+
+$$
+Rate\ Ratio\approx4.501
+$$
+
+ผลการทดลองแสดงว่า
+เมื่อเปลี่ยนค่า Rate จาก 1 Hz เป็น 5 Hz
+
+ความถี่ของ Telemetry ที่ประมาณได้
+เพิ่มขึ้นประมาณ 4.5 เท่า
+
+จึงยืนยันได้ว่า Rate Command
+สามารถเปลี่ยนพฤติกรรมของ Device
+ภายใต้เงื่อนไขที่ทดลองได้
+
+##### Comparison with Previous Workshops
+
+| Workshop | Reference Rate | Observed Rate | Mean Interval |
+|---|---:|---:|---:|
+| Workshop 03 | Default 5 Hz | 4.505 Hz | 221.97 ms |
+| Workshop 04 | 5 Hz | 4.505 Hz | 222 ms |
+| Workshop 07 | 5 Hz | 4.505 Hz | 222 ms |
+| Workshop 07 | 1 Hz | 1.001 Hz | 999.286 ms |
+
+```mermaid
+xychart-beta
+    title "Observed Rate at the 5 Hz Reference"
+    x-axis ["W03", "W04", "W07"]
+    y-axis "Observed Rate (Hz)" 0 --> 6
+    bar [4.505, 4.505, 4.505]
+```
+
+ผลการทดลองที่อ้างอิง Rate 5 Hz
+มีความสอดคล้องกันในช่วงข้อมูลที่บันทึก
+
+อย่างไรก็ตาม Workshop 03 ใช้ค่า Default
+เป็นค่าอ้างอิง เนื่องจากไม่ได้บันทึก
+Python Startup Log ในรอบดังกล่าวโดยตรง
+
+##### Timing Limitation
+
+จากการศึกษา fake_device.py
+พบว่าโปรแกรมอ่าน Serial
+โดยกำหนด Read Timeout เป็น 0.1 วินาที
+
+หากไม่มีข้อมูลคำสั่งเข้ามา
+โปรแกรมหยุดรออีก 0.01 วินาที
+
+การวนรอบของโปรแกรมจึงอาจส่งผล
+ต่อเวลาที่ใช้ตรวจสอบกำหนดการส่ง Telemetry
+
+ผลการทดลองที่ 5 Hz
+พบคาบเวลาใกล้เคียง 222 ms
+
+ส่วนการทดลองที่ 1 Hz
+พบคาบเวลาใกล้เคียง 1000 ms
+
+ความแตกต่างดังกล่าวสอดคล้องกับ
+สมมติฐานเรื่อง Blocking I/O
+และ Loop Scheduling
+
+ยังไม่ได้ทดลองแยกสาเหตุโดยตรง
+
+#### 3.15.22 Connection Lifecycle Verification
+
+##### Connection Test Results
+
+| Verification | Actual Result |
+|---|---|
+| Initial Connect | PASS |
+| Connect button disabled after connection | PASS |
+| Continuous telemetry reception | PASS |
+| Disconnect without reported error | PASS |
+| RX stops after disconnect | PASS |
+| Status becomes disconnected | PASS |
+| Connect button available again | PASS |
+| Reconnect without refresh | PASS |
+| Repeated lifecycle | PASS 3/3 |
+
+ผู้ทดลองรายงานว่าสามารถดำเนินการ
+Connect, Disconnect และ Reconnect
+ได้สำเร็จต่อเนื่องจำนวนสามรอบ
+
+ไม่ได้บันทึก Log และเวลา
+แยกสำหรับแต่ละรอบ
+
+##### Connection Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Disconnected
+
+    Disconnected --> Connected: Connect succeeds
+    Connected --> Connected: Monitor and Control
+    Connected --> Disconnected: Disconnect succeeds
+    Disconnected --> Connected: Reconnect succeeds
+```
+
+ผลการทดลองยืนยันว่า Application
+สามารถคืนและเปิดใช้ Serial Port ใหม่
+ตามพฤติกรรมที่ตรวจสอบได้
+
+ยังไม่ได้ทดสอบ Error Recovery
+กรณีการเชื่อมต่อหลุดโดยไม่ตั้งใจ
+
+##### Asynchronous Resource Management
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant A as Application
+    participant S as Serial Port
+
+    U->>A: Connect
+    A->>S: Open port
+    S-->>A: Port available
+    A->>A: Disable Connect button
+
+    S-->>A: Telemetry data
+    A->>A: Update gauge
+
+    U->>A: Disconnect
+    A->>S: Close port
+    S-->>A: Port released
+    A->>A: Enable Connect button
+
+    U->>A: Reconnect
+    A->>S: Open port again
+    S-->>A: Port available
+```
+
+แผนภาพแสดงลำดับการทำงาน
+ตามการออกแบบของ Application
+
+ความสำเร็จของ Lifecycle
+อ้างอิงผลที่ผู้ทดลองยืนยัน
+
+ไม่ใช่ผลการตรวจสอบ Stream Lock
+หรือการจัดการทรัพยากรภายในทุกกรณี
+
+#### 3.15.23 Workshop 05 Follow-up Verification
+
+จาก Workshop 05 พบว่า
+การตรวจสอบ W05-T06
+ยังอยู่ในสถานะ Pending
+
+เนื่องจากยังไม่มีการวัด
+ความถี่แยกตาม Rate ที่กำหนด
+
+Workshop 07 เพิ่มหลักฐาน
+จาก Python Terminal
+และการวิเคราะห์ Timestamp จริง
+
+##### Follow-up Test Results
+
+| Previous Test | Original W05 Result | W07 Additional Evidence | Follow-up Result |
+|---|---|---|---|
+| W05-T04 LED reception | Reported PASS | Python RGB log | Verified in W07 |
+| W05-T05 Rate reception | Reported PASS | Python rate log | Verified in W07 |
+| W05-T06 Rate behavior | Pending | Observed 1.001 and 4.505 Hz | PASS — follow-up |
+
+##### Follow-up Decision
+
+การทดลอง Workshop 07 ยืนยันว่า
+Python สามารถรับ Rate Command
+และเปลี่ยนค่า Rate ภายใน Device ได้
+
+ผลการวัดที่ 1 Hz และ 5 Hz
+แสดงความแตกต่างของอัตรา Telemetry
+
+จึงสามารถปิดประเด็น W05-T06
+ในขอบเขตการตรวจสอบ Rate behavior ได้
+
+อย่างไรก็ตาม ผลการวัดที่ 10 Hz และ 20 Hz
+ยังคงเป็น Not measured
+
+##### Historical Result and Updated Status
+
+| Record | Result |
+|---|---|
+| Original Workshop 05 | Partial PASS 7/8 |
+| Follow-up Workshop | Workshop 07 |
+| W05-T06 Follow-up | PASS |
+| Workshop 05 after follow-up | PASS 8/8 |
+| Quantitative Rate Coverage | 2/4 target rates |
+
+ผลเดิมของ Workshop 05
+ยังคงได้รับการเก็บรักษาไว้
+
+ผล PASS เพิ่มเติมเป็นการตรวจสอบ
+ที่ดำเนินการใน Workshop 07
+
+ไม่ได้เปลี่ยนแปลงหลักฐานย้อนหลัง
+ของการทดลองครั้งแรก
+
+#### 3.15.24 Transition to Physical Hardware
+
+Workshop 07 เป็นการเตรียมความพร้อม
+สำหรับนำ Web Application
+ไปเชื่อมต่อกับบอร์ดจริง
+
+| Component | Current Experiment | Physical Hardware Target |
+|---|---|---|
+| Device | Python Fake Device | ESP32-S3 |
+| Serial Interface | Eltima COM3–COM8 | Physical USB Serial |
+| Telemetry | Simulated signal | Sensor measurement |
+| LED Command | Simulated RGB state | Physical RGB LED |
+| Monitoring | Live Gauge | Live sensor dashboard |
+| Connection Lifecycle | Virtual serial | Physical serial connection |
+
+```mermaid
+flowchart TD
+    A["Monitor and Control Dashboard"]
+    A --> B["Protocol Layer"]
+    B --> C["Serial Transport"]
+
+    C --> D["Virtual Serial Port"]
+    C --> E["Physical Serial Port"]
+
+    D --> F["Python Fake Device"]
+    E --> G["ESP32-S3"]
+
+    F --> H["Simulated Telemetry"]
+    G --> I["Physical Sensor Telemetry"]
+```
+
+Application สามารถนำแนวคิดเดิม
+ไปประยุกต์ใช้กับอุปกรณ์จริงได้
+
+หาก Device รองรับ Protocol
+และรูปแบบข้อมูลที่สอดคล้องกัน
+
+รายละเอียดของ Firmware และ Protocol จริง
+จะต้องตรวจสอบจากเอกสาร Week 04
+ก่อนดำเนินการทดลองบนบอร์ด
+
+#### 3.15.25 Limitations
+
+การทดลอง Workshop 07 มีข้อจำกัดดังนี้
+
+- ใช้ Python Fake Device แทนฮาร์ดแวร์จริง
+- ใช้ Virtual Serial Port
+- ไม่ได้ทดลอง Physical RGB LED
+- วัดความถี่จริงเฉพาะ 1 Hz และ 5 Hz
+- ใช้ข้อมูลเพียง 8 ข้อความต่อเงื่อนไข
+- ยังไม่ได้วัดความถี่ที่ 10 Hz และ 20 Hz
+- ยังไม่ได้วัด End-to-End Latency
+- ยังไม่ได้วัด Throughput
+- ไม่ได้บันทึก Lifecycle Log แยกแต่ละรอบ
+- ยังไม่ได้ทดสอบการหลุดของการเชื่อมต่อ
+- ยังไม่มี Automatic Reconnect
+- ยังไม่มี Stale State Indicator
+- ยังไม่มี Device-confirmed LED State
+- ยังไม่ได้ทดสอบ Malformed Command
+- ยังไม่ได้ทดสอบความเสถียรระยะยาว
+
+ผลการทดลองยืนยันการทำงาน
+ตามกรณีทดสอบที่กำหนดเท่านั้น
+
+##### Source Code Observation
+
+Source Code ของ Workshop 07
+เรียก Serial Write สำหรับ LED และ Rate
+
+แต่ไม่ได้เขียน TX Log โดยตรง
+เหมือน Workshop 05
+
+จึงใช้ Python Terminal
+เป็นหลักฐานเพิ่มเติมสำหรับตรวจสอบคำสั่ง
+
+การทดลองไม่ได้เพิ่มระบบ TX Log
+หรือแก้ไข Logic ของ Source Code ผู้สอน
+
+#### 3.15.26 Discussion
+
+##### Integrated Monitor and Control
+
+ผลการทดลอง Workshop 07 แสดงให้เห็นว่า
+Web Application สามารถรวมการรับข้อมูล
+และการส่งคำสั่งควบคุมไว้ในระบบเดียวกัน
+
+Application สามารถรับ Telemetry
+แสดงผลบน Gauge
+และส่งคำสั่ง LED และ Rate
+ผ่าน Serial Interface
+
+Python Terminal ช่วยยืนยัน
+การประมวลผลคำสั่งฝั่ง Device
+
+##### Device State and Command Confirmation
+
+การเลือกสีใน Browser
+เป็นการกำหนด Requested State
+
+เมื่อ Python ประมวลผลคำสั่ง
+จะปรับสถานะภายใน Device
+
+อย่างไรก็ตาม สถานะดังกล่าว
+ยังไม่ได้ถูกส่งกลับไปยืนยันใน Browser
+
+```mermaid
+flowchart LR
+    A["Requested LED Color"]
+    A --> B["Serial Command"]
+    B --> C["Device Processing"]
+    C --> D["Python Terminal Evidence"]
+    C -.-> E["Future Device Feedback"]
+    E -.-> F["Confirmed State"]
+```
+
+เส้นประแสดงองค์ประกอบ
+ที่เสนอสำหรับการพัฒนาเพิ่มเติมในอนาคต
+
+ยังไม่ได้ Implement ใน Workshop นี้
+
+##### Timing and Scheduling
+
+ผลการทดลองพบว่า
+ความถี่จริงที่ประมาณได้
+อาจแตกต่างจากค่าที่กำหนด
+
+ที่ 1 Hz พบความคลาดเคลื่อนประมาณ +0.07%
+
+ที่ 5 Hz พบความคลาดเคลื่อนประมาณ -9.91%
+
+ความแตกต่างนี้สะท้อนข้อจำกัด
+ของการทำงานแบบ Software Loop
+และ Blocking Serial Operations
+
+การนำระบบไปใช้ในงานควบคุมจริง
+จำเป็นต้องพิจารณาความแม่นยำด้านเวลา
+ให้เหมาะสมกับลักษณะของงาน
+
+##### Connection Lifecycle
+
+การเปิดและปิด Serial Port
+เป็นส่วนสำคัญของระบบสื่อสาร
+
+ผลการทดลอง Connect และ Reconnect
+จำนวนสามรอบแสดงให้เห็นว่า
+Application สามารถนำ Port กลับมาใช้ใหม่
+ภายใต้เงื่อนไขที่ทดลองได้
+
+แนวคิดนี้มีความสำคัญต่อการพัฒนา
+ระบบ Monitor and Control
+ที่ต้องรองรับการเชื่อมต่ออุปกรณ์หลายครั้ง
+
+##### Application to Teaching and Learning
+
+| Learning Activity | Expected Learning Outcome |
+|---|---|
+| Open serial connection | Understand resource management |
+| Receive telemetry | Understand device monitoring |
+| Send LED commands | Understand actuator control |
+| Adjust telemetry rate | Understand device configuration |
+| Analyze timestamps | Understand timing behavior |
+| Verify Python logs | Understand command confirmation |
+| Disconnect and reconnect | Understand connection lifecycle |
+| Compare virtual and physical devices | Understand protocol abstraction |
+
+องค์ความรู้ดังกล่าวสามารถนำไปใช้
+ออกแบบกิจกรรมการเรียนรู้
+ด้านไมโครคอนโทรลเลอร์
+อิเล็กทรอนิกส์และเมคคาทรอนิกส์
+
+โดยให้นักศึกษาทดลอง Application
+ร่วมกับ Virtual Device ก่อน
+
+จากนั้นจึงนำ Application
+ไปทดสอบกับฮาร์ดแวร์จริง
+
+แนวทางดังกล่าวเป็นข้อเสนอ
+สำหรับการประยุกต์ใช้ในการเรียนการสอน
+
+ยังไม่ได้ทดลองประเมินผลกับนักศึกษาจริง
+
+##### Learning Reflection
+
+จากการทดลองทำให้เข้าใจ
+การพัฒนา Monitor and Control Application
+อย่างเป็นระบบมากขึ้น
+
+การใช้ Python Fake Device
+ช่วยแยกการพัฒนา Application
+ออกจากการพัฒนา Firmware
+
+การตรวจสอบ Python Terminal
+ร่วมกับ Browser Log
+ช่วยให้สามารถติดตามการรับส่งคำสั่ง
+ได้ทั้งฝั่ง Application และ Device
+
+การวิเคราะห์ Timestamp
+ทำให้เข้าใจว่าความถี่ที่กำหนด
+อาจแตกต่างจากความถี่ที่เกิดขึ้นจริง
+
+องค์ความรู้เรื่อง Connection Lifecycle
+ช่วยให้เข้าใจการจัดการทรัพยากร
+และการเชื่อมต่ออุปกรณ์อย่างเหมาะสม
+
+ความรู้เหล่านี้จะนำไปใช้ต่อยอด
+ในการทดลองกับ Physical Hardware
+ใน Week 04
+
+#### 3.15.27 Laboratory Conclusion
+
+การทดลอง Workshop 07: Capstone Dashboard
+ผ่านครบทั้ง 12 กรณีทดสอบตามรายงาน
+
+สามารถเชื่อมต่อ Python Fake Device
+ผ่าน Virtual Serial Port
+รับข้อมูล Telemetry
+และส่งคำสั่งควบคุมได้สำเร็จ
+
+Python Terminal ยืนยัน
+การประมวลผล LED Command
+
+และการรับ Rate Command
+ที่ 1, 5, 10 และ 20 Hz
+
+ผลการวัดความถี่จาก Timestamp
+พบค่าประมาณ 1.001 Hz
+เมื่อกำหนด Rate เป็น 1 Hz
+
+และประมาณ 4.505 Hz
+เมื่อกำหนด Rate เป็น 5 Hz
+
+ผลการทดลองยืนยันการเปลี่ยนแปลง
+ของอัตรา Telemetry
+
+สามารถใช้เป็นหลักฐานติดตาม
+เพื่อปิดประเด็น W05-T06 ได้
+
+การทดลอง Connection Lifecycle
+ผ่านครบสามรอบตามรายงานของผู้ทดลอง
+
+**Workshop 07: PASS (12/12)**
+
+**LED Command Reception: PASS**
+
+**Rate Command Reception: PASS (4/4)**
+
+**Controlled Rate Measurement: VERIFIED (2/4)**
+
+**Observed Rate at 1 Hz: 1.001 Hz**
+
+**Observed Rate at 5 Hz: 4.505 Hz**
+
+**Observed Rate at 10 Hz: NOT MEASURED**
+
+**Observed Rate at 20 Hz: NOT MEASURED**
+
+**Connection Lifecycle: PASS (3/3)**
+
+**W05-T06 Follow-up: PASS**
+
+**Physical Hardware: NOT TESTED**
+
+---
+
+
+
+### 3.16 Type Checking and Production Build
+
+#### 3.16.1 Development Environment
+
+| Component | Actual Configuration |
+|---|---|
+| Operating System | Windows |
+| PowerShell | 7.6.11 |
+| Node.js | v26.13.0 |
+| npm | 11.6.4 |
+| Project | week03-app@0.1.0 |
+| Vite | 7.3.7 |
+| TypeScript | 5.9.3 |
+| Web Serial Type Definitions | 1.0.8 |
+| Web Bluetooth Type Definitions | 0.0.21 |
+| Python | 3.11.9 |
+| pyserial | 3.5 |
+| Virtual Serial Driver | Eltima |
+| Virtual Serial Pair | COM3 and COM8 |
+
+#### 3.16.2 Project Scripts
+
+| Command | Purpose |
+|---|---|
+| npm run dev | Development server |
+| npm run check | TypeScript type checking |
+| npm run build | Production build |
+| npm run preview | Production preview |
+
+#### 3.16.3 Type Checking
+
+```powershell
+npm run check
+$LASTEXITCODE
+```
+
+Actual result: Pending.
+
+#### 3.16.4 Production Build
+
+```powershell
+npm run build
+$LASTEXITCODE
+```
+
+Actual result: Pending.
+
+#### 3.16.5 Production File Verification
+
+```powershell
+Get-ChildItem .\dist -Recurse -File
+```
+
+| Parameter | Actual Result |
+|---|---|
+| Build Exit Code | Pending |
+| Build Time | Pending |
+| Production File Count | Pending |
+| Production Total Bytes | Pending |
+| dist/index.html | Pending |
+
+#### 3.16.6 Production Preview
+
+```powershell
+npm run preview
+```
+
+| Test ID | Verification | Actual Result |
+|---|---|---|
+| BUILD-T01 | TypeScript Type Checking | Pending |
+| BUILD-T02 | Production Build | Pending |
+| BUILD-T03 | Production Files | Pending |
+| BUILD-T04 | Preview Dashboard | Pending |
+| BUILD-T05 | Secure Context | Pending |
+| BUILD-T06 | Serial Connection | Pending |
+| BUILD-T07 | Live Gauge | Pending |
+| BUILD-T08 | LED Command | Pending |
+| BUILD-T09 | Rate Command | Pending |
+| BUILD-T10 | Disconnect | Pending |
+| BUILD-T11 | Reconnect | Pending |
+
+### 3.17 Overall Laboratory Results
+
+#### 3.17.1 Workshop Summary
+
+| Workshop | Topic | Original Result | Current Status |
+|---|---|---|---|
+| 01 | Getting Started | PASS 7/7 | PASS |
+| 02 | DOM and State | PASS 8/8 | PASS |
+| 03 | Serial Plumbing | Core objective PASS | Core objective PASS |
+| 04 | Web Serial Read | PASS 8/8 | PASS |
+| 05 | Web Serial Write | Partial PASS 7/8 | PASS 8/8 after follow-up |
+| 06 | Web Bluetooth | Reported PASS 8/8 | PASS |
+| 07 | Capstone Dashboard | PASS 12/12 | PASS |
+
+Workshop ทั้งเจ็ดกิจกรรม
+บรรลุเป้าหมายหลักของการทดลองตามรายงาน
+
+Workshop 03 มีหลักฐานโดยตรง
+สำหรับกรณีทดสอบ 6 จาก 8 รายการ
+
+อีกหนึ่งรายการได้รับการยืนยันทางอ้อม
+และอีกหนึ่งรายการไม่ได้บันทึกโดยตรง
+
+Workshop 04 ยืนยันการใช้งาน COM3 และ COM8
+ในการทดลองรอบถัดมา
+
+แต่ไม่ใช้หลักฐานดังกล่าว
+แทนบันทึกการทดลอง Workshop 03 ย้อนหลัง
+
+Workshop 05 ผ่าน 7 จาก 8 รายการในรอบแรก
+
+ประเด็น W05-T06 ได้รับการตรวจสอบ
+เพิ่มเติมใน Workshop 07 และผ่านแล้ว
+
+Workshop 06 ผ่านตามรายงานของผู้ทดลอง
+โดยไม่ได้บันทึกค่า Battery Level
+และ Browser BLE Log โดยละเอียด
+
+#### 3.17.2 Learning Progression
+
+```mermaid
+flowchart TD
+    A["W01: Environment Check — PASS"]
+    A --> B["W02: DOM and State — PASS"]
+    B --> C["W03: Serial Plumbing — Core PASS"]
+    C --> D["W04: Web Serial Read — PASS"]
+    D --> E["W05: Web Serial Write"]
+    B --> F["W06: Web Bluetooth — PASS"]
+    E --> G["W07: Capstone Dashboard — PASS"]
+    G --> H["W05 Rate Follow-up — PASS"]
+    H --> I["Type Checking and Build — Pending"]
+    F --> I
+    I --> J["Week 04: Physical Hardware"]
+```
+
+#### 3.17.3 Communication Capability Summary
+
+| Capability | Result | Evidence |
+|---|---|---|
+| Development Server | PASS | W01 |
+| Browser Hardware APIs | PASS 4/4 | W01 |
+| DOM and Event Handling | PASS | W02 |
+| Virtual Serial Reception | PASS | W03 |
+| JSON-lines Reception | PASS | W03 |
+| JSON Parsing | PASS | W04 |
+| Live Telemetry Gauge | PASS | W04 and W07 |
+| Serial LED Command | PASS | W05 and W07 |
+| Serial Rate Command | PASS | W07 |
+| Rate Behavior Change | PASS | W07 |
+| BLE Advertising | Reported PASS | W06 |
+| BLE Device Discovery | Reported PASS | W06 |
+| GATT Connection | Reported PASS | W06 |
+| Characteristic Read | Reported PASS | W06 |
+| Connection Lifecycle | PASS 3/3 | W07 |
+| Type Checking | Pending | Final verification |
+| Production Build | Pending | Final verification |
+| Production Preview | Pending | Final verification |
+
+#### 3.17.4 Remaining Limitations
+
+| Verification | Status |
+|---|---|
+| Fragmented JSON dedicated test | Not tested |
+| Invalid command handling | Not tested |
+| BLE Notification | Not tested |
+| BLE Write | Not tested |
+| Exact Battery Level | Not recorded |
+| Rate measurement at 10 Hz | Not measured |
+| Rate measurement at 20 Hz | Not measured |
+| Automatic reconnect | Not implemented |
+| Unexpected disconnect recovery | Not tested |
+| End-to-End Latency | Not measured |
+| Physical ESP32-S3 Integration | Not tested |
+
+ข้อจำกัดข้างต้นไม่ได้ถูกนำไปนับ
+เป็นผล PASS เพิ่มเติม
+
+### 3.18 Application to Teaching and Learning
+
+องค์ความรู้จาก Week 03 สามารถนำไปใช้
+ออกแบบกิจกรรมการเรียนรู้
+สำหรับนักศึกษาด้านอิเล็กทรอนิกส์
+และเมคคาทรอนิกส์
+
+แนวทางสำคัญคือการแยกการพัฒนา
+User Interface ออกจากการพัฒนา Firmware
+
+ให้นักศึกษาเริ่มจาก Local Simulation
+ก่อนทดลองสื่อสารกับ Virtual Device
+
+จากนั้นจึงนำ Application
+ไปเชื่อมต่อกับฮาร์ดแวร์จริง
+
+#### 3.18.1 Proposed Learning Model
+
+```mermaid
+flowchart TD
+    A["Phase 1: Local UI Simulation"]
+    A --> B["Phase 2: Virtual Device Communication"]
+    B --> C["Phase 3: Live Monitoring"]
+    C --> D["Phase 4: Device Control"]
+    D --> E["Phase 5: Wireless Communication"]
+    E --> F["Phase 6: Integrated Dashboard"]
+    F --> G["Phase 7: Physical Hardware Integration"]
+```
+
+#### 3.18.2 Learning Activities
+
+| Activity | Learning Focus | Learning Evidence |
+|---|---|---|
+| Environment Check | Development tools | Tool verification |
+| DOM Control Panel | Event-driven programming | Functional UI |
+| Python Fake Device | Device simulation | Python program |
+| Virtual Serial Communication | Communication transport | RX log |
+| Live Dashboard | Telemetry processing | Gauge behavior |
+| LED Command | Device control | Python confirmation |
+| Rate Experiment | Timing and scheduling | Timestamp analysis |
+| BLE Characteristic Read | Wireless communication | GATT result |
+| Connection Lifecycle | Resource management | Reconnect test |
+| Production Build | Software deployment | Build output |
+
+#### 3.18.3 Proposed Assessment Approach
+
+| Assessment Dimension | Suggested Evidence |
+|---|---|
+| Conceptual understanding | Explain system architecture |
+| Programming skill | Source Code |
+| Communication skill | TX and RX records |
+| Debugging skill | Error analysis |
+| Analytical skill | Sequence and timestamp calculations |
+| System integration | Capstone Dashboard |
+| Reflection | Learning portfolio |
+
+แนวทางประเมินดังกล่าวเป็นข้อเสนอ
+สำหรับการนำความรู้ไปใช้ในการสอน
+
+ยังไม่ได้ทดลองประเมินผล
+กับนักศึกษาจริง
+
+### 3.19 Application to Digital Twin
+
+องค์ความรู้จาก Week 03
+สามารถนำไปใช้เป็นพื้นฐาน
+สำหรับการพัฒนา Digital Twin
+
+Application สามารถรับข้อมูล
+จาก Device ผ่าน Communication Interface
+
+และสามารถส่งคำสั่งควบคุม
+กลับไปยัง Device ได้
+
+#### 3.19.1 Digital Twin Architecture
+
+```mermaid
+flowchart LR
+    P["Physical Device"]
+    T["Communication Transport"]
+    D["Device Data Model"]
+    V["Digital Representation"]
+    U["User Control"]
+
+    P -->|Telemetry| T
+    T --> D
+    D --> V
+
+    U --> V
+    V -->|Command| T
+    T --> P
+
+    P -.->|State confirmation| D
+```
+
+องค์ประกอบ State Confirmation
+ยังต้องออกแบบและพัฒนาเพิ่มเติม
+
+Workshop 07 เป็นพื้นฐานด้านการสื่อสาร
+และยังไม่ใช่ Digital Twin
+ที่มีการ Synchronize สถานะสมบูรณ์
+
+#### 3.19.2 Proposed Digital Twin Applications
+
+| Application | Physical Component | Digital Component |
+|---|---|---|
+| ESP32 Digital Twin | Microcontroller | Board representation |
+| Motor Monitoring | DC motor | Speed dashboard |
+| Conveyor System | Motor and sensor | Conveyor visualization |
+| Robot Arm | Servo motors | Virtual robot arm |
+| Smart Home | Environmental sensors | Smart home dashboard |
+| Automation Trainer | PLC and actuators | Monitoring interface |
+
+ตัวอย่างข้างต้นเป็นแนวทางประยุกต์ใช้
+ไม่ได้เป็นผลการทดลองจาก Week 03 โดยตรง
+
+### 3.20 Learning Reflection
+
+การศึกษา Week 03 ทำให้เข้าใจ
+กระบวนการพัฒนา Web Application
+สำหรับสื่อสารกับอุปกรณ์ได้ชัดเจนขึ้น
+
+การทดลองเริ่มจากการตรวจสอบเครื่องมือ
+และความสามารถของ Browser
+
+จากนั้นศึกษาการสร้าง User Interface
+ด้วย DOM และ Event-Driven Programming
+
+การใช้ Python Fake Device
+ร่วมกับ Virtual Serial Port
+ช่วยให้สามารถศึกษาการสื่อสารกับ Device
+โดยยังไม่ต้องมีฮาร์ดแวร์จริง
+
+การทดลอง Web Serial Read
+ทำให้เข้าใจกระบวนการรับข้อมูล
+
+ตั้งแต่ Byte Stream, Text Decoding,
+Message Framing และ Protocol Parsing
+
+การทดลอง Web Serial Write
+ทำให้เข้าใจการสร้างคำสั่ง
+และการตรวจสอบผลตอบสนองจาก Device
+
+การทดลองปรับ Telemetry Rate
+ช่วยให้เข้าใจความแตกต่างระหว่าง
+ค่าที่กำหนดในโปรแกรม
+และค่าที่เกิดขึ้นจริง
+
+ผลการวิเคราะห์ Timestamp แสดงว่า
+ความถี่ของโปรแกรมอาจได้รับผลกระทบ
+จาก Blocking I/O และ Loop Scheduling
+
+การทดลอง Web Bluetooth
+ช่วยให้เข้าใจการสื่อสารแบบไร้สาย
+ผ่านโครงสร้าง GATT
+
+ส่วนการทดลอง Capstone Dashboard
+ทำให้เข้าใจการบูรณาการ Monitoring,
+Control และ Connection Lifecycle
+
+องค์ความรู้ทั้งหมดสามารถนำไปใช้
+ต่อยอดการพัฒนาระบบ IoT,
+Digital Twin และระบบอัตโนมัติ
+
+รวมถึงการออกแบบกิจกรรมปฏิบัติการ
+สำหรับนักศึกษาด้านอิเล็กทรอนิกส์
+และเมคคาทรอนิกส์
+
+### 3.21 Conclusion
+
+Week 03: Browser Apps that Reach Hardware
+ครอบคลุมการศึกษาและทดลองทั้งเจ็ด Workshops
+
+ผลการทดลองแสดงให้เห็นว่า
+Web Application สามารถสื่อสาร
+กับ Device ผ่าน Browser Hardware APIs ได้
+
+สามารถรับข้อมูล Telemetry
+จาก Python Fake Device
+ผ่าน Eltima Virtual Serial Port
+
+สามารถแปลงข้อมูล JSON
+และแสดงผลบน Live Gauge
+
+สามารถส่งคำสั่ง LED และ Rate
+ไปยัง Device ได้สำเร็จ
+
+การทดลอง Web Bluetooth
+ผ่านตามรายงานของผู้ทดลอง
+
+สามารถค้นพบ Smartphone
+เชื่อมต่อ GATT Server
+และอ่าน Battery Level Characteristic
+
+Capstone Dashboard
+ผ่านการทดสอบครบ 12 รายการ
+
+สามารถดำเนินการ Connection Lifecycle
+ได้สำเร็จสามรอบตามรายงาน
+
+ผลการวิเคราะห์ความถี่จาก Timestamp
+พบค่าประมาณ 1.001 Hz
+เมื่อกำหนด Rate เป็น 1 Hz
+
+และ 4.505 Hz
+เมื่อกำหนด Rate เป็น 5 Hz
+
+ผลดังกล่าวยืนยันการเปลี่ยนแปลง
+ของอัตรา Telemetry หลังปรับ Rate
+
+ส่วนการวัดความถี่ที่ 10 Hz และ 20 Hz
+ยังไม่ได้ดำเนินการ
+
+ผลการทดลองเป็นพื้นฐาน
+สำหรับการเชื่อมต่อ Physical Hardware
+ใน Week 04
+
+**All Seven Workshops: Core Objectives Achieved**
+
+**Workshop 05 Rate Follow-up: PASS**
+
+**Capstone Dashboard: PASS (12/12)**
+
+**Type Checking: PENDING**
+
+**Production Build: PENDING**
+
+**Production Preview: PENDING**
+
+**Physical Hardware Integration: NOT TESTED**
+
+### 3.22 References
+
+- [KMUTT ND69 — ND02 Week 03](https://github.com/drsanti/kmutt-nd69/tree/main/nd2/docs/week03)
+- [Original Week 03 Workshops](https://github.com/drsanti/kmutt-nd69/tree/main/nd2/docs/week03/workshops)
+- [Original Week 03 Application](https://github.com/drsanti/kmutt-nd69/tree/main/nd2/docs/week03/workshops/week03-app)
+- [Workshop 01 — Getting Started](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/01-getting-started.md)
+- [Workshop 02 — DOM Basics](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/02-dom-basics.md)
+- [Workshop 03 — Serial Plumbing](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/03-serial-plumbing.md)
+- [Workshop 04 — Serial Read](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/04-serial-read.md)
+- [Workshop 05 — Serial Commands](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/05-serial-cmd.md)
+- [Workshop 06 — Web Bluetooth](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/06-web-bluetooth.md)
+- [Workshop 07 — Capstone Dashboard](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week03/workshops/07-dashboard.md)
+- [MDN — Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)
+- [MDN — Web Bluetooth API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API)
+- [MDN — Streams API](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API)
+- [pySerial Documentation](https://pyserial.readthedocs.io/en/latest/)
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+- [Vite Documentation](https://vite.dev/guide/)
+
+---
+
+
+### 3.17 Overall Laboratory Results
+
+| Workshop | Status |
+|---|---|
+| Development Environment | PASS |
+| Original Source Availability | PASS |
+| Virtual Serial Device Detection | PASS |
+| Workshop 01 | Pending |
+| Workshop 02 | Pending |
+| Workshop 03 | Pending |
+| Workshop 04 | Pending |
+| Workshop 05 | Partial PASS (7/8) — Controlled Rate Verification Pending |
+| Workshop 06 | PASS (8/8) — BLE Discovery, GATT and Characteristic Read |
+| Workshop 07 | Pending |
+| Type Checking | Pending |
+| Production Build | Pending |
+
+### 3.18 Application to Teaching and Learning
+
+รอสังเคราะห์จากผลการทดลองจริง
+
+### 3.19 Application to Digital Twin
+
+รอสังเคราะห์จากผลการทดลองจริง
+
+### 3.20 Learning Reflection
+
+รอบันทึกผลการเรียนรู้หลังทดลองครบทุก Workshop
+
+### 3.21 Conclusion
+
+รอสรุปผลการศึกษาและการทดลอง Week 03
+
+### 3.22 References
+
+- [ND02 Week 03](https://github.com/drsanti/kmutt-nd69/tree/main/nd2/docs/week03)
+
+- [Week 03 Workshops](https://github.com/drsanti/kmutt-nd69/tree/main/nd2/docs/week03/workshops)
+
+- [Original Workshop Application](https://github.com/drsanti/kmutt-nd69/tree/main/nd2/docs/week03/workshops/week03-app)
+
+- [MDN - Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API)
+
+- [MDN - Web Bluetooth API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API)
+
+- [MDN - Streams API](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API)
+
+- [pySerial Documentation](https://pyserial.readthedocs.io/en/latest/)
+
+- [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+
+- [Vite Documentation](https://vite.dev/guide/)
+
 
 ---
 

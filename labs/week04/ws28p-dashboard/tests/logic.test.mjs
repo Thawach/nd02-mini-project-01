@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { hasCapability, shakeStep, commandAllowed } from '../logic.ts';
+test('missing identity denies capabilities',()=>assert.equal(hasCapability(null,4),false));
+test('WS28P mask gates six features',()=>assert.deepEqual([1,2,4,8,16,32].map(b=>hasCapability(0x3c,b)),[false,false,true,true,true,true]));
+test('ES3C28P alternate capability mask',()=>assert.deepEqual([1,2,4,8,16,32].map(b=>hasCapability(0x33,b)),[true,true,false,false,true,true]));
+test('threshold equality triggers once when armed',()=>assert.deepEqual(shakeStep(true,18,18),{armed:false,triggered:true}));
+test('continuous high sample cannot retrigger',()=>assert.deepEqual(shakeStep(false,32,18),{armed:false,triggered:false}));
+test('rearm requires strictly below 70 percent',()=>{assert.equal(shakeStep(false,12.6,18).armed,false);assert.equal(shakeStep(false,9.72,18).armed,true)});
+test('invalid sample never triggers',()=>assert.equal(shakeStep(true,NaN,18).triggered,false));
+test('commands require ready known WS28P and no busy command',()=>{assert.equal(commandAllowed(true,false,'ws28p'),true);for(const a of [[false,false,'ws28p'],[true,true,'ws28p'],[true,false,null],[true,false,'es3c28p']])assert.equal(commandAllowed(...a),false)});

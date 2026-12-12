@@ -1,0 +1,7 @@
+node_modules/
+dist/
+sdk/
+codecs/
+package.json
+package-lock.json
+vite-env.d.ts

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="th">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WS28P Smart Hardware Dashboard</title></head>
+<body>
+<main>
+<header><p class="eyebrow">ND02 / WEEK 04 / CAPSTONE 07C</p><h1>WS28P Smart Hardware Dashboard</h1><p>Real hardware · USB Serial · Runtime capability detection</p></header>
+<section class="card"><h2>01 / Connection &amp; Board Identity</h2><p id="connection" role="status">Idle</p><div class="actions"><button id="connect">Connect USB</button><button id="disconnect" disabled>Disconnect</button></div><p id="identity">Waiting for BoardInfo</p><p id="capabilities">Capabilities: —</p><p id="warning" class="warning" role="status"></p></section>
+<div class="grid">
+<section class="card" id="battery-panel" hidden><h2>02 / Battery</h2><strong id="battery" class="metric">—</strong><progress id="battery-bar" max="100" value="0"></progress><p id="battery-age">Waiting for telemetry</p></section>
+<section class="card" id="rtc-panel" hidden><h2>03 / Hardware RTC</h2><strong id="rtc" class="metric clock">—</strong><p id="rtc-state">Waiting for BoardInfo</p><button id="sync" disabled>Sync now</button><p class="muted">UTC · latest BoardInfo, not an interpolated clock</p></section>
+<section class="card" id="imu-panel" hidden><h2>04 / Motion (IMU)</h2><div class="axes"><div>X <strong id="ax">—</strong><meter id="mx" min="-40" max="40" value="0"></meter></div><div>Y <strong id="ay">—</strong><meter id="my" min="-40" max="40" value="0"></meter></div><div>Z <strong id="az">—</strong><meter id="mz" min="-40" max="40" value="0"></meter></div></div><p><strong id="magnitude" class="metric">—</strong> m/s²</p><p id="imu-age">Waiting for telemetry</p><div class="sub"><h3>Shake detection</h3><label for="threshold">Threshold: <output id="threshold-value">18</output> m/s²</label><input type="range" id="threshold" min="16" max="40" value="18" step="1"><p id="shake-state">Shakes: 0 · Waiting for sample</p><label class="check"><input type="checkbox" id="auto-beep" disabled> Enable automatic Beep on shake</label><button id="reset-shakes" disabled>Reset counter</button><p class="muted">Auto Beep is off on each connection. Rearm below 70% of threshold.</p></div></section>
+<section class="card" id="button-panel" hidden><h2>05 / Button Events</h2><p id="last-key">Waiting for event</p><button id="clear-keys">Clear history</button><ol id="keys" class="log"></ol></section>
+<section class="card" id="speaker-panel" hidden><h2>06 / Speaker</h2><label for="volume">Requested volume: <output id="volume-value">10</output>%</label><input type="range" id="volume" min="1" max="30" value="10"><div class="actions"><button id="beep" disabled>Beep</button><button id="chime" disabled>Chime</button><button id="stop" disabled>Stop</button></div><p id="command-state">No command sent</p><p class="muted">Volume applies on Play. ACK is not physical sound or persistent readback.</p></section>
+<section class="card"><h2>07 / Event &amp; Command Log</h2><button id="clear-log">Clear log</button><ol id="log" class="log" aria-live="off"></ol></section>
+</div>
+<footer>Derived application · Instructor codecs: cfd2302 · No firmware flashing · No simulation data</footer>
+</main><script type="module" src="/main.ts"></script>
+</body></html>

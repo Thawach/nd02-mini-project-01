@@ -11834,7 +11834,6 @@ Capstone Dashboard
 
 ---
 
-
 ### 3.17 Overall Laboratory Results
 
 | Workshop | Status |
@@ -11895,11 +11894,6909 @@ Capstone Dashboard
 
 ### The Real Board
 
-เนื้อหาจะเพิ่มเติมจากการศึกษาเอกสารฉบับร่าง
-และผลการทดลองกับฮาร์ดแวร์จริง หากได้ดำเนินการ
+#### 4.1 Introduction
+
+Week 04 เป็นการนำองค์ความรู้
+จากการพัฒนา Browser Application ใน Week 03
+ไปประยุกต์ใช้กับฮาร์ดแวร์จริง
+
+จากเดิมที่ใช้ Python Fake Device
+และ Virtual Serial Port
+
+จะเปลี่ยนเป็นการสื่อสารกับบอร์ดจริง
+ผ่าน Communication Interface
+ที่อุปกรณ์รองรับ
+
+การพัฒนา Application
+จำเป็นต้องพิจารณาความสามารถของบอร์ด
+รูปแบบ Protocol
+และข้อมูลที่อุปกรณ์สามารถส่งออกได้
+
+#### 4.2 Original Course Documentation
+
+- [ND02 Week 04 — The Real Board](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week04/README.md)
+
+จากการตรวจสอบเอกสารต้นฉบับ
+วันที่ 11 ธันวาคม 2569
+
+README ของ Week 04
+ยังอยู่ในสถานะ Draft Outline
+
+จึงใช้เป็นกรอบสำหรับเตรียมการศึกษา
+
+รายละเอียด Source Code และขั้นตอนปฏิบัติ
+จะต้องตรวจสอบเพิ่มเติม
+ก่อนนำไปทดลองจริง
+
+#### 4.3 Proposed Learning Objectives
+
+- เข้าใจการเปลี่ยนจาก Virtual Device เป็น Physical Device
+- สามารถตรวจสอบชนิดของบอร์ด
+- เข้าใจ Capability Detection
+- สามารถศึกษาข้อมูล Telemetry จากฮาร์ดแวร์จริง
+- สามารถศึกษาการส่งคำสั่งควบคุมอุปกรณ์
+- เข้าใจ Persisted Parameters
+- เข้าใจ Physical Input Events
+- เข้าใจ Audio Level Meter
+- สามารถออกแบบ Board-aware Dashboard
+
+#### 4.4 Instructor's Proposed Workshop Outline
+
+| Workshop | Topic | Status |
+|---|---|---|
+| 01 | First connect — identify your board | Pending |
+| 02 | Telemetry is real now | Pending |
+| 03 | Commands that do something | Pending |
+| 04 | Persisted params | Pending |
+| 05 | Input events | Pending |
+| 06 | The level meter | Pending |
+| 07 | Capstone — board-aware dashboard | Pending |
+
+หัวข้อในตารางอ้างอิงโครงร่างผู้สอน
+
+ยังไม่ได้ยืนยันว่ามี Source Code
+สำหรับทุก Workshop พร้อมใช้งาน
+
+#### 4.5 Transition from Week 03
+
+```mermaid
+flowchart LR
+    A["Week 03 Virtual Device"]
+    A --> B["Communication Concepts"]
+    B --> C["Protocol Compatibility"]
+    C --> D["Board Identification"]
+    D --> E["Hardware Capabilities"]
+    E --> F["Week 04 Real Device"]
+    F --> G["Board-aware Application"]
+```
+
+#### 4.6 Preparation Status
+
+| Requirement | Status |
+|---|---|
+| Week 03 development environment | Verified |
+| Week 03 Capstone Dashboard | PASS 12/12 |
+| TypeScript Type Checking | PASS |
+| Production Build | PASS |
+| Production Preview | PASS |
+| Physical board model | Pending verification |
+| Physical board connection | Pending |
+| Installed firmware identity | Pending |
+| Board communication protocol | Pending |
+| Board capabilities | Pending |
+| Week 04 source availability | Pending local inspection |
+| Week 04 laboratory results | Not tested |
+
+การทดลองจริงจะเริ่มหลังตรวจสอบ
+เอกสาร Source Code
+และความพร้อมของบอร์ดเรียบร้อยแล้ว
+
+#### 4.7 Hardware and Software Preflight
+
+การเตรียมความพร้อมสำหรับ Week 04
+ดำเนินการโดยตรวจสอบเอกสารต้นฉบับ
+เครื่องมือที่ติดตั้งอยู่เดิม
+และการเชื่อมต่อฮาร์ดแวร์ผ่าน USB
+
+มีวัตถุประสงค์เพื่อรักษา Firmware เดิม
+และตรวจสอบความเข้ากันได้ของระบบ
+ก่อนดำเนินการทดลองกับบอร์ดจริง
+
+#### 4.7.1 Local Source Verification
+
+ตรวจสอบเอกสารจากโฟลเดอร์
+
+```text
+D:\Traning\ND2026\kmutt-nd69-main\nd2\docs\week04
+```
+
+คำสั่งที่ใช้ตรวจสอบ
+
+```powershell
+$teacherRepo = "D:\Traning\ND2026\kmutt-nd69-main"
+$week04 = Join-Path $teacherRepo "nd2\docs\week04"
+
+Test-Path $week04
+
+Get-ChildItem $week04 -Recurse -File |
+    Select-Object FullName, Length, LastWriteTime
+```
+
+##### Actual Source Verification
+
+| Item | Actual Result |
+|---|---|
+| Local Week 04 directory | Found |
+| README.md | Found |
+| README.md Size | 2752 bytes |
+| Last Modified | 21 November 2026, 09:32:32 |
+| Document Status | Draft Outline |
+| Workshop Source Code | Not found in Week 04 |
+| Lab Directory | Not found in Week 04 |
+| Firmware Directory | Not found in Week 04 |
+
+จากการตรวจสอบพบว่าเอกสาร Week 04
+ยังเป็นโครงร่างสำหรับผู้สอน
+
+จึงต้องใช้โครงร่างเป็นกรอบการศึกษา
+และตรวจสอบความสามารถของบอร์ดจริง
+ก่อนพัฒนา Application เพิ่มเติม
+
+Original source:
+
+- [ND02 Week 04 — The Real Board](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week04/README.md)
+
+#### 4.7.2 Instructor's Proposed Workshop Outline
+
+| Workshop | Topic | Learning Focus |
+|---|---|---|
+| 01 | First connect | Board identity and capabilities |
+| 02 | Real telemetry | Battery, IMU and microphone |
+| 03 | Device commands | LED, sound and display |
+| 04 | Persisted params | Backlight and volume |
+| 05 | Input events | Physical button events |
+| 06 | The level meter | Audio level visualization |
+| 07 | Board-aware dashboard | Capability-driven application |
+
+หัวข้อดังกล่าวเป็นโครงร่างของผู้สอน
+
+ยังไม่มี Source Code สำหรับแต่ละ Workshop
+ภายในโฟลเดอร์ Week 04 ที่ตรวจสอบ
+
+#### 4.7.3 Existing Development Environment
+
+| Component | Actual Version | Status |
+|---|---|---|
+| Operating System | Windows | PASS |
+| Node.js | v26.13.0 | PASS |
+| npm | 11.6.4 | PASS |
+| Python | 3.11.9 | PASS |
+| pyserial | 3.5 | PASS |
+| esptool | 5.6.0 | Installed |
+| TypeScript | 5.9.3 | Previously verified |
+| Vite | 7.3.7 | Previously verified |
+| Virtual Serial Driver | Eltima | PASS |
+| ESP-IDF CLI | Not detected on current PATH | Not verified |
+| IDF_PATH | Not returned | Not verified |
+
+##### Actual Version Verification
+
+```text
+node --version
+v26.13.0
+
+npm --version
+11.6.4
+
+py -3.11 --version
+Python 3.11.9
+```
+
+Python Packages:
+
+```text
+Name: pyserial
+Version: 3.5
+
+Name: esptool
+Version: 5.6.0
+```
+
+เครื่องมือที่ติดตั้งอยู่เดิม
+เพียงพอสำหรับการตรวจสอบ USB Serial
+และเตรียมพัฒนา Web Application
+
+ยังไม่ได้ติดตั้งเครื่องมือเพิ่มเติม
+
+#### 4.7.4 Firmware File Discovery
+
+จากการค้นหาภายใน Repository ผู้สอน
+พบโฟลเดอร์ที่เกี่ยวข้องกับ Firmware
+
+```text
+nd1/docs/week08/labs/firmware
+```
+
+และพบไฟล์จากบทเรียน ESP32-S3
+ใน ND01 Week 03
+
+| Firmware-related File | Availability |
+|---|---|
+| sdkconfig | Found |
+| flasher_args.json | Found |
+| hello_world.bin | Found |
+| hello_world.elf | Found |
+| bootloader.bin | Found |
+| partition-table.bin | Found |
+
+ไฟล์ดังกล่าวอยู่ในบทเรียน ND01
+
+ยังไม่มีหลักฐานยืนยันว่าเป็น Firmware
+ที่ใช้สำหรับ ND02 Week 04
+
+จึงไม่ได้ดำเนินการ Flash Firmware
+
+#### 4.7.5 Physical Serial Port Detection
+
+ตรวจสอบ COM Port ก่อนเสียบบอร์ด
+
+Actual result:
+
+```text
+COM3
+COM4
+COM5
+COM6
+COM7
+COM8
+```
+
+ตรวจสอบ COM Port หลังเสียบบอร์ด
+
+Actual result:
+
+```text
+COM10
+COM3
+COM4
+COM5
+COM6
+COM7
+COM8
+```
+
+เปรียบเทียบผลด้วย Compare-Object
+
+```text
+InputObject SideIndicator
+----------- -------------
+COM10       =>
+```
+
+พบ COM10 เพิ่มขึ้นหลังเชื่อมต่อ USB
+
+##### COM Port Classification
+
+| Port | Device Type | Status |
+|---|---|---|
+| COM3 | Eltima Virtual Serial | OK |
+| COM4 | Bluetooth Serial | OK |
+| COM5 | Bluetooth Serial | OK |
+| COM6 | Bluetooth Serial | OK |
+| COM7 | Bluetooth Serial | OK |
+| COM8 | Eltima Virtual Serial | OK |
+| COM10 | Physical USB Serial | OK |
+
+```mermaid
+flowchart TD
+    A["Windows Serial Devices"]
+
+    A --> B["Virtual Serial"]
+    A --> C["Bluetooth Serial"]
+    A --> D["Physical USB Serial"]
+
+    B --> E["COM3 and COM8"]
+    C --> F["COM4 to COM7"]
+    D --> G["COM10"]
+
+    E --> H["Week 03 Fake Device"]
+    G --> I["Week 04 Real Board"]
+```
+
+Physical COM Port Detection: PASS.
+
+#### 4.7.6 USB Hardware Identification
+
+ตรวจสอบ USB Device ผ่าน Windows PnP
+
+Actual result:
+
+```text
+Status FriendlyName              Class
+------ ------------              -----
+OK     USB Serial Device (COM10) Ports
+```
+
+USB Hardware IDs:
+
+```text
+USB\VID_303A&PID_1001&REV_0101&MI_00
+USB\VID_303A&PID_1001&MI_00
+```
+
+##### USB Identification Summary
+
+| Parameter | Actual Result |
+|---|---|
+| Device Name | USB Serial Device |
+| COM Port | COM10 |
+| Windows Device Status | OK |
+| Vendor ID | 303A |
+| Product ID | 1001 |
+| USB Device Revision | 0101 |
+| USB Interface | 00 |
+| USB Interface Type | Consistent with Espressif USB Serial/JTAG |
+
+VID และ PID ดังกล่าวสอดคล้องกับ
+USB Serial/JTAG Controller ของ Espressif
+
+อย่างไรก็ตาม USB Hardware ID
+ไม่สามารถใช้ระบุรุ่นบอร์ด
+หรือ Firmware Application ได้โดยลำพัง
+
+##### Additional Port Verification
+
+ตรวจสอบด้วย pyserial
+
+```powershell
+py -3.11 -m serial.tools.list_ports -v
+```
+
+พบ Serial Port ทั้งหมด 7 พอร์ต
+
+ข้อมูลที่เกี่ยวข้องกับบอร์ดจริง
+
+```text
+COM10
+    desc: USB Serial Device (COM10)
+    hwid: USB VID:PID=303A:1001
+```
+
+ละเว้น USB Serial Identifier
+และตัวระบุอุปกรณ์ Bluetooth
+ที่ไม่จำเป็นต่อรายงานการทดลอง
+
+#### 4.7.7 Board and Firmware Identification
+
+| Parameter | Actual Result |
+|---|---|
+| USB connection | Verified |
+| Physical COM Port | COM10 |
+| Manufacturer USB identity | Espressif |
+| Exact microcontroller model | Pending |
+| Exact board model | Pending |
+| Board variant | Pending |
+| Installed firmware name | Pending |
+| Installed firmware version | Pending |
+| Firmware capabilities | Pending |
+| Application protocol | Pending |
+| Firmware flashing | Not performed |
+
+ยังไม่สามารถยืนยันรุ่นบอร์ด
+จากข้อมูล USB Hardware ID เพียงอย่างเดียว
+
+ต้องตรวจสอบชื่อรุ่นบนบอร์ด
+และข้อมูลที่ Firmware แสดงเพิ่มเติม
+
+#### 4.7.8 Transition from Virtual to Physical Device
+
+```mermaid
+flowchart LR
+    subgraph W03["Week 03"]
+        A["Web Application"]
+        A <--> B["COM8"]
+        B <--> C["Eltima"]
+        C <--> D["COM3"]
+        D <--> E["Python Fake Device"]
+    end
+
+    subgraph W04["Week 04"]
+        F["Web Application"]
+        F -.-> G["COM10"]
+        G --- H["Physical Board"]
+    end
+```
+
+เส้นประใน Week 04 แสดงการเชื่อมต่อ
+Application ที่ยังไม่ได้ทดลอง
+
+ขณะนี้ยืนยันเฉพาะการตรวจพบ USB Device
+และ Physical COM Port
+
+##### System Comparison
+
+| Parameter | Week 03 | Week 04 |
+|---|---|---|
+| Device | Python Fake Device | Real board |
+| Browser Port | COM8 | COM10 detected |
+| Communication | Virtual Serial | Physical USB Serial |
+| Telemetry | Simulated | Pending |
+| Protocol | JSON-lines | Not verified |
+| LED Command | Verified on Fake Device | Not tested |
+| Firmware | Python program | Unknown installed firmware |
+
+#### 4.7.9 Preflight Verification Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| PRE-T01 | Local Week 04 directory | PASS |
+| PRE-T02 | Instructor README available | PASS |
+| PRE-T03 | Document status identified | PASS |
+| PRE-T04 | Existing Node.js and npm | PASS |
+| PRE-T05 | Existing Python | PASS |
+| PRE-T06 | Existing pyserial | PASS |
+| PRE-T07 | Detect physical COM port | PASS |
+| PRE-T08 | Windows USB device status | PASS |
+| PRE-T09 | USB VID/PID identification | PASS |
+| PRE-T10 | Exact board model | Pending |
+| PRE-T11 | Installed firmware identity | Pending |
+| PRE-T12 | Protocol compatibility | Pending |
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total Test Cases | 12 |
+| PASS | 9 |
+| Pending | 3 |
+| Confirmed Failures | 0 |
+
+```mermaid
+xychart-beta
+    title "Week 04 Preflight Verification"
+    x-axis ["PASS", "Pending", "FAIL"]
+    y-axis "Number of Tests" 0 --> 12
+    bar [9, 3, 0]
+```
+
+#### 4.7.10 Limitations
+
+- Week 04 documentation is a draft outline.
+- Workshop source code was not found in the Week 04 directory.
+- Exact board model has not been identified.
+- Installed firmware has not been identified.
+- Application protocol has not been verified.
+- Physical serial port has not been opened.
+- Real telemetry has not been received.
+- Device commands have not been tested.
+
+#### 4.7.11 Preflight Conclusion
+
+ผลการตรวจสอบยืนยันว่า
+Development Environment เดิม
+สามารถใช้สำหรับเตรียมการทดลอง Week 04 ได้
+
+Windows ตรวจพบ USB Serial Device
+ผ่าน COM10 และรายงานสถานะ OK
+
+USB Hardware ID สอดคล้องกับ
+Espressif USB Serial/JTAG Controller
+
+อย่างไรก็ตาม ยังต้องตรวจสอบรุ่นบอร์ด
+Firmware และ Communication Protocol
+ก่อนเริ่ม First Connect
+
+**Local Source Inspection: COMPLETED**
+
+**Existing Development Environment: PASS**
+
+**Physical COM Port Detection: PASS**
+
+**Physical COM Port: COM10**
+
+**USB VID/PID: 303A:1001**
+
+**Exact Board Model: PENDING**
+
+**Installed Firmware: UNKNOWN**
+
+**Protocol Compatibility: PENDING**
+
+**Firmware Flashing: NOT PERFORMED**
+
+**Preflight Status: PARTIAL PASS (9/12)**
+
+---
+#### 4.8 Firmware and Application Source Selection
+
+จากการตรวจสอบเอกสาร Week 04
+พบว่าเอกสารยังอยู่ในสถานะ Draft Outline
+และไม่มี Source Code แยกตาม Workshop
+
+จึงศึกษา Repository เพิ่มเติมของผู้สอน
+ที่เกี่ยวข้องกับ ESP32-S3 และ robotos
+
+##### 4.8.1 Original Repositories
+
+| Repository | Responsibility |
+|---|---|
+| firmware-esp32-s3-workshop | Firmware development and FreeRTOS |
+| hardware-interface-workshop | Browser-based hardware communication |
+
+Original sources:
+
+- [Firmware ESP32-S3 Workshop](https://github.com/drsanti/firmware-esp32-s3-workshop)
+- [Hardware Interface Workshop](https://github.com/drsanti/hardware-interface-workshop)
+- [Prebuilt Firmware](https://github.com/drsanti/hardware-interface-workshop/tree/main/firmware-prebuilt)
+- [Board SDK](https://github.com/drsanti/hardware-interface-workshop/tree/main/web-app/sdk)
+
+##### 4.8.2 Firmware Architecture
+
+```mermaid
+flowchart TD
+    A["Application"]
+    A --> B["robotos Public API"]
+    B --> C["librobotos_fw.a"]
+    C --> D["FreeRTOS and ESP-IDF"]
+    D --> E["Board HAL"]
+    E --> F["ES3C28P"]
+    E --> G["WS28P"]
+```
+
+Firmware Workshop ใช้ไลบรารี
+librobotos_fw.a ที่คอมไพล์ไว้แล้ว
+ร่วมกับ Public Header และ Board HAL
+
+##### 4.8.3 Supported Hardware
+
+| Feature | ES3C28P | WS28P |
+|---|---|---|
+| MCU | ESP32-S3 | ESP32-S3 |
+| RGB LED | Supported | Not available |
+| Microphone | Supported | Not available |
+| IMU | Not available | Supported |
+| RTC | Not available | Supported |
+| Speaker | Supported | Supported |
+| Battery | Supported | Supported |
+| Buttons | Supported | Supported |
+
+ข้อมูลในตารางเป็นความสามารถ
+ตามเอกสารอ้างอิงของผู้สอน
+
+ยังไม่ได้ยืนยันความสามารถ
+จากบอร์ดที่ใช้งานจริง
+
+##### 4.8.4 Communication Protocol Comparison
+
+| Parameter | Week 03 | Week 04 Reference |
+|---|---|---|
+| Device | Python Fake Device | robotos Board |
+| Transport | Virtual Serial | USB Serial / BLE |
+| Encoding | JSON | Protobuf |
+| Framing | JSON-lines | COBS |
+| Error Detection | Basic parsing | CRC16 |
+| Application Baud | 115200 | 921600 |
+| Board Identity | Not available | BoardInfo |
+| Command Confirmation | Python Terminal | Command ACK |
+| Capability Detection | Not implemented | Supported |
+
+Week 04 จะศึกษา Board SDK
+ที่ผู้สอนจัดเตรียมไว้
+
+ไม่ใช้ JSON-lines Protocol ของ Week 03
+ควบคุมบอร์ดจริงโดยตรง
+
+##### 4.8.5 Selected Application Approach
+
+เลือกศึกษา Source Code จาก
+hardware-interface-workshop
+สำหรับการพัฒนา Web Application
+
+และใช้ firmware-esp32-s3-workshop
+สำหรับศึกษาโครงสร้าง Firmware
+และความสามารถของฮาร์ดแวร์
+
+```mermaid
+flowchart LR
+    A["Web Application"]
+    A --> B["Board SDK"]
+    B <-->|USB or BLE| C["robotos Board Firmware"]
+    C --> D["Hardware Capabilities"]
+    C --> E["Telemetry"]
+    C --> F["Device Commands"]
+```
+
+##### 4.8.6 First Connect Plan
+
+ใช้ Source Code ต้นฉบับผู้สอนจาก
+
+web-app/ex10-web-serial/
+
+เพื่อทดลองอ่าน BoardInfo
+จาก Firmware ที่ติดตั้งอยู่เดิม
+
+| Verification | Status |
+|---|---|
+| Firmware repository documentation | Verified |
+| Application repository documentation | Verified |
+| Physical COM Port | COM10 detected |
+| Local firmware repository | Pending |
+| Local application repository | Pending |
+| Exact board model | Pending |
+| Installed firmware version | Pending |
+| BoardInfo reception | Not tested |
+| Firmware replacement | Not performed |
+| Physical device control | Not tested |
+
+หาก Firmware เดิมสามารถสื่อสาร
+กับ Application ได้
+
+จะใช้ Firmware เดิมในการทดลองต่อ
+
+หากไม่สามารถสื่อสารได้
+จะตรวจสอบความเข้ากันได้เพิ่มเติม
+ก่อนพิจารณาใช้ Prebuilt Firmware
+ที่ตรงกับรุ่นบอร์ด
+
+**Firmware Reference: SELECTED**
+
+**Application Reference: SELECTED**
+
+**Firmware Compatibility: PENDING**
+
+**Firmware Flashing: NOT PERFORMED**
+
+---
+##### 4.8.7 Actual Repository Verification
+
+ดำเนินการ Clone Repository ต้นฉบับของผู้สอน
+เพื่อให้สามารถอ้างอิง Source Code
+ตาม Git Commit ที่ใช้ในการทดลองได้
+
+| Repository | Git Commit | Working Tree |
+|---|---|---|
+| firmware-esp32-s3-workshop | c701f3f | Clean |
+| hardware-interface-workshop | cfd2302 | Clean |
+
+##### Firmware Library Verification
+
+| Parameter | Actual Result |
+|---|---|
+| Library | librobotos_fw.a |
+| File Size | 2059340 bytes |
+| Public Headers | Available |
+| WS28P Board HAL | Available |
+| ES3C28P Board HAL | Available |
+
+SHA256:
+
+```text
+5E0B4257D89DF48440B6592B5A4511FB0E9D51E54DA69570ED429118300449F7
+```
+
+##### Selected Physical Hardware
+
+| Parameter | Actual Result |
+|---|---|
+| Board | Waveshare WS28P |
+| MCU Target | ESP32-S3 |
+| Physical Serial Port | COM10 |
+| USB VID/PID | 303A:1001 |
+| Installed Firmware | Pending BoardInfo verification |
+
+##### Available Prebuilt Firmware
+
+| Parameter | Actual Result |
+|---|---|
+| Firmware Name | robotos_board |
+| Available Release | 0.3.3 according to repository commit |
+| Board SKU | ws28p |
+| Binary Size | 1330528 bytes |
+| Flash Configuration | Available |
+| Firmware Flashing | Not performed |
+
+SHA256 of ws28p/robotos_board.bin:
+
+```text
+1D0D6F60E584A96E1C3D4678AEC0F6AC74AA0CC2A4D4B9ECE0FD50CD2D0363E5
+```
+
+Firmware Version ที่พบใน Repository
+ยังไม่ใช่ Firmware Version
+ที่ยืนยันว่าติดตั้งอยู่บนบอร์ดจริง
+
+##### Prebuilt Firmware Configuration
+
+| Parameter | Value |
+|---|---|
+| Flash Mode | dio |
+| Flash Frequency | 80 MHz |
+| Configured Flash Size | 2 MB |
+| Bootloader Address | 0x0 |
+| Partition Table Address | 0x8000 |
+| Application Address | 0x10000 |
+
+ค่าดังกล่าวอ่านจาก flash_args ของผู้สอน
+
+ไม่ได้ดำเนินการ Flash Firmware
+หรือวัดขนาด Flash ของบอร์ดจริง
+
+##### 4.8.8 Development Environment Verification
+
+| Component | System Environment | Vite+ Environment |
+|---|---|---|
+| Node.js | 26.13.0 | 26.15.0 |
+| npm | 11.6.4 | 12.2.1 |
+| Vite+ CLI | 1.4.0 | 1.4.0 |
+
+โปรเจกต์ web-app กำหนด npm 12.2.1
+ผ่าน devEngines ใน package.json
+
+การเรียก npm list --depth=0
+โดยใช้ System npm 11.6.4
+
+ทำให้เกิดข้อผิดพลาด EBADDEVENGINES
+เนื่องจาก Version ไม่ตรงกับข้อกำหนด
+
+```mermaid
+flowchart TD
+    A["Project requires npm 12.2.1"]
+    A --> B["System npm 11.6.4"]
+    A --> C["Managed npm 12.2.1"]
+
+    B --> D["EBADDEVENGINES"]
+    C --> E["Compatible environment"]
+```
+
+แนวทางแก้ไขคือใช้ Vite+
+ที่ติดตั้งอยู่เดิม
+
+ไม่เปลี่ยน Version ของ System npm
+และไม่แก้ไข package.json ของผู้สอน
+
+| Verification | Status |
+|---|---|
+| Existing global Vite+ | PASS |
+| Managed npm version | PASS |
+| Original package.json | Available |
+| Original package-lock.json | Available |
+| Local node_modules | Not installed at initial inspection |
+| Dependency installation | Pending |
+| Development Server | Pending |
+
+---
+### 4.9 Workshop 01: First Connect — Web Serial
+
+#### 4.9.1 Introduction
+
+Workshop 01 มีวัตถุประสงค์เพื่อศึกษา
+การเชื่อมต่อ Web Application กับบอร์ดจริง
+
+โดยใช้ Source Code ต้นฉบับของผู้สอน
+จาก hardware-interface-workshop
+
+เลือกกิจกรรม ex10-web-serial
+เพื่ออ่าน BoardInfo จาก Firmware ที่ติดตั้งอยู่
+
+การทดลองครั้งนี้ใช้บอร์ด Waveshare WS28P
+ผ่าน Physical USB Serial Port COM10
+
+#### 4.9.2 Learning Objectives
+
+- เข้าใจ Web Serial API สำหรับบอร์ดจริง
+- เข้าใจการทำงานของ BoardSession
+- สามารถตรวจสอบ Connection State
+- เข้าใจ Binary Communication Protocol
+- สามารถอ่าน BoardInfo
+- สามารถระบุ Firmware Version
+- เข้าใจ Hardware Capability Bitmask
+- สามารถ Disconnect และ Reconnect
+
+#### 4.9.3 Original Source Code
+
+Repository commit: cfd2302
+
+- [Workshop ex10](https://github.com/drsanti/hardware-interface-workshop/tree/cfd2302/web-app/ex10-web-serial)
+- [Board SDK](https://github.com/drsanti/hardware-interface-workshop/tree/cfd2302/web-app/sdk)
+
+| File | Responsibility |
+|---|---|
+| index.html | Application structure |
+| main.ts | Connection and BoardInfo logic |
+| styles.css | User interface style |
+| ui.ts | DOM helpers |
+| sdk/session.ts | Connection management |
+| sdk/caps.ts | Hardware capabilities |
+| sdk/wire/frame.ts | Frame processing |
+| sdk/wire/boardInfo.ts | BoardInfo decoder |
+
+#### 4.9.4 Development Environment
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows |
+| Browser | Google Chrome |
+| Vite+ CLI | 1.4.0 |
+| Managed Node.js | 26.15.0 |
+| Managed npm | 12.2.1 |
+| Board | Waveshare WS28P |
+| Physical Serial Port | COM10 |
+| Application Baud Rate | 921600 |
+| Serial Settle Time | 2500 ms |
+| Protocol | COBS, CRC16 and Protobuf |
+
+#### 4.9.5 System Architecture
+
+```mermaid
+flowchart LR
+    A["Web Application"]
+    A --> B["BoardSession"]
+    B <--> C["Web Serial API"]
+    C <-->|COM10| D["WS28P"]
+
+    D --> E["Binary Frame"]
+    E --> F["FrameDecoder"]
+    F --> G["BoardInfo Decoder"]
+    G --> H["BoardInfo Panel"]
+```
+
+#### 4.9.6 Communication Protocol
+
+| Layer | Responsibility |
+|---|---|
+| USB Serial | Transfer binary data |
+| COBS | Frame encoding and delimiting |
+| CRC16 | Detect data corruption |
+| Message Type | Identify message purpose |
+| Protobuf | Encode and decode payload |
+| Application | Display interpreted data |
+
+ข้อความ BoardInfo ใช้ Message Type 0x28
+
+แตกต่างจาก Week 03
+ซึ่งใช้ข้อความ JSON-lines
+
+#### 4.9.7 Connection Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> idle
+    idle --> picking: Connect USB
+    picking --> open: Port opened
+    picking --> idle: Cancel
+    picking --> error: Open failed
+    open --> open: Settle then ready
+    open --> idle: Disconnect
+    error --> idle: Disconnect
+```
+
+ค่า ready=true หมายถึง
+ผ่านช่วงเตรียมการเชื่อมต่อแล้ว
+
+ไม่ใช่การยืนยันว่าได้รับ BoardInfo
+
+#### 4.9.8 BoardInfo Data Model
+
+| Field | Meaning |
+|---|---|
+| hw | Hardware model |
+| fw | Firmware version |
+| mac | MAC address |
+| uuid | Device identifier |
+| synced | Time synchronization |
+| caps | Capability bitmask |
+| features | Decoded capabilities |
+
+#### 4.9.9 Hardware Capability
+
+| Capability | Bit Value |
+|---|---|
+| LED | 0x01 |
+| MIC | 0x02 |
+| IMU | 0x04 |
+| RTC | 0x08 |
+| BATT | 0x10 |
+| BTN | 0x20 |
+
+ค่า Capability อ้างอิงสำหรับ WS28P
+
+$$
+CAPS=4+8+16+32=60
+$$
+
+$$
+60_{10}=3C_{16}
+$$
+
+ค่าอ้างอิงต้องได้รับการตรวจสอบ
+กับ BoardInfo ที่ได้รับจากบอร์ดจริง
+
+#### 4.9.10 Experimental Procedure
+
+1. ตรวจสอบ Vite+ Environment เดิม
+2. ติดตั้ง Dependency ภายในโปรเจกต์
+3. ตรวจสอบความต่อเนื่องของ Source Code
+4. เปิด Development Server ด้วย vp dev
+5. เปิด ex10-web-serial
+6. ตรวจสอบ Physical COM10
+7. กด Connect USB
+8. เลือก COM10
+9. ตรวจสอบ status และ ready
+10. ตรวจสอบการรับ BoardInfo
+11. บันทึก Hardware Model
+12. บันทึก Installed Firmware Version
+13. วิเคราะห์ Hardware Capabilities
+14. ทดลอง Disconnect
+15. ทดลอง Reconnect
+
+ไม่มีการ Flash Firmware
+หรือส่งคำสั่งควบคุม LED และ Speaker
+
+#### 4.9.11 Laboratory Results
+
+การทดลอง Workshop 01: First Connect
+ดำเนินการโดยใช้ Source Code ต้นฉบับของผู้สอน
+จาก hardware-interface-workshop
+Commit cfd2302
+
+ใช้กิจกรรม ex10-web-serial
+เชื่อมต่อกับบอร์ด Waveshare WS28P
+ผ่าน Physical USB Serial Port COM10
+
+การทดลองรักษา Firmware ที่ติดตั้งอยู่เดิม
+โดยไม่ได้ Flash Firmware ใหม่
+
+##### Actual Test Results
+
+| Test ID | Verification | Actual Result | Status |
+|---|---|---|---|
+| W04-01-T01 | Local Dependency | Installation successful | PASS |
+| W04-01-T02 | Original ex10 application | Application displayed | PASS |
+| W04-01-T03 | Secure Context and Web Serial | Available | PASS |
+| W04-01-T04 | Physical COM Port | COM10 selected | PASS |
+| W04-01-T05 | Serial connection | status=open | PASS |
+| W04-01-T06 | Connection readiness | ready=true | PASS |
+| W04-01-T07 | BoardInfo reception | Received and decoded | PASS |
+| W04-01-T08 | Hardware identification | ws28p | PASS |
+| W04-01-T09 | Firmware identification | robotos-fw/0.3.3 | PASS |
+| W04-01-T10 | Capability decoding | caps=0x3c | PASS |
+| W04-01-T11 | Disconnect | BoardInfo cleared | PASS |
+| W04-01-T12 | Reconnect | BoardInfo received again | PASS |
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total Test Cases | 12 |
+| Passed | 12 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported Pass Rate | 100% |
+
+```mermaid
+xychart-beta
+    title "Workshop 01 First Connect Results"
+    x-axis ["PASS", "FAIL", "Pending"]
+    y-axis "Number of tests" 0 --> 12
+    bar [12, 0, 0]
+```
+
+ผลการทดลองผ่านครบทั้ง 12 รายการ
+ตามรายงานของผู้ทดลอง
+
+สามารถเปิดการเชื่อมต่อกับบอร์ดจริง
+และอ่านข้อมูล BoardInfo ได้สำเร็จ
+
+ผลการติดตั้ง Dependency
+ได้รับการยืนยันจากผู้ทดลอง
+
+อย่างไรก็ตาม ข้อความ Installation Log
+และ Version ของ Local Dependency
+หลังติดตั้งไม่ได้ถูกบันทึกโดยละเอียด
+
+##### Supplementary Dependency Installation Evidence
+
+ได้รับหลักฐาน PowerShell Log เพิ่มเติม
+จากการติดตั้ง Dependency ของ web-app
+
+| Parameter | Actual Result |
+|---|---|
+| Installation command | vp install --frozen-lockfile |
+| Packages added | 86 |
+| Installation time | 7 seconds |
+| Exit code | 0 |
+| node_modules | Available |
+| Local vite-plus | 1.4.0 |
+| Vite tool | 8.3.5 |
+| Vite alias package | 1.4.0 |
+| Rolldown | 1.2.15 |
+| TypeScript | 7.0.2 |
+| protobufjs | 8.8.1 |
+| @types/node | 26.6.6 |
+| Managed Node.js | 26.15.0 |
+| Managed npm | 12.2.1 |
+| package.json changes | None reported |
+| package-lock.json changes | None reported |
+| Git working tree | Clean |
+
+Actual installation output:
+
+```text
+added 86 packages, and audited 87 packages in 7s
+
+2 high severity vulnerabilities
+```
+
+Actual development server output:
+
+```text
+VITE+ v1.4.0 ready in 386 ms
+
+Local: http://localhost:5174/
+```
+
+การติดตั้ง Dependency สำเร็จ
+ด้วย Exit Code 0
+
+ไม่พบการเปลี่ยนแปลงของ package.json
+และ package-lock.json
+
+อย่างไรก็ตาม ระบบรายงานช่องโหว่
+ระดับ High จำนวน 2 รายการ
+
+ยังไม่ได้ตรวจสอบรายละเอียดช่องโหว่
+และไม่ได้ดำเนินการ npm audit fix --force
+
+การทดลองจำกัดอยู่ใน Local Development
+และยังไม่ได้ประเมินความปลอดภัย
+สำหรับ Public Deployment
+
+**Dependency Installation: PASS**
+
+**Original Package Configuration: Unchanged**
+
+**Dependency Security Review: Pending**
+
+
+#### 4.9.12 Actual BoardInfo Record
+
+##### Physical Device Verification
+
+| Parameter | Actual Result |
+|---|---|
+| Board | Waveshare WS28P |
+| Microcontroller family | ESP32-S3 |
+| Physical Port | COM10 |
+| USB Device | USB Serial Device |
+| USB VID/PID | 303A:1001 |
+| Total detected COM ports | 7 |
+| Firmware reported by board | robotos-fw/0.3.3 |
+
+##### Actual Serial Port Detection
+
+ตรวจสอบด้วยคำสั่ง
+
+```powershell
+py -3.11 -m serial.tools.list_ports -v
+```
+
+ผลการตรวจสอบพอร์ตที่เกี่ยวข้อง
+
+```text
+COM10
+    desc: USB Serial Device (COM10)
+    hwid: USB VID:PID=303A:1001
+```
+
+ละเว้น USB Serial Identifier
+เพื่อไม่เผยแพร่รหัสประจำอุปกรณ์
+
+##### Actual Connection Status
+
+```text
+Session
+status=open
+ready=true
+transport=serial
+message=USB serial open.
+```
+
+ข้อมูลดังกล่าวแสดงว่า Application
+สามารถเปิด Serial Port และผ่านช่วง
+เตรียมความพร้อมในการรับข้อมูลได้
+
+##### Actual BoardInfo
+
+```text
+BoardInfo
+hw=ws28p
+fw=robotos-fw/0.3.3
+mac=[redacted]
+uuid=[redacted]
+synced=false
+caps=0x3c
+features=Motion sensor, Clock, Battery, Buttons
+```
+
+ข้อมูล MAC Address และ UUID
+ถูกปิดบังไว้ใน Learning Portfolio
+
+##### BoardInfo Interpretation
+
+| Field | Actual Value | Interpretation |
+|---|---|---|
+| hw | ws28p | Board identity matches the selected hardware |
+| fw | robotos-fw/0.3.3 | Firmware version reported successfully |
+| synced | false | Time synchronization not established |
+| caps | 0x3c | Hardware capability bitmask |
+| features | Motion sensor, Clock, Battery, Buttons | Decoded capability labels |
+
+ค่า synced=false
+ไม่ได้หมายความว่าการเชื่อมต่อล้มเหลว
+
+เนื่องจากการ Synchronize เวลา
+เป็นคนละหน้าที่กับการสื่อสารผ่าน Serial
+
+##### Hardware Capability Analysis
+
+ค่า Capability ที่ได้รับคือ
+
+$$
+0x3C=60_{10}=00111100_2
+$$
+
+| Bit | Capability | Mask | Actual Bit | Result |
+|---|---|---|---:|---|
+| B0 | LED | 0x01 | 0 | Not advertised |
+| B1 | MIC | 0x02 | 0 | Not advertised |
+| B2 | IMU | 0x04 | 1 | Supported |
+| B3 | RTC | 0x08 | 1 | Supported |
+| B4 | BATT | 0x10 | 1 | Supported |
+| B5 | BTN | 0x20 | 1 | Supported |
+
+คำนวณค่า Capability รวม
+
+$$
+CAPS=4+8+16+32
+$$
+
+$$
+CAPS=60=0x3C
+$$
+
+การตรวจสอบแต่ละ Capability
+ใช้หลักการ Bitwise AND
+
+ตัวอย่างการตรวจสอบ IMU
+
+```typescript
+const caps = 0x3c;
+const hasImu = (caps & 0x04) !== 0;
+```
+
+ผลการคำนวณจากค่าที่อ่านได้คือ true
+
+ตัวอย่างนี้ใช้ประกอบการวิเคราะห์
+ไม่ได้เพิ่มลงใน Source Code ผู้สอน
+
+##### Capability-driven Application
+
+```mermaid
+flowchart TD
+    A["Actual BoardInfo"]
+    A --> B["caps = 0x3C"]
+    B --> C["Capability Decoder"]
+
+    C --> D["IMU: Supported"]
+    C --> E["RTC: Supported"]
+    C --> F["Battery: Supported"]
+    C --> G["Buttons: Supported"]
+
+    C --> H["LED: Not advertised"]
+    C --> I["Microphone: Not advertised"]
+
+    D --> J["Enable applicable activities"]
+    E --> J
+    F --> J
+    G --> J
+
+    H --> K["Exclude unsupported activities"]
+    I --> K
+```
+
+ผลจาก BoardInfo สามารถนำไปใช้
+กำหนดส่วนควบคุมของ Application
+ให้เหมาะสมกับฮาร์ดแวร์
+
+อย่างไรก็ตาม การรายงาน Capability
+ยังไม่ใช่การยืนยันว่าเซนเซอร์
+ทุกตัวทำงานได้ตามที่กำหนด
+
+จึงต้องทดลองแยกใน Workshop ถัดไป
+
+##### Firmware Compatibility Verification
+
+| Parameter | Result |
+|---|---|
+| Available firmware release | 0.3.3 |
+| Board-reported firmware | robotos-fw/0.3.3 |
+| Board model consistency | PASS |
+| BoardInfo decoding | PASS |
+| Capability consistency | PASS |
+| Existing firmware usable for First Connect | PASS |
+| Firmware replacement | Not performed |
+| Binary-level identity verification | Not performed |
+
+Firmware ที่ติดตั้งอยู่เดิม
+สามารถสื่อสารกับ ex10-web-serial ได้
+
+จึงไม่มีความจำเป็นต้องเปลี่ยน Firmware
+สำหรับการทดลอง First Connect
+
+##### Connection Lifecycle
+
+| Verification | Actual Result |
+|---|---|
+| Initial connection | PASS |
+| BoardInfo reception | PASS |
+| Disconnect | PASS |
+| Clear previous BoardInfo | PASS |
+| Reconnect | PASS |
+| Receive BoardInfo again | PASS |
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant A as ex10 Application
+    participant S as BoardSession
+    participant B as WS28P
+
+    U->>A: Connect USB
+    A->>S: connectSerial()
+    S->>B: Open COM10
+    S->>S: Settle
+
+    B-->>S: BoardInfo 0x28
+    S-->>A: Decoded BoardInfo
+    A-->>U: Hardware and firmware information
+
+    U->>A: Disconnect
+    A->>S: Close connection
+
+    U->>A: Reconnect
+    S->>B: Open connection again
+    B-->>A: BoardInfo
+```
+
+แผนภาพแสดงลำดับการทำงาน
+ตาม Source Code และผลการทดลองที่รายงาน
+
+ไม่ได้เป็นข้อมูล Packet Capture จริง
+
+#### 4.9.13 Limitations
+
+การทดลอง Workshop 01 มีข้อจำกัดดังนี้
+
+- ไม่ได้บันทึก Dependency Installation Log โดยละเอียด
+- ไม่ได้บันทึก Version ของ Local Dependency หลังติดตั้ง
+- ไม่ได้บันทึกการ Reset ของบอร์ดระหว่างเชื่อมต่อ
+- ไม่ได้วัดเวลาที่ใช้รับ BoardInfo ครั้งแรก
+- ไม่ได้ตรวจสอบ Firmware Binary ภายใน Flash
+- ยังไม่ได้ Synchronize เวลา
+- ยังไม่ได้อ่าน Battery Telemetry
+- ยังไม่ได้ทดลอง IMU และ RTC
+- ยังไม่ได้ทดลอง Physical Button Events
+- ยังไม่ได้ส่งคำสั่งควบคุม Speaker
+- ยังไม่ได้ทดลอง Web Bluetooth กับ WS28P
+
+การทดลองครั้งนี้ยืนยันความเข้ากันได้
+ในขอบเขต First Connect และ BoardInfo
+
+ไม่สามารถใช้ผลการทดลองดังกล่าว
+ยืนยันความสามารถของ Firmware
+ในทุก Message Type ได้
+
+#### 4.9.14 Laboratory Conclusion
+
+การทดลอง Workshop 01: First Connect
+ผ่านครบทั้ง 12 กรณีทดสอบ
+
+สามารถเชื่อมต่อบอร์ด Waveshare WS28P
+ผ่าน Physical USB Serial Port COM10
+
+Firmware รายงาน Version
+robotos-fw/0.3.3
+
+และรายงานค่า Hardware Capability
+เท่ากับ 0x3C
+
+ประกอบด้วย Motion sensor,
+Clock, Battery และ Buttons
+
+ผลการทดลองยืนยันว่า
+Firmware ที่ติดตั้งอยู่เดิม
+สามารถใช้งานร่วมกับ Board SDK
+สำหรับการอ่าน BoardInfo ได้
+
+จึงสามารถใช้ Firmware เดิม
+ดำเนินการทดลองใน Workshop ถัดไป
+
+**Workshop 01: PASS (12/12)**
+
+**Physical Board: WS28P**
+
+**Physical COM Port: COM10**
+
+**Installed Firmware: robotos-fw/0.3.3**
+
+**BoardInfo Reception: PASS**
+
+**Hardware Capability: 0x3C**
+
+**Disconnect and Reconnect: PASS**
+
+**Existing Firmware Compatibility: PASS — First Connect scope**
+
+**Firmware Flashing: NOT PERFORMED**
+
+**Next Workshop: Real Telemetry — Battery and IMU**
 
 ---
 
+
+#### 4.9.12 Actual BoardInfo Record
+
+| Parameter | Actual Result |
+|---|---|
+| Physical Port | COM10 |
+| Board | WS28P |
+| Status | Pending |
+| Ready | Pending |
+| Transport | Pending |
+| Hardware Model from BoardInfo | Pending |
+| Installed Firmware Version | Pending |
+| Synced | Pending |
+| Capability Bitmask | Pending |
+| Features | Pending |
+| Reset observed during connect | Pending |
+
+MAC Address และ UUID
+ไม่จำเป็นต้องเผยแพร่ใน Public Repository
+
+#### 4.9.13 Limitations
+
+การทดลองนี้มุ่งเน้น
+การเชื่อมต่อและอ่าน BoardInfo
+
+ยังไม่ได้ทดสอบ Battery Telemetry
+IMU, RTC, Speaker และ Physical Button Events
+
+Firmware ที่ติดตั้งอยู่บนบอร์ด
+จะได้รับการตรวจสอบจาก BoardInfo
+
+ไม่มีการ Flash Firmware ใหม่
+
+#### 4.9.14 Laboratory Conclusion
+
+Workshop 01: Pending actual experiment.
+
+Firmware flashing: Not performed.
+
+Physical device commands: Not tested.
+
+---
+### 4.10 Workshop 02: Real Telemetry — Battery and IMU
+
+#### 4.10.1 Introduction
+
+Workshop 02 มุ่งเน้นการรับข้อมูล
+จากฮาร์ดแวร์จริง
+
+แตกต่างจาก Week 03
+ซึ่งใช้ Python Fake Device
+สร้างข้อมูล Telemetry จำลอง
+
+จากผลการทดลอง Workshop 01
+บอร์ด Waveshare WS28P รายงาน
+Hardware Capability เท่ากับ 0x3C
+
+จึงเลือกศึกษา Battery และ IMU
+ซึ่งสอดคล้องกับความสามารถของบอร์ด
+
+ใช้ Source Code ต้นฉบับของผู้สอน
+จาก React Application ใน demos
+
+#### 4.10.2 Learning Objectives
+
+- สามารถรับ Telemetry จากบอร์ดจริง
+- เข้าใจ Passive Data Reception
+- เข้าใจ Protobuf Message Type
+- สามารถอ่าน Battery Voltage และ Percentage
+- เข้าใจการอัปเดตข้อมูลเป็นช่วงเวลา
+- เข้าใจ Acceleration Vector
+- สามารถวิเคราะห์ค่า IMU สามแกน
+- สามารถคำนวณ Acceleration Magnitude
+- เข้าใจ React State และ Event-driven UI
+- สามารถเลือกกิจกรรมตาม Hardware Capability
+
+#### 4.10.3 Original Source Code
+
+Repository: hardware-interface-workshop
+
+Commit: cfd2302
+
+- [React Demo Documentation](https://github.com/drsanti/hardware-interface-workshop/blob/cfd2302/demos/README.md)
+- [ex18 Battery Hello](https://github.com/drsanti/hardware-interface-workshop/tree/cfd2302/demos/src/pages/ex18-batt-hello)
+- [ex20 IMU Hello](https://github.com/drsanti/hardware-interface-workshop/tree/cfd2302/demos/src/pages/ex20-imu-hello)
+
+##### Workshop Selection
+
+| Activity | Original Example | Hardware Requirement |
+|---|---|---|
+| Workshop 02A | ex18-batt-hello | CAP.BATT |
+| Workshop 02B | ex20-imu-hello | CAP.IMU |
+
+กิจกรรมทั้งสองเป็น Source Code
+จาก Repository ต้นฉบับของผู้สอน
+
+การจับคู่กิจกรรมกับ ND02 Week 04
+เป็นการกำหนดแผนทดลองเพิ่มเติม
+ตาม Draft Outline ของรายวิชา
+
+#### 4.10.4 Development Environment
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows |
+| Browser | Google Chrome |
+| Application | React demos |
+| Vite+ CLI | 1.4.0 |
+| Managed npm | 12.2.1 |
+| Board | Waveshare WS28P |
+| Firmware | robotos-fw/0.3.3 |
+| Physical COM Port | COM10 |
+| Actual Board Capability | 0x3C |
+| React Dependencies | Pending verification |
+
+ใช้ Firmware ที่ผ่าน First Connect
+โดยไม่ Flash Firmware ใหม่
+
+#### 4.10.5 Board Target Configuration
+
+กำหนด Board Target ในไฟล์
+
+src/lib/workshop.ts
+
+```typescript
+// export const WORKSHOP_BOARD_ID: WorkshopBoardId = "es3c28p";
+export const WORKSHOP_BOARD_ID: WorkshopBoardId = "ws28p";
+```
+
+การกำหนด Board Target
+มีผลต่อการตรวจสอบ Capability
+ภายใน React Application
+
+ค่า WORKSHOP_BOARD_ID เป็นการกำหนด
+Hardware Target ฝั่ง Application
+
+ไม่ใช่การเปลี่ยนแปลง Firmware
+
+#### 4.10.6 System Architecture
+
+```mermaid
+flowchart LR
+    A["WS28P Battery"]
+    B["WS28P IMU"]
+
+    A --> C["BatteryStatus 0x25"]
+    B --> D["Imu 0x20"]
+
+    C --> E["Serial Frames"]
+    D --> E
+
+    E --> F["USB COM10"]
+    F --> G["Web Serial API"]
+    G --> H["useSerialSession"]
+    H --> I["FrameDecoder"]
+
+    I --> J["useBattery"]
+    I --> K["useImu"]
+
+    J --> L["BatteryCard"]
+    K --> M["ImuCard"]
+```
+
+#### 4.10.7 Telemetry Message Comparison
+
+| Parameter | Battery | IMU |
+|---|---|---|
+| Message Type | 0x25 | 0x20 |
+| Payload | BatteryStatus | Imu |
+| Reference Update Interval | Approximately 10 s | Approximately 20 ms |
+| Reference Update Rate | Approximately 0.1 Hz | Approximately 50 Hz |
+| Communication | Passive subscription | Passive subscription |
+| Data | Voltage and percentage | Motion vectors |
+| Capability | CAP.BATT | CAP.IMU |
+
+ค่า Reference Update Rate
+อ้างอิงเอกสารผู้สอน
+
+ยังไม่ใช่ผลการวัดจากบอร์ดจริง
+
+#### 4.10.8 Workshop 02A: Battery Hello
+
+Original example: ex18-batt-hello
+
+| File | Responsibility |
+|---|---|
+| index.tsx | Page composition |
+| useBattery.ts | Battery frame subscription |
+| battery.ts | Protobuf decoder |
+| BatteryCard.tsx | Battery presentation |
+| SerialPortCard.tsx | Connection controls |
+
+BatteryStatus ประกอบด้วย
+ค่า mv และ pct
+
+แรงดันสามารถแปลงเป็นโวลต์ได้จาก
+
+$$
+V=\frac{mv}{1000}
+$$
+
+Application ใช้ข้อมูลที่ Firmware ส่งมา
+โดยไม่จำเป็นต้องส่ง Polling Command
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant A as React Application
+    participant B as WS28P
+
+    U->>A: Connect USB
+    A->>B: Open COM10
+
+    loop Periodic battery telemetry
+        B-->>A: BatteryStatus 0x25
+        A->>A: Decode protobuf
+        A->>A: Update React state
+        A-->>U: Display voltage and percent
+    end
+
+    U->>A: Disconnect
+```
+
+#### 4.10.9 Battery Experimental Procedure
+
+1. เลือก WS28P ใน workshop.ts
+2. เลือก Ex18BattHello ใน App.tsx
+3. เปิด Development Server
+4. เปิด Application ใน Chrome
+5. กด USB Serial และเลือก COM10
+6. สังเกต BatteryStatus
+7. บันทึกแรงดันและเปอร์เซ็นต์
+8. บันทึก Updated Time อย่างน้อย 3 รอบ
+9. ระบุสภาพการจ่ายไฟของบอร์ด
+10. กด Disconnect
+
+#### 4.10.10 Actual Battery Results
+
+ดำเนินการทดลอง Battery Telemetry
+ด้วย Source Code ต้นฉบับ ex18-batt-hello
+
+ใช้บอร์ด Waveshare WS28P
+Firmware robotos-fw/0.3.3
+ผ่าน Physical COM Port COM10
+
+##### Functional Verification
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W04-02A-T01 | Original ex18 application | PASS |
+| W04-02A-T02 | Physical serial connection | PASS |
+| W04-02A-T03 | BatteryStatus reception | PASS |
+| W04-02A-T04 | Voltage display | PASS |
+| W04-02A-T05 | Percentage display | PASS |
+| W04-02A-T06 | Periodic update | PASS |
+| W04-02A-T07 | Passive monitoring | PASS |
+| W04-02A-T08 | Disconnect | PASS |
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total | 8 |
+| Passed | 8 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported Pass Rate | 100% |
+
+ผลการทดสอบผ่านตามการยืนยัน
+ของผู้ทดลองทั้ง 8 รายการ
+
+##### Power Source Verification
+
+| Parameter | Actual Result |
+|---|---|
+| USB power | Connected |
+| External battery | Not connected |
+| Power source | USB only |
+| Battery discharge experiment | Not performed |
+| Battery charging experiment | Not performed |
+
+การทดลองใช้ไฟเลี้ยงจาก USB
+โดยไม่ได้ต่อแบตเตอรี่จริง
+
+ดังนั้นข้อมูล BatteryStatus ที่ได้รับ
+ไม่สามารถใช้ยืนยันระดับประจุ
+หรือความจุของแบตเตอรี่จริงได้
+
+##### Actual Battery Telemetry Record
+
+| Sample | Updated Time | Voltage (mV) | Percentage |
+|---|---|---|---|
+| 1 | Not recorded | Not recorded | Not recorded |
+| 2 | Not recorded | Not recorded | Not recorded |
+| 3 | Not recorded | Not recorded | Not recorded |
+
+ผู้ทดลองยืนยันการรับข้อมูล
+และการอัปเดต BatteryStatus
+
+แต่ไม่ได้บันทึกค่าตัวเลข
+และเวลาที่ได้รับในแต่ละรอบ
+
+จึงไม่สามารถคำนวณ
+Actual Battery Update Interval ได้
+
+##### Battery Data Flow
+
+```mermaid
+flowchart LR
+    A["WS28P Firmware"]
+    A --> B["BatteryStatus 0x25"]
+    B --> C["USB Serial"]
+    C --> D["Frame Decoder"]
+    D --> E["useBattery"]
+    E --> F["React State"]
+    F --> G["BatteryCard"]
+```
+
+##### Battery Laboratory Conclusion
+
+สามารถใช้ Application ต้นฉบับผู้สอน
+รับ BatteryStatus จากบอร์ดจริงได้
+ตามผลการทดสอบที่ผู้ทดลองรายงาน
+
+การทดลองครั้งนี้เป็นการตรวจสอบ
+Communication และ Data Presentation
+
+ไม่ได้เป็นการทดสอบประสิทธิภาพแบตเตอรี่
+
+**Workshop 02A: PASS (8/8)**
+
+**Battery Telemetry Reception: Reported PASS**
+
+**Physical Battery: Not connected**
+
+**Numerical Battery Measurement: Not recorded**
+
+**Actual Update Interval: Not measured**
+
+
+#### 4.10.11 Workshop 02B: IMU Hello
+
+Original example: ex20-imu-hello
+
+IMU ทำหน้าที่ตรวจวัดการเคลื่อนไหว
+ของบอร์ดจริง
+
+Source Code รองรับการถอดรหัส
+Acceleration และ Angular Velocity
+
+ส่วน User Interface ของ ex20
+แสดง Acceleration สามแกน
+และ Acceleration Magnitude
+
+| File | Responsibility |
+|---|---|
+| index.tsx | Page composition |
+| useImu.ts | IMU frame subscription |
+| imu.ts | Protobuf decoder and magnitude calculation |
+| ImuCard.tsx | Acceleration axis bars |
+| workshop.ts | Board target capability |
+
+#### 4.10.12 Acceleration Vector
+
+ขนาดเวกเตอร์ความเร่งคำนวณจาก
+
+$$
+|a|=\sqrt{a_x^2+a_y^2+a_z^2}
+$$
+
+เมื่อบอร์ดหยุดนิ่ง
+ขนาดความเร่งควรใกล้เคียง
+ความเร่งโน้มถ่วงของโลก
+
+การเปลี่ยนทิศทางบอร์ด
+ส่งผลต่อความเร่งแต่ละแกน
+
+```mermaid
+flowchart TD
+    A["IMU Acceleration Data"]
+
+    A --> B["X axis"]
+    A --> C["Y axis"]
+    A --> D["Z axis"]
+
+    B --> E["Magnitude calculation"]
+    C --> E
+    D --> E
+
+    E --> F["Acceleration magnitude"]
+    B --> G["Axis bars"]
+    C --> G
+    D --> G
+```
+
+#### 4.10.13 IMU Experimental Procedure
+
+1. Disconnect จาก ex18
+2. เลือก Ex20ImuHello ใน App.tsx
+3. ตรวจสอบ Board Target เป็น ws28p
+4. เชื่อมต่อ COM10
+5. ตรวจสอบการรับ IMU Data
+6. วางบอร์ดนิ่งแนวราบ
+7. บันทึก X, Y, Z และ Magnitude
+8. เอียงบอร์ดประมาณ 45 องศา
+9. บันทึกข้อมูลอีกครั้ง
+10. ตั้งบอร์ดประมาณ 90 องศา
+11. ทดลองขยับบอร์ดเบา ๆ
+12. ตรวจสอบการเปลี่ยนแปลงของ Axis Bar
+13. Disconnect
+
+#### 4.10.14 Actual IMU Results
+
+ดำเนินการทดลอง IMU Telemetry
+ด้วย Source Code ต้นฉบับผู้สอน
+จาก ex20-imu-hello
+
+ใช้บอร์ด Waveshare WS28P
+Firmware robotos-fw/0.3.3
+
+##### Functional Verification
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W04-02B-T01 | WS28P target | PASS |
+| W04-02B-T02 | Original ex20 application | PASS |
+| W04-02B-T03 | Physical serial connection | PASS |
+| W04-02B-T04 | IMU reception | PASS |
+| W04-02B-T05 | Three-axis display | PASS |
+| W04-02B-T06 | Static magnitude | PASS |
+| W04-02B-T07 | Tilt response | PASS |
+| W04-02B-T08 | Motion response | PASS |
+| W04-02B-T09 | Continuous monitoring | PASS |
+| W04-02B-T10 | Disconnect | PASS |
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total | 10 |
+| Passed | 10 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported Pass Rate | 100% |
+
+##### Actual Connection Record
+
+| Parameter | Actual Result |
+|---|---|
+| Application | EX20 - IMU |
+| Page title | Watch motion samples |
+| Development URL | localhost:5173 |
+| Board target | ws28p |
+| Board link | USB |
+| Connection status | Connected |
+| Serial status message | USB serial open. |
+| Message type | 0x20 |
+| IMU reference rate | Approximately 50 Hz |
+
+##### Actual IMU Measurement
+
+ข้อมูลที่บันทึกได้จากหน้าจอ
+ของ Application ขณะทดลอง
+
+| Axis | Acceleration (m/s²) |
+|---|---:|
+| X | 1.45 |
+| Y | 0.50 |
+| Z | -9.59 |
+| Displayed magnitude | 9.72 |
+
+ไม่ได้บันทึกมุมเอียง
+หรือท่าทางของบอร์ดในขณะเก็บตัวอย่างนี้
+
+##### Three-axis Acceleration
+
+```mermaid
+xychart-beta
+    title "Actual WS28P Acceleration"
+    x-axis ["X", "Y", "Z"]
+    y-axis "Acceleration (m/s2)" -10 --> 10
+    bar [1.45, 0.50, -9.59]
+```
+
+จากข้อมูลพบว่าความเร่งแกน Z
+มีขนาดมากที่สุด
+
+ค่าเครื่องหมายลบแสดงทิศทาง
+ตามระบบพิกัดของเซนเซอร์
+
+##### Acceleration Magnitude Verification
+
+ขนาดเวกเตอร์ความเร่งคำนวณจาก
+
+$$
+|a|=\sqrt{a_x^2+a_y^2+a_z^2}
+$$
+
+แทนค่าที่ได้รับจากหน้าจอ
+
+$$
+|a|=\sqrt{1.45^2+0.50^2+(-9.59)^2}
+$$
+
+$$
+|a|=\sqrt{94.3206}
+$$
+
+$$
+|a|\approx9.712\ m/s^2
+$$
+
+เปรียบเทียบผลการคำนวณ
+
+| Parameter | Value |
+|---|---:|
+| Calculated magnitude from displayed axes | 9.712 m/s² |
+| Application displayed magnitude | 9.72 m/s² |
+| Absolute difference | Approximately 0.008 m/s² |
+
+ผลการคำนวณมีค่าใกล้เคียง
+กับค่าที่ Application แสดง
+
+ความแตกต่างเล็กน้อยอาจเกิดจาก
+การปัดเศษค่าความเร่งแต่ละแกน
+
+##### Comparison with Gravity
+
+กำหนดค่าอ้างอิงความเร่งโน้มถ่วง
+
+$$
+g=9.81\ m/s^2
+$$
+
+คำนวณความแตกต่าง
+
+$$
+\Delta a=9.72-9.81
+$$
+
+$$
+\Delta a=-0.09\ m/s^2
+$$
+
+คำนวณ Relative Deviation
+
+$$
+Deviation=\frac{9.72-9.81}{9.81}\times100
+$$
+
+$$
+Deviation\approx-0.92\%
+$$
+
+| Parameter | Value |
+|---|---:|
+| Reference gravity | 9.81 m/s² |
+| Measured magnitude displayed | 9.72 m/s² |
+| Absolute difference | 0.09 m/s² |
+| Relative deviation | -0.92% |
+
+```mermaid
+xychart-beta
+    title "IMU Magnitude and Reference Gravity"
+    x-axis ["Observed", "Reference"]
+    y-axis "Magnitude (m/s2)" 0 --> 11
+    bar [9.72, 9.81]
+```
+
+ค่า Magnitude ที่ได้รับ
+มีความใกล้เคียงกับค่าอ้างอิง
+
+ผลดังกล่าวเป็นการตรวจสอบ
+ความสมเหตุสมผลเบื้องต้น
+
+ไม่ใช่ผลการสอบเทียบ IMU
+ด้วยเครื่องมือมาตรฐาน
+
+##### Motion Response Verification
+
+| Condition | Functional Result | Numerical Record |
+|---|---|---|
+| Stationary | Reported PASS | Pose-specific sample not recorded |
+| Tilt response | Reported PASS | Not recorded |
+| Motion response | Reported PASS | Not recorded |
+| Continuous update | Reported PASS | Update rate not measured |
+
+ผู้ทดลองยืนยันว่า Axis Bar
+ตอบสนองต่อการเอียงและเคลื่อนที่
+
+แต่ไม่ได้บันทึกค่าตัวเลข
+แยกตามท่าทางที่กำหนด
+
+ข้อความ IMU streaming (~50 Hz)
+เป็นข้อมูลอ้างอิงที่แสดงใน Application
+
+ยังไม่ได้วัดความถี่การรับข้อมูลจริง
+
+#### 4.10.15 Discussion
+
+ผลการทดลอง Workshop 02
+แสดงให้เห็นการรับข้อมูล Telemetry
+จากฮาร์ดแวร์จริงผ่าน USB Serial
+
+Battery และ IMU มีลักษณะ
+การเปลี่ยนแปลงของข้อมูลแตกต่างกัน
+
+Battery เป็นข้อมูลที่เปลี่ยนแปลงช้า
+ขณะที่ IMU ต้องตอบสนอง
+ต่อการเคลื่อนไหวของอุปกรณ์
+
+##### Battery and IMU Comparison
+
+| Parameter | Battery | IMU |
+|---|---|---|
+| Original example | ex18-batt-hello | ex20-imu-hello |
+| Message type | 0x25 | 0x20 |
+| Physical source | Battery-related telemetry | Motion sensor |
+| Data | Voltage and percentage | Acceleration vectors |
+| Reference interval | Approximately 10 s | Approximately 20 ms |
+| Reference rate | Approximately 0.1 Hz | Approximately 50 Hz |
+| Reception | Reported PASS | PASS |
+| Numerical sample | Not recorded | Available |
+| Actual data rate | Not measured | Not measured |
+
+ความถี่อ้างอิงของ IMU
+สูงกว่าความถี่อ้างอิงของ Battery
+
+$$
+\frac{50}{0.1}=500
+$$
+
+คิดเป็นประมาณ 500 เท่า
+ตามค่าที่ระบุในเอกสารผู้สอน
+
+ไม่ได้เป็นอัตราส่วนที่วัดจาก
+การทดลองจริงครั้งนี้
+
+React Application ใช้ State
+ในการจัดการข้อมูลที่ได้รับ
+
+เมื่อข้อมูล Telemetry เปลี่ยนแปลง
+ส่วนแสดงผลที่เกี่ยวข้องสามารถอัปเดต
+ตามการเปลี่ยนแปลงของ State ได้
+
+```mermaid
+flowchart TD
+    A["Physical sensor"]
+    A --> B["Firmware telemetry"]
+    B --> C["Binary communication"]
+    C --> D["Frame and protobuf decoder"]
+    D --> E["React Hook"]
+    E --> F["React State"]
+    F --> G["UI Update"]
+```
+
+ข้อมูลที่ได้รับจาก IMU
+สามารถนำไปใช้แสดงพฤติกรรม
+การเคลื่อนไหวของอุปกรณ์จริงได้
+
+การทดลองยังแสดงความสำคัญ
+ของการเลือกกิจกรรมตาม Capability
+
+เนื่องจาก WS28P รายงาน CAP.IMU
+แต่ไม่ได้รายงาน CAP.MIC และ CAP.LED
+
+จึงเลือก IMU และ Battery
+แทนกิจกรรมที่ต้องใช้ Microphone
+หรือ RGB LED บนบอร์ด
+
+#### 4.10.16 Application to Digital Twin
+
+ข้อมูล IMU ที่ได้รับจาก WS28P
+สามารถนำไปใช้เป็นข้อมูลพื้นฐาน
+สำหรับพัฒนา Digital Twin
+
+```mermaid
+flowchart LR
+    A["Physical WS28P"]
+    A --> B["IMU Telemetry"]
+    B --> C["Acceleration Vector"]
+
+    C -.-> D["Orientation Estimation"]
+    D -.-> E["Future 3D Digital Twin"]
+
+    A --> F["Battery Telemetry"]
+    F -.-> G["Digital Device State"]
+```
+
+การทดลองปัจจุบันยืนยัน
+การรับข้อมูลความเร่งสามแกน
+
+ส่วนการประมาณ Orientation
+และการแสดงโมเดลสามมิติ
+เป็นแนวทางพัฒนาต่อยอด
+
+การใช้ Accelerometer เพียงอย่างเดียว
+สามารถประมาณการเอียงบางแกน
+ภายใต้เงื่อนไขที่เหมาะสม
+
+แต่ไม่สามารถระบุการหมุนครบทุกแกน
+ได้อย่างสมบูรณ์
+
+การพัฒนา Digital Twin เพิ่มเติม
+จึงต้องพิจารณา Gyroscope
+Sensor Fusion และ Coordinate Transformation
+
+#### 4.10.17 Limitations
+
+| Verification | Status |
+|---|---|
+| Battery hardware attached | No |
+| Exact battery voltage | Not recorded |
+| Exact battery percentage | Not recorded |
+| Battery charging and discharging | Not tested |
+| Battery update interval | Not measured |
+| IMU numerical sample | Available |
+| Board orientation of recorded sample | Not recorded |
+| Separate tilt angle measurements | Not recorded |
+| IMU actual sampling rate | Not measured |
+| IMU calibration | Not performed |
+| Gyroscope visualization | Not tested |
+| Sensor fusion | Not implemented |
+| End-to-end latency | Not measured |
+| Firmware flashing | Not performed |
+
+ผลการทดลองผ่านในขอบเขต
+การตรวจสอบการทำงานของ Application
+
+ยังไม่สามารถใช้ยืนยัน
+ความแม่นยำของเซนเซอร์
+หรือประสิทธิภาพการสื่อสารระยะยาว
+
+#### 4.10.18 Laboratory Conclusion
+
+Workshop 02 ศึกษาการรับข้อมูล
+จากบอร์ด Waveshare WS28P จริง
+
+โดยใช้ Source Code ต้นฉบับผู้สอน
+จาก ex18-batt-hello และ ex20-imu-hello
+
+##### Overall Test Results
+
+| Activity | Total Tests | Passed | Result |
+|---|---:|---:|---|
+| Workshop 02A Battery | 8 | 8 | PASS |
+| Workshop 02B IMU | 10 | 10 | PASS |
+| Total | 18 | 18 | PASS |
+
+```mermaid
+xychart-beta
+    title "Workshop 02 Functional Verification"
+    x-axis ["Battery", "IMU"]
+    y-axis "Passed tests" 0 --> 10
+    bar [8, 10]
+```
+
+ผลการทดสอบ Battery
+ผ่านตามรายงานของผู้ทดลอง
+
+ผล IMU ได้รับการสนับสนุนเพิ่มเติม
+จากข้อมูลตัวเลขบนหน้าจอจริง
+
+ค่าความเร่งที่บันทึกได้คือ
+
+X = 1.45 m/s²
+
+Y = 0.50 m/s²
+
+Z = -9.59 m/s²
+
+Application แสดง Magnitude
+เท่ากับ 9.72 m/s²
+
+มีความแตกต่างจากค่าอ้างอิง
+9.81 m/s² ประมาณ 0.92%
+
+ผลการทดลองยืนยันความสามารถ
+ในการรับและแสดงข้อมูล Telemetry
+จากฮาร์ดแวร์จริง
+
+โดยไม่ได้ Flash Firmware ใหม่
+
+**Workshop 02A Battery: PASS (8/8)**
+
+**Workshop 02B IMU: PASS (10/10)**
+
+**Workshop 02 Overall: PASS (18/18)**
+
+**Real Hardware Telemetry: Verified**
+
+**Firmware: robotos-fw/0.3.3**
+
+**Firmware Flashing: NOT PERFORMED**
+
+**Next Workshop: Device Commands — Speaker and SFX**
+
+---
+### 4.11 Workshop 03: Device Commands — Speaker and SFX
+
+#### 4.11.1 Introduction
+
+Workshop 03 มุ่งเน้นการส่งคำสั่ง
+ควบคุมฮาร์ดแวร์จริงจาก Web Application
+
+จากผลการตรวจสอบ BoardInfo
+พบว่าบอร์ด Waveshare WS28P
+ไม่ได้รายงาน CAP.LED และ CAP.MIC
+
+จึงเลือกกิจกรรมควบคุม Speaker
+แทนการควบคุม RGB LED
+
+ใช้ Source Code ต้นฉบับผู้สอน
+จาก hardware-interface-workshop
+
+#### 4.11.2 Learning Objectives
+
+- เข้าใจการส่งคำสั่งจาก Browser ไปยัง Device
+- เข้าใจ Binary Command และ Protobuf
+- สามารถอธิบาย Command Acknowledgement
+- สามารถควบคุมการเล่นและหยุดเสียง
+- สามารถกำหนด Volume และ Loops
+- เข้าใจ Play-time Parameters
+- สามารถแยกผลตอบกลับของคำสั่งออกจากผลทางกายภาพ
+- สามารถจัดการ Connection Lifecycle
+
+#### 4.11.3 Original Source Code
+
+Repository: hardware-interface-workshop
+
+Commit: cfd2302
+
+| Activity | Original Source |
+|---|---|
+| Workshop 03A | ex15-sfx-play |
+| Workshop 03B | ex16-sfx-volume |
+
+References:
+
+- [ex15 SFX Play](https://github.com/drsanti/hardware-interface-workshop/tree/cfd2302/web-app/ex15-sfx-play)
+- [ex16 SFX Volume](https://github.com/drsanti/hardware-interface-workshop/tree/cfd2302/web-app/ex16-sfx-volume)
+- [Board SDK](https://github.com/drsanti/hardware-interface-workshop/tree/cfd2302/web-app/sdk)
+
+การเลือกกิจกรรมดังกล่าว
+เป็นการจัดแผนทดลองเพิ่มเติม
+ตามโครงร่าง ND02 Week 04
+
+#### 4.11.4 Development Environment
+
+| Parameter | Configuration |
+|---|---|
+| Application | Vanilla TypeScript web-app |
+| Vite+ | 1.4.0 |
+| TypeScript | 7.0.2 |
+| protobufjs | 8.8.1 |
+| Board | Waveshare WS28P |
+| Firmware | robotos-fw/0.3.3 |
+| Physical Port | COM10 |
+| Development Port | 5174 |
+| Transport | USB Serial |
+| Hardware output | Speaker |
+
+ใช้เครื่องมือและ Dependency เดิม
+ที่ติดตั้งและตรวจสอบไว้แล้ว
+
+ไม่มีการ Flash Firmware ใหม่
+
+#### 4.11.5 Monitoring and Control Architecture
+
+```mermaid
+flowchart LR
+    A["User Interface"]
+    A --> B["SFX Command Encoder"]
+    B --> C["BoardSession"]
+    C --> D["Web Serial"]
+    D --> E["COM10"]
+    E --> F["WS28P Firmware"]
+    F --> G["Speaker"]
+
+    F --> H["Command ACK"]
+    H --> C
+    C --> I["Command Result UI"]
+```
+
+#### 4.11.6 Communication Message Types
+
+| Message | ID | Direction | Purpose |
+|---|---|---|---|
+| BoardInfo | 0x28 | Board to Host | Hardware identity |
+| SfxCmd | 0x84 | Host to Board | Play or stop sound |
+| SfxParam | 0x85 | Host to Board | Live sound parameter |
+| CmdAck | 0x27 | Board to Host | Command result |
+
+Workshop 03 ใช้ SfxCmd เป็นหลัก
+
+SfxParam เป็นแนวทางสำหรับศึกษา
+การปรับ Parameter ระหว่างทำงานเพิ่มเติม
+
+#### 4.11.7 Command Acknowledgement
+
+| Method | Sends Command | Waits for ACK |
+|---|---|---|
+| writeFrame | Yes | No |
+| writeAcked | Yes | Yes |
+
+Application ใช้ writeAcked
+เพื่อรอผลตอบกลับจาก Firmware
+
+ค่า rc=0 แสดงผลสำเร็จ
+ตามที่ Firmware รายงาน
+
+การยืนยันการทำงานของ Speaker
+ต้องสังเกตเสียงจริงเพิ่มเติม
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant A as Application
+    participant B as WS28P
+
+    U->>A: Select sound
+    A->>B: SfxCmd
+    B-->>A: CmdAck
+    B-->>U: Sound output
+```
+
+#### 4.11.8 Workshop 03A: SFX Play and Stop
+
+Original example: ex15-sfx-play
+
+##### Sound Presets
+
+| Preset | ID |
+|---|---:|
+| CHIME | 0 |
+| ALARM | 1 |
+| BEEP | 2 |
+| BIRD | 4 |
+| STOP | 255 |
+
+Application กำหนด Volume
+เริ่มต้นสำหรับ Play เท่ากับ 25
+
+##### Experimental Procedure
+
+1. Disconnect จาก IMU Application
+2. เปิด web-app ด้วย Development Server เดิม
+3. เปิด ex15-sfx-play
+4. เชื่อมต่อ COM10
+5. ตรวจสอบ ready=true
+6. ทดลอง Beep
+7. ทดลอง Chime
+8. ทดลอง Bird
+9. ทดลอง Alarm ช่วงสั้น
+10. กด Stop
+11. บันทึก ACK และเสียงที่ได้ยิน
+12. Disconnect
+
+#### 4.11.9 Actual SFX Play Results
+
+ดำเนินการทดลองควบคุม Speaker
+ด้วย Source Code ต้นฉบับผู้สอน
+จาก ex15-sfx-play
+
+ใช้บอร์ด Waveshare WS28P
+Firmware robotos-fw/0.3.3
+ผ่าน Physical USB Serial Port COM10
+
+##### Functional Verification
+
+| Test ID | Verification | Actual Result | Status |
+|---|---|---|---|
+| W04-03A-T01 | Application opened | ex15 displayed | PASS |
+| W04-03A-T02 | Physical serial connection | Connected and ready | PASS |
+| W04-03A-T03 | Control availability | Controls enabled | PASS |
+| W04-03A-T04 | Beep | Sound and ACK verified | PASS |
+| W04-03A-T05 | Chime | Sound and ACK verified | PASS |
+| W04-03A-T06 | Bird | Sound and ACK verified | PASS |
+| W04-03A-T07 | Alarm | Sound and ACK verified | PASS |
+| W04-03A-T08 | Stop | Playback stopped and rc=0 | PASS |
+| W04-03A-T09 | Disconnect | Successful | PASS |
+
+##### Actual Connection Status
+
+```text
+status=open
+ready=true
+transport=serial
+message=USB serial open.
+```
+
+##### Actual BoardInfo
+
+```text
+hw=ws28p
+fw=robotos-fw/0.3.3
+mac=[redacted]
+caps=0x3c
+```
+
+MAC Address ถูกปิดบังไว้
+เพื่อไม่เผยแพร่รหัสประจำอุปกรณ์
+
+##### Actual Command Results
+
+| Command | Preset ID | ACK Result | Physical Output | Evidence |
+|---|---:|---|---|---|
+| Beep | 2 | Reported rc=0 | Sound observed | Experimenter report |
+| Chime | 0 | Reported rc=0 | Sound observed | Experimenter report |
+| Bird | 4 | Reported rc=0 | Sound observed | Experimenter report |
+| Alarm | 1 | Reported rc=0 | Sound observed | Experimenter report |
+| Stop | 255 | rc=0 | Playback stopped | Screen evidence and report |
+
+ข้อความ ACK ที่บันทึกได้โดยตรง
+จากหน้าจอ Application คือ
+
+```text
+stop rc=0
+```
+
+ผล ACK ของคำสั่งอื่น
+ได้รับการยืนยันจากผู้ทดลอง
+
+แต่ไม่ได้บันทึกข้อความ ACK
+ของแต่ละคำสั่งแยกไว้
+
+##### Command and Physical Output
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant A as Web Application
+    participant B as WS28P Firmware
+    participant S as Speaker
+
+    U->>A: Select sound preset
+    A->>B: SfxCmd 0x84
+    B-->>A: CmdAck 0x27
+    B->>S: Play sound
+    S-->>U: Audible output
+
+    U->>A: Press Stop
+    A->>B: Stop command
+    B-->>A: rc=0
+    B->>S: Stop playback
+```
+
+แผนภาพแสดงหลักการทำงาน
+ตาม Source Code และผลการทดลอง
+
+ไม่ได้เป็นผลการบันทึก Packet Capture
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total Tests | 9 |
+| Passed | 9 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported Pass Rate | 100% |
+
+**Workshop 03A: PASS (9/9)**
+
+**Physical Speaker Control: Reported PASS**
+
+**Stop Command ACK: rc=0**
+
+**Full Individual Command Log: Not recorded**
+
+
+
+#### 4.11.10 Workshop 03B: SFX Volume and Loops
+
+Original example: ex16-sfx-volume
+
+ศึกษาการกำหนด Parameter
+ที่ส่งไปพร้อมกับคำสั่ง Play
+
+| Parameter | Purpose |
+|---|---|
+| preset | Sound selection |
+| volume | Requested volume |
+| loops | Requested repeat count |
+
+Volume และ Loops ใน ex16
+ถูกอ่านจาก User Interface
+เมื่อผู้ใช้กดปุ่ม Play
+
+การเปลี่ยน Slider เพียงอย่างเดียว
+ไม่ได้ส่งคำสั่งปรับเสียงแบบ Live
+
+##### Parameter Control Architecture
+
+```mermaid
+flowchart TD
+    A["Volume Slider"]
+    B["Loops Slider"]
+
+    A --> C["Requested Parameters"]
+    B --> C
+
+    C --> D["Play Button"]
+    D --> E["SfxCmd Encoder"]
+    E --> F["BoardSession"]
+    F --> G["Physical Speaker"]
+    F --> H["Command ACK"]
+```
+
+#### 4.11.11 Volume and Loop Experimental Procedure
+
+| Experiment | Preset | Volume | Loops |
+|---|---|---:|---:|
+| A | Beep | 10 | 1 |
+| B | Beep | 25 | 1 |
+| C | Beep | 40 | 1 |
+| D | Chime | 20 | 1 |
+| E | Chime | 20 | 3 |
+
+เปรียบเทียบระดับเสียง
+และจำนวนรอบที่สังเกตได้จริง
+
+ตรวจสอบค่า Volume และ Loops
+ที่แสดงร่วมกับผล ACK
+
+จากนั้นทดลองเปลี่ยน Slider
+ระหว่างที่เสียงกำลังเล่น
+
+ตรวจสอบความแตกต่างระหว่าง
+Play-time Parameter และ Live Parameter
+
+#### 4.11.12 Actual Volume and Loop Results
+
+ดำเนินการทดลอง ex16-sfx-volume
+เพื่อศึกษาการกำหนด Parameter
+สำหรับควบคุมการเล่นเสียง
+
+ใช้บอร์ด WS28P และ Firmware เดิม
+โดยไม่ได้ Flash Firmware ใหม่
+
+##### Functional Verification
+
+| Test ID | Verification | Actual Result | Status |
+|---|---|---|---|
+| W04-03B-T01 | Application opened | ex16 displayed | PASS |
+| W04-03B-T02 | Physical serial connection | Connected | PASS |
+| W04-03B-T03 | Volume command | Requested value and successful ACK | PASS |
+| W04-03B-T04 | Physical volume response | Loudness changes | PASS |
+| W04-03B-T05 | Loops command | Requested value and successful ACK | PASS |
+| W04-03B-T06 | Physical repeat response | Repeat behavior verified | PASS |
+| W04-03B-T07 | Play-time parameter | Applied when Play is triggered | PASS |
+| W04-03B-T08 | Stop | Successful | PASS |
+| W04-03B-T09 | Disconnect | Successful | PASS |
+
+ผลการทดลองผ่านตามการยืนยัน
+ของผู้ทดลองครบทั้ง 9 รายการ
+
+##### Actual Application State
+
+ข้อมูลจากหน้าจอขณะทดลอง
+
+| Parameter | Actual Value |
+|---|---|
+| Application | ex16-sfx-volume |
+| Development URL | localhost:5174/ex16-sfx-volume/ |
+| Hardware | ws28p |
+| Firmware | robotos-fw/0.3.3 |
+| Session status | open |
+| Ready | true |
+| Transport | serial |
+| Volume slider | 3 |
+| Loops slider | 1 |
+| Message type | 0x84 |
+
+ค่า Volume 3 และ Loops 1
+เป็นค่าที่ปรากฏบน User Interface
+
+ไม่ใช่ค่าที่อ่านกลับจาก Firmware
+และไม่ได้ใช้ยืนยันผลการวัดความดัง
+
+##### Planned Parameter Measurements
+
+| Experiment | Planned Volume | Planned Loops | Individual ACK Log | Numerical Measurement |
+|---|---:|---:|---|---|
+| A | 10 | 1 | Not recorded | Not measured |
+| B | 25 | 1 | Not recorded | Not measured |
+| C | 40 | 1 | Not recorded | Not measured |
+| D | 20 | 1 | Not recorded | Not measured |
+| E | 20 | 3 | Not recorded | Not measured |
+
+ตารางแสดงค่าตามแผนการทดลองเดิม
+
+ผู้ทดลองยืนยันการเปลี่ยนแปลง
+ของความดังและจำนวนรอบการเล่น
+
+แต่ไม่ได้บันทึกผลแยกตามแต่ละค่า
+
+จึงไม่สามารถระบุความสัมพันธ์เชิงปริมาณ
+ระหว่าง Volume กับระดับความดังจริงได้
+
+##### Requested Parameters and Command ACK
+
+| Information | Source | Interpretation |
+|---|---|---|
+| Volume | Application slider | Requested volume |
+| Loops | Application slider | Requested repeat count |
+| Preset | Application button | Requested sound |
+| rc | Firmware CmdAck | Command result |
+| Audible output | Physical speaker | Observed physical behavior |
+
+ค่า Volume และ Loops
+ที่แสดงร่วมกับข้อความ ACK
+เป็นค่าที่ Application ส่งออกไป
+
+ส่วน Return Code เป็นผลตอบกลับ
+ที่ได้รับจาก Firmware
+
+ข้อความ ACK ไม่ใช่การอ่านค่าระดับเสียง
+และจำนวนรอบที่กำลังใช้งานกลับมาโดยตรง
+
+##### Play-time Parameter Behavior
+
+```mermaid
+flowchart TD
+    A["Change Volume or Loops"]
+    A --> B["Requested Parameters"]
+
+    B --> C{"Press Play?"}
+    C -->|No| D["No new play command"]
+    C -->|Yes| E["Encode SfxCmd"]
+
+    E --> F["Send command 0x84"]
+    F --> G["WS28P Firmware"]
+    G --> H["Physical Speaker"]
+    G --> I["CmdAck 0x27"]
+```
+
+ผลการทดลองตามรายงานของผู้ทดลอง
+ยืนยันว่า Parameter ใน ex16
+ถูกนำไปใช้เมื่อส่งคำสั่ง Play
+
+การปรับ Slider เพียงอย่างเดียว
+ไม่ใช่การปรับ DSP แบบ Live
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total Tests | 9 |
+| Passed | 9 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported Pass Rate | 100% |
+
+**Workshop 03B: PASS (9/9)**
+
+**Volume Control: Reported PASS**
+
+**Loop Control: Reported PASS**
+
+**Play-time Parameter Behavior: Reported PASS**
+
+**Individual ACK Logs: Not recorded**
+
+#### 4.11.13 Discussion
+
+Workshop 03 แสดงการเปลี่ยนจาก
+การรับข้อมูล Telemetry
+ไปเป็นการควบคุม Actuator จริง
+
+Application ส่งคำสั่งไปยัง Firmware
+และได้รับผลตอบกลับผ่าน CmdAck
+
+ผู้ทดลองสามารถสังเกตเสียง
+ที่เกิดจาก Speaker จริงได้
+
+##### Monitoring and Control Comparison
+
+| Parameter | Workshop 02 | Workshop 03 |
+|---|---|---|
+| Main purpose | Monitoring | Control |
+| Hardware | Battery and IMU | Speaker |
+| Data direction | Board to Host | Host to Board |
+| Message | Telemetry | SfxCmd |
+| Feedback | Sensor values | CmdAck and physical sound |
+| Application behavior | Subscribe and display | Send command and inspect result |
+
+```mermaid
+flowchart LR
+    subgraph M["Monitoring"]
+        A["Physical sensor"]
+        A --> B["Telemetry"]
+        B --> C["Digital application"]
+    end
+
+    subgraph C1["Control"]
+        D["Digital application"]
+        D --> E["Device command"]
+        E --> F["Physical actuator"]
+        F --> G["Observed behavior"]
+        E --> H["Command ACK"]
+    end
+```
+
+##### Levels of Command Verification
+
+| Level | Verification | Workshop 03 |
+|---|---|---|
+| 1 | Requested parameter | Verified |
+| 2 | Command acknowledgement | Verified |
+| 3 | Physical actuator response | Reported verified |
+| 4 | Device state readback | Not verified |
+| 5 | Persistence after reboot | Not tested |
+
+การได้รับ rc=0
+แสดงว่า Firmware รายงานผลสำเร็จ
+
+แต่ไม่สามารถใช้แทนการวัด
+ระดับเสียงหรือสถานะของ Actuator
+ได้ในทุกกรณี
+
+การทดลองนี้จึงใช้ผล ACK
+ร่วมกับการสังเกตพฤติกรรมทางกายภาพ
+
+##### Play-time and Live Parameters
+
+Workshop 03 ใช้ SfxCmd 0x84
+เพื่อเริ่มและหยุดการเล่นเสียง
+
+รวมถึงกำหนด Volume และ Loops
+สำหรับคำสั่ง Play
+
+การปรับ Parameter ขณะกำลังเล่น
+โดยใช้ SfxParam 0x85
+จะศึกษาใน Workshop 04
+
+#### 4.11.14 Application to Digital Twin
+
+ผลการทดลองสามารถนำไปใช้
+เป็นพื้นฐานของการพัฒนาระบบควบคุม
+Digital Twin แบบสองทิศทาง
+
+```mermaid
+flowchart LR
+    A["Digital Control Interface"]
+    A --> B["Requested Parameter"]
+    B --> C["Command Encoder"]
+    C --> D["Physical Device"]
+
+    D --> E["Command ACK"]
+    E --> F["Command Result"]
+    F --> A
+
+    D --> G["Physical Output"]
+    G -.-> H["Physical Measurement"]
+    H -.-> I["Device State Verification"]
+    I -.-> A
+```
+
+เส้นทึบแสดงแนวทางการควบคุม
+และรับผลตอบกลับที่ศึกษาแล้ว
+
+เส้นประแสดงการวัด Physical Output
+และ Device State Readback
+ที่ยังต้องพัฒนาเพิ่มเติม
+
+การออกแบบ Digital Twin
+ควรแยกข้อมูลต่อไปนี้ออกจากกัน
+
+| State | Meaning |
+|---|---|
+| Requested state | ค่าที่ผู้ใช้ต้องการ |
+| Command result | ผลตอบกลับของคำสั่ง |
+| Observed physical state | พฤติกรรมที่ตรวจพบจริง |
+| Persisted state | ค่าที่อุปกรณ์เก็บรักษาข้าม Reboot |
+
+การได้รับ ACK สำเร็จ
+ไม่ควรทำให้ Application
+สมมติว่า Physical State
+และ Persisted State ตรงกันทั้งหมด
+
+#### 4.11.15 Limitations
+
+| Verification | Status |
+|---|---|
+| Speaker play and stop | Reported PASS |
+| Volume adjustment | Reported PASS |
+| Loop adjustment | Reported PASS |
+| Individual command logs | Not recorded |
+| Stop ACK screen evidence | Available |
+| Sound pressure level in dB SPL | Not measured |
+| Audio frequency | Not measured |
+| Command latency | Not measured |
+| Exact repeat timing | Not measured |
+| Device parameter readback | Not verified |
+| Live SFX parameters | Not tested |
+| Parameter persistence | Not tested |
+| Web Bluetooth control | Not tested |
+| Firmware flashing | Not performed |
+
+ผลการทดลองเป็นการตรวจสอบ
+Functional Behavior
+
+ไม่ได้เป็นการประเมินความแม่นยำ
+ด้านเสียงหรือประสิทธิภาพ
+ของระบบควบคุมในเชิงปริมาณ
+
+#### 4.11.16 Laboratory Conclusion
+
+Workshop 03 มุ่งเน้นการควบคุม
+Speaker บนบอร์ด Waveshare WS28P
+
+ใช้ Source Code ต้นฉบับผู้สอน
+จาก ex15-sfx-play
+และ ex16-sfx-volume
+
+##### Overall Results
+
+| Activity | Total Tests | Passed | Result |
+|---|---:|---:|---|
+| Workshop 03A SFX Play | 9 | 9 | PASS |
+| Workshop 03B Volume and Loops | 9 | 9 | PASS |
+| Total | 18 | 18 | PASS |
+
+```mermaid
+xychart-beta
+    title "Workshop 03 Functional Verification"
+    x-axis ["SFX Play", "Volume and Loops"]
+    y-axis "Passed tests" 0 --> 9
+    bar [9, 9]
+```
+
+ผลการทดลองยืนยันว่า
+Application สามารถส่งคำสั่งควบคุมเสียง
+ไปยังบอร์ดจริงได้
+
+Firmware สามารถตอบกลับ
+ผลการประมวลผลคำสั่ง
+
+และผู้ทดลองยืนยันการตอบสนอง
+ของ Speaker ทั้งการเล่นและหยุดเสียง
+การเปลี่ยนความดัง และจำนวนรอบ
+
+ผลการทดลองผ่านครบ 18 รายการ
+ตามรายงานของผู้ทดลอง
+
+**Workshop 03A: PASS (9/9)**
+
+**Workshop 03B: PASS (9/9)**
+
+**Workshop 03 Overall: PASS (18/18)**
+
+**Physical Speaker Control: Verified by experimenter**
+
+**Firmware: robotos-fw/0.3.3**
+
+**Firmware Flashing: NOT PERFORMED**
+
+**Live Parameters: Next experiment**
+
+**Persisted Parameters: NOT VERIFIED**
+
+**Next Workshop: Live SFX and Persisted Parameters**
+
+---
+### 4.12 Workshop 04: Live and Persisted Parameters
+
+#### 4.12.1 Introduction
+
+Workshop 04 ศึกษาการกำหนด Parameter
+สำหรับควบคุมฮาร์ดแวร์จริง
+
+ต่อเนื่องจาก Workshop 03
+ซึ่งสามารถควบคุมการเล่นเสียง
+Volume และ Loops ได้สำเร็จ
+
+กิจกรรมครั้งนี้แบ่งเป็นสองส่วน
+
+| Activity | Topic | Approach |
+|---|---|---|
+| Workshop 04A | Live Parameters | ex17-sfx-params |
+| Workshop 04B | Persisted Parameters | Source inspection and persistence verification |
+
+การแบ่งกิจกรรมดังกล่าว
+เป็นการจัดแผนทดลองเพิ่มเติม
+ตาม Draft Outline ของ ND02 Week 04
+
+#### 4.12.2 Learning Objectives
+
+- เข้าใจ Play-time Parameters
+- เข้าใจ Live Parameters
+- เข้าใจ Persisted Parameters
+- สามารถควบคุม Master Volume ระหว่างทำงาน
+- เข้าใจ Echo Mix และ Release Time
+- เข้าใจการควบคุมอัตราการส่งคำสั่ง
+- สามารถแยก Last send ออกจาก Command ACK
+- เข้าใจ Non-Volatile Storage
+- สามารถออกแบบการตรวจสอบค่าข้าม Reboot
+
+#### 4.12.3 Original Source Code
+
+Application repository: hardware-interface-workshop
+
+Commit: cfd2302
+
+Firmware reference repository: firmware-esp32-s3-workshop
+
+Commit: c701f3f
+
+Original sources:
+
+- [ex17 SFX Parameters](https://github.com/drsanti/hardware-interface-workshop/tree/cfd2302/web-app/ex17-sfx-params)
+- [ex17 main.ts](https://github.com/drsanti/hardware-interface-workshop/blob/cfd2302/web-app/ex17-sfx-params/main.ts)
+- [SFX Wire Codec](https://github.com/drsanti/hardware-interface-workshop/blob/cfd2302/web-app/sdk/wire/sfx.ts)
+- [Firmware Protocol](https://github.com/drsanti/firmware-esp32-s3-workshop/blob/c701f3f/protocol.h)
+- [Firmware BSP Interface](https://github.com/drsanti/firmware-esp32-s3-workshop/blob/c701f3f/bsp.h)
+
+#### 4.12.4 Development Environment
+
+| Parameter | Configuration |
+|---|---|
+| Application | Vanilla TypeScript web-app |
+| Vite+ | 1.4.0 |
+| TypeScript | 7.0.2 |
+| protobufjs | 8.8.1 |
+| Board | Waveshare WS28P |
+| Firmware | robotos-fw/0.3.3 |
+| Physical Port | COM10 |
+| Development Port | 5174 |
+| Transport | USB Serial |
+| Firmware flashing | Not performed |
+
+ใช้เครื่องมือและ Dependency เดิม
+จาก Workshop ก่อนหน้า
+
+#### 4.12.5 Parameter Classification
+
+| Parameter Type | Description | Example |
+|---|---|---|
+| Play-time | Applied when starting playback | ex16 volume and loops |
+| Live | Applied during runtime | ex17 master, echo and release |
+| Persisted | Restored after reboot | Persistent device settings |
+
+```mermaid
+flowchart TD
+    A["Parameter Control"]
+    A --> B["Play-time"]
+    A --> C["Live"]
+    A --> D["Persisted"]
+
+    B --> E["Apply with command"]
+    C --> F["Apply during runtime"]
+    D --> G["Store in non-volatile memory"]
+    G --> H["Restore after reboot"]
+```
+
+Live Parameter Control
+ไม่ได้หมายความว่า Parameter
+ถูกบันทึกลงหน่วยความจำถาวรแล้ว
+
+#### 4.12.6 Workshop 04A: Live SFX Parameters
+
+Original example: ex17-sfx-params
+
+กิจกรรมนี้ศึกษาการปรับ Parameter
+ของระบบ DSP ขณะเล่นเสียง
+
+| Parameter | Minimum | Maximum | Step | Initial |
+|---|---:|---:|---:|---:|
+| Master volume (%) | 1 | 100 | 1 | 20 |
+| Echo mix (%) | 0 | 100 | 1 | 25 |
+| Release time (ms) | 20 | 800 | 10 | 120 |
+
+ค่าในตารางอ่านจาก index.html ต้นฉบับ
+
+ยังไม่ใช่ค่าที่วัดจาก Firmware
+
+#### 4.12.7 Communication Architecture
+
+```mermaid
+flowchart LR
+    A["Start or Stop"]
+    B["Live sliders"]
+
+    A --> C["SfxCmd 0x84"]
+    B --> D["SfxParam 0x85"]
+
+    C --> E["writeAcked"]
+    D --> F["writeFrame"]
+
+    E --> G["BoardSession"]
+    F --> G
+
+    G --> H["WS28P Firmware"]
+    H --> I["Speaker"]
+
+    H --> J["CmdAck for start and stop"]
+    J --> G
+```
+
+| Method | Purpose | Wait for ACK |
+|---|---|---|
+| writeAcked | Start and stop playback | Yes |
+| writeFrame | Live DSP parameter | No |
+
+ข้อความ Last send ของ Live Parameter
+เป็นหลักฐานการส่งค่าจาก Application
+
+ไม่ใช่ Parameter Readback
+หรือ Command ACK จาก Firmware
+
+#### 4.12.8 DSP Parameter Mapping
+
+| Parameter | Stage | Field | Encoded Value |
+|---|---:|---:|---|
+| Master | 0xFF | 0 | Volume percentage |
+| Echo | 5 | 1 | Mix ratio |
+| Release | 4 | 3 | Time in ms |
+
+Master Volume ใช้ควบคุม
+ระดับเสียงรวมของระบบ
+
+Echo Mix แสดงสัดส่วน
+ของ Delay Effect
+
+Release Time ควบคุมช่วงลดระดับเสียง
+ตาม ADSR Envelope
+
+การแปลง Echo Percentage เป็น Mix
+
+$$
+Mix=\frac{EchoPercentage}{100}
+$$
+
+#### 4.12.9 Live Update Rate Control
+
+Source Code ใช้ค่า LIVE_MS เท่ากับ 80 ms
+สำหรับจำกัดอัตราการส่ง Live Parameter
+
+ระบบจะรวม Input Events
+ที่เกิดขึ้นระหว่าง Timer Window
+
+แล้วส่งค่าล่าสุดเมื่อ Timer ทำงาน
+
+```mermaid
+flowchart TD
+    A["Slider event"]
+    A --> B["Latest input"]
+    B --> C{"Timer active?"}
+
+    C -->|Yes| D["Keep latest input"]
+    C -->|No| E["Start 80 ms timer"]
+
+    D --> F["Timer expires"]
+    E --> F
+    F --> G["Send latest SfxParam"]
+```
+
+อัตราการส่งโดยประมาณทางทฤษฎี
+
+$$
+f=\frac{1000}{80}=12.5\ Hz
+$$
+
+ไม่ได้วัด Actual Frame Rate
+ในการศึกษาจาก Source Code
+
+#### 4.12.10 Experimental Procedure
+
+1. หยุดเสียงและ Disconnect จาก ex16
+2. เปิด ex17-sfx-params
+3. เชื่อมต่อ USB Serial COM10
+4. ตรวจสอบ ready=true
+5. กำหนด Master Volume ระดับต่ำ
+6. ทดลอง Start Alarm
+7. ตรวจสอบ Command ACK
+8. ปรับ Master ขณะเล่นเสียง
+9. ปรับ Echo Mix ทีละค่า
+10. ทดลอง Start Ambulance
+11. ปรับ Release Time
+12. สังเกต Last send และ Physical Output
+13. ทดลองปรับ Slider ต่อเนื่อง
+14. กด Stop
+15. ตรวจสอบ ACK
+16. Disconnect
+
+ไม่มีการแก้ไข Source Code
+หรือ Flash Firmware ใหม่
+
+#### 4.12.11 Actual Live Parameter Results
+
+ดำเนินการทดลอง Live SFX Parameters
+ด้วย Source Code ต้นฉบับ ex17-sfx-params
+จาก hardware-interface-workshop
+Commit cfd2302
+
+ใช้บอร์ด Waveshare WS28P
+Firmware robotos-fw/0.3.3
+ผ่าน USB Serial
+
+##### Actual Connection Record
+
+| Parameter | Actual Result |
+|---|---|
+| Hardware | ws28p |
+| Firmware | robotos-fw/0.3.3 |
+| Session status | open |
+| Ready | true |
+| Transport | serial |
+| Development URL | localhost:5174/ex17-sfx-params/ |
+
+##### Actual Start Command
+
+```text
+start alarm preset=1 vol=5 rc=0
+```
+
+ผลตอบกลับยืนยันว่า Firmware
+รายงานผลสำเร็จของคำสั่ง Start Alarm
+
+ผู้ทดลองยืนยันว่า Speaker
+สามารถเล่นเสียงได้จริง
+
+##### Actual Hardware Test Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W04-04A-T01 | Application opened | PASS |
+| W04-04A-T02 | Physical board connection | PASS |
+| W04-04A-T03 | Start Alarm and ACK | PASS |
+| W04-04A-T04 | Live master frame sent | PASS |
+| W04-04A-T05 | Physical volume response | PASS |
+| W04-04A-T06 | Live echo frame sent | PASS |
+| W04-04A-T07 | Physical echo response | PASS |
+| W04-04A-T08 | Start Ambulance and ACK | PASS |
+| W04-04A-T09 | Live release frame sent | PASS |
+| W04-04A-T10 | Physical release response | PASS |
+| W04-04A-T11 | Continuous slider control | PASS |
+| W04-04A-T12 | Stop and disconnect | PASS |
+
+##### Actual Physical Response
+
+| Parameter | Observed Behavior | Result |
+|---|---|---|
+| Master Volume | Loudness changed during playback | PASS |
+| Echo Mix | Audible effect changed | PASS |
+| Release Time | Sound behavior changed | PASS |
+| Start Alarm | Physical sound confirmed | PASS |
+| Start Ambulance | Physical sound confirmed | PASS |
+| Stop | Playback stopped | PASS |
+
+ผลการทดลองได้รับการยืนยัน
+จากผู้ทดลองครบทุกกรณี
+
+ไม่ได้บันทึกค่าตัวเลข
+และ Last send ของแต่ละรอบไว้โดยละเอียด
+
+##### Command Evidence
+
+| Evidence | Result |
+|---|---|
+| Start Alarm ACK | rc=0 observed |
+| Requested initial Master | 5% |
+| Initial Echo slider | 25% |
+| Initial Release slider | 120 ms |
+| Detailed live command logs | Not recorded |
+| Physical live parameter response | Confirmed by experimenter |
+| Start and Stop ACK | Confirmed by experimenter |
+
+##### Live Parameter Architecture
+
+```mermaid
+flowchart LR
+    A["User adjusts slider"]
+    A --> B["Parameter encoding"]
+    B --> C["SfxParam 0x85"]
+    C --> D["WS28P Firmware"]
+    D --> E["Runtime DSP"]
+    E --> F["Physical Speaker"]
+
+    C --> G["Last send"]
+```
+
+การปรับ Live Parameter
+ใช้ writeFrame สำหรับส่งข้อมูล
+
+ข้อความ Last send
+ไม่ได้เป็น Command ACK
+หรือ Parameter Readback
+
+การยืนยันการทำงานจึงอาศัย
+การสังเกต Physical Output เพิ่มเติม
+
+##### Hardware Test Summary
+
+| Result | Number |
+|---|---:|
+| Total tests | 12 |
+| Passed | 12 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported pass rate | 100% |
+
+```mermaid
+xychart-beta
+    title "Workshop 04A Hardware Verification"
+    x-axis ["PASS", "FAIL", "Pending"]
+    y-axis "Number of tests" 0 --> 12
+    bar [12, 0, 0]
+```
+
+##### Workshop 04A Hardware Conclusion
+
+สามารถควบคุม Speaker
+และปรับ Master Volume, Echo Mix
+และ Release Time ระหว่างเล่นเสียงได้
+
+ผลการทดลองผ่านครบทั้ง 12 รายการ
+ตามการยืนยันของผู้ทดลอง
+
+ยังไม่ได้วัดความดัง
+ระยะเวลา Release จริง
+หรือความถี่การส่ง Frame
+
+ผลดังกล่าวยืนยัน Live Parameter Control
+แต่ไม่ได้ยืนยัน NVS Persistence
+
+**Live SFX Hardware Verification: PASS (12/12)**
+
+**Physical Speaker Response: CONFIRMED**
+
+**Parameter Persistence: NOT VERIFIED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+
+##### 4.12.11.1 Offline UI Verification
+
+เนื่องจากไม่มีบอร์ด Waveshare WS28P
+สำหรับดำเนินการทดลองในช่วงเวลานี้
+
+จึงทดลองการทำงานของ Application
+ในสถานะที่ยังไม่ได้เชื่อมต่อฮาร์ดแวร์
+
+ใช้ Source Code ต้นฉบับผู้สอน
+จาก ex17-sfx-params
+Commit cfd2302
+
+โดยไม่แก้ไข Source Code
+ไม่ติดตั้งเครื่องมือซ้ำ
+และไม่ Flash Firmware
+
+###### Learning Objectives
+
+- ตรวจสอบการทำงานของ Application เมื่อไม่มีบอร์ด
+- เข้าใจ Connection State
+- เข้าใจเงื่อนไขการเปิดใช้งาน Control
+- ตรวจสอบ UI Guard
+- ตรวจสอบการยกเลิก Device Picker
+- แยกค่าเริ่มต้นของ Application ออกจาก Device State
+
+###### Development Environment
+
+| Parameter | Configuration |
+|---|---|
+| Operating System | Windows |
+| Browser | Google Chrome |
+| Application | ex17-sfx-params |
+| Repository Commit | cfd2302 |
+| Development Server | Vite+ |
+| Physical board | Not available |
+| Physical connection | Not established |
+| Firmware flashing | Not performed |
+
+###### Control Enablement Logic
+
+Source Code ใช้สถานะ ready
+และ busy เป็นเงื่อนไข
+ในการเปิดใช้งาน SFX Controls
+
+| Ready | Busy | Controls Enabled |
+|---|---|---|
+| false | false | false |
+| false | true | false |
+| true | false | true |
+| true | true | false |
+
+```mermaid
+flowchart TD
+    A["Application session"]
+    A --> B{"Board ready?"}
+    B -->|No| C["Disable controls"]
+    B -->|Yes| D{"Command busy?"}
+    D -->|Yes| C
+    D -->|No| E["Enable controls"]
+```
+
+###### Actual Offline Test Results
+
+| Test ID | Verification | Actual Result | Status |
+|---|---|---|---|
+| OFF-T01 | Application startup | Page displayed | PASS |
+| OFF-T02 | Session status | idle | PASS |
+| OFF-T03 | Session ready | false | PASS |
+| OFF-T04 | Start Alarm | Disabled | PASS |
+| OFF-T05 | Start Ambulance | Disabled | PASS |
+| OFF-T06 | Stop | Not confirmed | Pending |
+| OFF-T07 | Master Slider | Disabled | PASS |
+| OFF-T08 | Echo Slider | Disabled | PASS |
+| OFF-T09 | Release Slider | Disabled | PASS |
+| OFF-T10 | Browser Console | No unexpected error reported | PASS |
+| OFF-T11 | Disconnect button | Disabled | PASS |
+| OFF-T12 | BoardInfo and Last send | No device data | PASS |
+| OFF-T13 | Initial slider values | 20, 25%, 120 ms | PASS |
+| OFF-T14 | USB picker cancellation | Returned to idle | PASS |
+| OFF-T15 | Refresh | Initial state restored | PASS |
+| OFF-T16 | Browser capabilities | Available | PASS |
+
+###### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total test cases | 16 |
+| Passed | 15 |
+| Failed | 0 |
+| Pending | 1 |
+| Overall reported pass rate | 93.75% |
+
+```mermaid
+xychart-beta
+    title "Workshop 04 Offline Verification"
+    x-axis ["PASS", "Pending", "FAIL"]
+    y-axis "Number of tests" 0 --> 16
+    bar [15, 1, 0]
+```
+
+###### Reported Initial State
+
+| Property | Experimenter Report |
+|---|---|
+| status | idle |
+| ready | false |
+| BoardInfo | No device data |
+| Last send | No command result |
+| Master | 20 |
+| Echo | 25% |
+| Release | 120 ms |
+
+ข้อมูลในตารางสรุปจากผลยืนยัน
+ของผู้ทดลองในรายการทดสอบ
+
+ไม่ได้บันทึก Raw Session Log
+หรือ DOM Inspection Output ไว้
+
+###### Device Picker Cancellation
+
+```mermaid
+stateDiagram-v2
+    [*] --> idle
+    idle --> picking: Open USB picker
+    picking --> idle: Cancel
+```
+
+ผู้ทดลองยืนยันว่า
+เมื่อยกเลิกการเลือกอุปกรณ์
+Application สามารถกลับสู่สถานะ idle ได้
+
+ไม่ได้เปิด Serial Port
+ของอุปกรณ์อื่นเพื่อทดแทนบอร์ด
+
+###### Initial Values and Persistence
+
+| Parameter | Initial UI Value |
+|---|---:|
+| Master | 20 |
+| Echo | 25% |
+| Release | 120 ms |
+
+ค่าที่แสดงเป็นค่าเริ่มต้น
+จาก Application Source Code
+
+การ Refresh หน้าเว็บแล้วได้ค่าเดิม
+ไม่ใช่หลักฐานของการบันทึกค่า
+ลงหน่วยความจำถาวรของ Firmware
+
+###### Pending Verification
+
+| Test ID | Verification | Status |
+|---|---|---|
+| OFF-T06 | Stop button disabled | Pending |
+
+จากการตรวจสอบ ui.ts
+พบว่าปุ่ม Stop ใช้เงื่อนไข
+การเปิดใช้งานเดียวกับปุ่ม Start
+
+อย่างไรก็ตาม ยังไม่ได้ยืนยัน
+ผลการตรวจสอบปุ่ม Stop ใน Browser จริง
+
+สามารถตรวจสอบเพิ่มเติมด้วย
+
+```javascript
+document.getElementById("sfx-stop")?.disabled
+```
+
+Expected result: true
+
+###### Evidence Limitations
+
+| Evidence | Status |
+|---|---|
+| Functional test checklist | Available |
+| Raw Session Log | Not recorded |
+| DOM Inspection Output | Not recorded |
+| Browser Console Log | Not recorded |
+| Physical board | Not available |
+| Physical sound response | Not tested |
+| Live command ACK | Not tested |
+| Firmware persistence | Not tested |
+
+###### Offline Laboratory Conclusion
+
+Application สามารถเปิดใช้งานได้
+แม้ไม่มีบอร์ดเชื่อมต่อ
+
+ระบบแสดงสถานะ idle
+และ ready=false ตามที่คาดหวัง
+
+ส่วนควบคุมที่ได้รับการตรวจสอบ
+ถูกปิดการใช้งานเมื่ออุปกรณ์ไม่พร้อม
+
+ผลการทดลองผ่าน 15 จาก 16 รายการ
+เหลือการตรวจสอบปุ่ม Stop หนึ่งรายการ
+
+**Offline UI Verification: PARTIAL PASS (15/16)**
+
+**Reported Pass Rate: 93.75%**
+
+**Confirmed Failures: 0**
+
+**Hardware Verification: NOT TESTED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+###### Supplementary Offline Verification
+
+ดำเนินการตรวจสอบเพิ่มเติม
+สำหรับรายการ OFF-T06
+ซึ่งยังไม่ได้ยืนยันในรอบก่อนหน้า
+
+| Test ID | Previous Result | Follow-up Result |
+|---|---|---|
+| OFF-T06 Stop button disabled | Pending | PASS |
+
+ผู้ทดลองยืนยันว่าปุ่ม Stop
+ถูกปิดการใช้งานก่อนเชื่อมต่อบอร์ด
+
+###### Updated Offline Test Summary
+
+| Result | Number |
+|---|---:|
+| Total tests | 16 |
+| Passed | 16 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported pass rate | 100% |
+
+###### Combined Workshop 04A Results
+
+| Activity | Total | Passed | Result |
+|---|---:|---:|---|
+| Offline UI | 16 | 16 | PASS |
+| Live DSP Hardware | 12 | 12 | PASS |
+| Total | 28 | 28 | PASS |
+
+```mermaid
+xychart-beta
+    title "Workshop 04A Combined Verification"
+    x-axis ["Offline UI", "Hardware"]
+    y-axis "Passed tests" 0 --> 16
+    bar [16, 12]
+```
+
+**Offline UI Verification: PASS (16/16)**
+
+**Live DSP Hardware Verification: PASS (12/12)**
+
+**Workshop 04A: PASS (28/28)**
+
+---
+
+#### 4.12.12 Workshop 04B: Persisted Parameters
+
+เอกสาร ND02 Week 04
+กำหนดให้ศึกษาการจัดเก็บค่า
+Volume และ Backlight ข้ามการ Reboot
+
+จากการตรวจสอบ Firmware Header
+พบ Interface ที่เกี่ยวข้องกับ Parameter
+
+| Interface | Purpose |
+|---|---|
+| ParamCmd 0x8A | Parameter get, set and list |
+| ParamEvent 0x29 | Parameter reply and event |
+| RebootCmd 0x8C | Soft reset |
+| bsp_param_get | Read stored parameter |
+| bsp_param_set | Store parameter |
+
+พบการประกาศ NVS-backed Parameter API
+
+อย่างไรก็ตาม ยังไม่ยืนยัน
+ชื่อ Parameter และ Implementation
+ที่ใช้ใน Firmware บนบอร์ดจริง
+
+#### 4.12.13 Source Verification Results
+
+ดำเนินการศึกษา Source Code ต้นฉบับ
+จาก GitHub Repository ของผู้สอน
+
+| Repository | Commit |
+|---|---|
+| hardware-interface-workshop | cfd2302 |
+| firmware-esp32-s3-workshop | c701f3f |
+
+##### Original Source References
+
+- [ex17 main.ts](https://github.com/drsanti/hardware-interface-workshop/blob/cfd2302/web-app/ex17-sfx-params/main.ts)
+- [ex17 ui.ts](https://github.com/drsanti/hardware-interface-workshop/blob/cfd2302/web-app/ex17-sfx-params/ui.ts)
+- [Firmware protocol.h](https://github.com/drsanti/firmware-esp32-s3-workshop/blob/c701f3f/protocol.h)
+- [Firmware bsp.h](https://github.com/drsanti/firmware-esp32-s3-workshop/blob/c701f3f/bsp.h)
+- [ESP-IDF Parameter Implementation](https://github.com/drsanti/firmware-esp32-s3-workshop/blob/c701f3f/ports/esp_idf.c)
+
+##### Source Discovery Results
+
+| Evidence ID | Verification | Result |
+|---|---|---|
+| SRC-T01 | ex17 live parameter control | Verified from source |
+| SRC-T02 | SfxParam encoder usage | Verified from source |
+| SRC-T03 | ParamCmd declaration | Found |
+| SRC-T04 | ParamEvent declaration | Found |
+| SRC-T05 | bsp_param_get declaration | Found |
+| SRC-T06 | bsp_param_set declaration | Found |
+| SRC-T07 | NVS implementation | Found |
+| SRC-T08 | NVS namespace | rbparam |
+| SRC-T09 | NVS read operation | Found |
+| SRC-T10 | NVS write operation | Found |
+| SRC-T11 | NVS commit operation | Found |
+| SRC-T12 | Volume persistence key | Not established |
+| SRC-T13 | Backlight persistence key | Not established |
+| SRC-T14 | Startup restoration | Not established |
+| SRC-T15 | Host-side parameter codec | Pending discovery |
+| SRC-T16 | ex17 persistence linkage | Not established |
+
+##### Firmware Protocol
+
+| Message | Message ID | Purpose |
+|---|---|---|
+| ParamCmd | 0x8A | Get, set and list parameters |
+| ParamEvent | 0x29 | Parameter reply and events |
+| RebootCmd | 0x8C | Soft reset |
+| SfxParam | 0x85 | Runtime DSP parameter adjustment |
+
+การประกาศ Message Type
+ไม่ได้ยืนยันว่าทุกคำสั่งสามารถใช้งานได้
+กับ Firmware ที่ติดตั้งอยู่บนบอร์ดจริง
+
+##### NVS Implementation
+
+พบระบบ Generic Parameter Store
+ภายใน ports/esp_idf.c
+
+| Function | Responsibility |
+|---|---|
+| param_nvs_ready | Prepare NVS |
+| bsp_param_get | Retrieve stored string |
+| bsp_param_set | Store string value |
+| nvs_open | Open namespace |
+| nvs_get_str | Read stored string |
+| nvs_set_str | Set string value |
+| nvs_commit | Commit changes |
+| nvs_close | Close handle |
+
+```mermaid
+flowchart TD
+    A["BSP parameter API"]
+    A --> B["Read parameter"]
+    A --> C["Write parameter"]
+
+    B --> D["Open NVS read-only"]
+    D --> E["Read stored value"]
+
+    C --> F["Open NVS read-write"]
+    F --> G["Set value"]
+    G --> H["Commit changes"]
+```
+
+##### Header and Implementation Comparison
+
+| Source | Documented Namespace |
+|---|---|
+| bsp.h comment | wifi |
+| ports/esp_idf.c implementation | rbparam |
+
+พบความแตกต่างระหว่าง Comment
+ใน Header กับ Implementation
+
+การอธิบาย Generic Parameter Store
+จึงยึด Implementation ที่ตรวจสอบได้
+
+##### Live and Persisted Parameter Comparison
+
+| Parameter | Live Support in ex17 | Persistence Evidence |
+|---|---|---|
+| Master Volume | Source-level support | Not established |
+| Echo Mix | Source-level support | Not established |
+| Release Time | Source-level support | Not established |
+| Backlight | Not controlled by ex17 | Not established |
+
+```mermaid
+flowchart LR
+    A["ex17 SfxParam"]
+    A --> B["Runtime DSP"]
+
+    C["Generic BSP parameter API"]
+    C --> D["NVS rbparam"]
+
+    B -.-> E["Persistence linkage not established"]
+    D -.-> F["Specific setting restore not established"]
+```
+
+##### Local Source Discovery Record
+
+| Verification | Actual Result |
+|---|---|
+| Application git grep output | Not recorded |
+| Firmware git grep output | Not recorded |
+| Local source continuity check | Not recorded |
+| Online source inspection | Completed for listed files |
+| Physical parameter readback | Not tested |
+
+ยังไม่ได้รับผลการค้นหา Source Code
+จากเครื่องของผู้ทดลอง
+
+จึงไม่สรุปว่าการตรวจสอบ
+Local Repository เสร็จสมบูรณ์แล้ว
+
+##### Source Verification Conclusion
+
+Source Code ของผู้สอน
+มี Generic NVS-backed Parameter Store
+
+รองรับการอ่านและเขียน String
+โดยใช้ NVS Commit ในเส้นทางการเขียน
+
+อย่างไรก็ตาม ยังไม่พบหลักฐานเพียงพอ
+ที่จะเชื่อมโยงการปรับ Master Volume
+Echo และ Release จาก ex17
+เข้ากับการจัดเก็บค่าถาวรโดยอัตโนมัติ
+
+และยังไม่ได้ตรวจสอบ
+Startup Restoration ของ Volume
+และ Backlight โดยตรง
+
+**Generic NVS Implementation: VERIFIED FROM SOURCE**
+
+**Local Source Discovery: NOT RECORDED**
+
+**Specific Volume Persistence: NOT ESTABLISHED**
+
+**Specific Backlight Persistence: NOT ESTABLISHED**
+
+**Persistence After Reboot: NOT TESTED**
+
+##### Supplementary Local Source Discovery
+
+ตรวจสอบ Source Code เพิ่มเติม
+ด้วย git grep ภายใน Repository
+ต้นฉบับของผู้สอน
+
+พบหลักฐานจาก Local Source Code ดังนี้
+
+| Source File | Finding |
+|---|---|
+| middleware/params.h | Parameter restore interface |
+| ports/esp_idf.c | NVS-backed parameter storage |
+| ports/boards/ws28p/pcm5101.c | Audio volume control |
+| ports/boards/ws28p/st7789.c | LCD backlight control |
+| demos/src/hooks/useRtc.ts | RTC synchronization |
+| demos/src/pages/ex22-rtc-sync/README.md | RTC persistence documentation |
+
+##### Parameter Middleware Operations
+
+ตรวจสอบ Header เพิ่มเติม
+จาก Repository ต้นฉบับ
+
+Reference:
+
+[Parameter Middleware Header](https://github.com/drsanti/firmware-esp32-s3-workshop/blob/c701f3f/include/firmware-esp32-s3-dev/middleware/params.h)
+
+| Operation | ID |
+|---|---:|
+| RB_PARAM_OP_GET | 0 |
+| RB_PARAM_OP_SET | 1 |
+| RB_PARAM_OP_LIST | 2 |
+| RB_PARAM_OP_SET_NVS | 3 |
+
+พบ Interface สำหรับจัดเก็บค่า
+แบบถาวรแยกจาก Runtime SET
+
+และพบการประกาศ rb_param_restore()
+สำหรับเรียกคืนค่าที่จัดเก็บ
+ในระยะเริ่มต้นระบบ
+
+ยังไม่ได้ยืนยัน Parameter Registry
+ของ Firmware ที่ติดตั้งบนบอร์ด
+
+##### WS28P Audio Volume Implementation
+
+| Parameter | Source-level Finding |
+|---|---|
+| Audio DAC | PCM5101A |
+| Volume method | Software gain |
+| Control function | bsp_audio_volume |
+| Volume range | 0-100 |
+| Runtime state | s_vol |
+| Direct NVS write in setter | Not found |
+
+การคำนวณ Software Gain
+
+$$
+PCM_{out}=PCM_{in}\times\frac{Volume}{100}
+$$
+
+การเปลี่ยนค่า Volume
+ใน Audio Driver ที่ตรวจสอบ
+ไม่ได้เรียก NVS API โดยตรง
+
+ยังต้องตรวจสอบ Middleware
+ที่อาจจัดเก็บค่าดังกล่าวเพิ่มเติม
+
+##### WS28P Display Backlight Implementation
+
+| Parameter | Source-level Finding |
+|---|---|
+| Display driver | ST7789 |
+| Backlight GPIO | GPIO5 |
+| PWM frequency | 5000 Hz |
+| PWM resolution | 8 bits |
+| Initial brightness | 80% |
+| Control function | lcd_backlight |
+| Direct NVS write in setter | Not found |
+
+PWM duty calculation:
+
+$$
+Duty=\left\lfloor\frac{Brightness\times255}{100}\right\rfloor
+$$
+
+Source Code ของ Display Driver
+กำหนด Backlight เริ่มต้นเท่ากับ 80%
+
+ยังไม่ได้ยืนยันว่ามีการเรียกคืน
+ค่าความสว่างจาก NVS
+ผ่าน Application ระดับสูงกว่า
+
+##### Persistence Architecture
+
+```mermaid
+flowchart TD
+    A["Parameter middleware"]
+    A --> B["Runtime SET"]
+    A --> C["SET_NVS"]
+
+    B --> D["Runtime state"]
+    C --> E["Non-volatile storage"]
+
+    E --> F["Restore interface"]
+    F --> D
+```
+
+##### Updated Evidence Status
+
+| Verification | Result |
+|---|---|
+| Local application source discovery | Evidence received |
+| Local firmware source discovery | Evidence received |
+| Generic NVS implementation | Verified |
+| Parameter middleware interface | Found |
+| SET_NVS operation | Found |
+| Boot-time restore declaration | Found |
+| Volume driver implementation | Found |
+| Backlight driver implementation | Found |
+| Specific registered volume key | Not established |
+| Specific registered backlight key | Not established |
+| Installed firmware registry | Not verified |
+| Actual NVS readback | Not tested |
+| Actual persistence after reboot | Not tested |
+
+##### Additional RTC Learning Opportunity
+
+Original example: ex22-rtc-sync
+
+Firmware documentation supports
+hardware RTC retention on WS28P.
+
+กิจกรรมนี้สามารถใช้ศึกษา
+การตั้งเวลาและตรวจสอบ Clock State
+
+แต่ไม่สามารถใช้แทนหลักฐาน
+การจัดเก็บ Volume และ Backlight
+ผ่าน NVS ได้
+
+##### Source Verification Limitation
+
+พบความแตกต่างของเลขบรรทัด
+ระหว่าง Local Source Search
+กับ Source Code ออนไลน์ที่ตรวจสอบ
+
+Current local Git HEAD:
+Pending supplementary verification.
+
+Specific persistence linkage:
+Not established.
+
+Firmware flashing:
+Not performed.
+
+
+#### 4.12.14 Persistence Verification Procedure
+
+```mermaid
+flowchart TD
+    A["Read original parameter"]
+    A --> B["Set new value"]
+    B --> C["Verify readback before reboot"]
+    C --> D["Stop and disconnect"]
+    D --> E["Power cycle"]
+    E --> F["Read parameter again"]
+    F --> G{"Value retained?"}
+    G -->|Yes| H["Persistence verified"]
+    G -->|No| I["Persistence not verified"]
+```
+
+ต้องไม่ส่งคำสั่ง Set ซ้ำ
+ก่อนอ่านค่าหลัง Reboot
+
+เนื่องจากจะไม่สามารถแยกได้ว่า
+ค่าที่ปรากฏเป็นค่าที่จัดเก็บไว้เดิม
+หรือค่าที่ Application เพิ่งส่งไปใหม่
+
+#### 4.12.15 Actual Persistence Results
+
+| Parameter | Baseline | Requested | Before Reboot | After Reboot | Result |
+|---|---|---|---|---|---|
+| Volume | Pending | Pending | Pending | Pending | Pending |
+| Backlight | Pending | Pending | Pending | Pending | Pending |
+
+ยังไม่ได้ดำเนินการทดลอง Persistence
+
+รอการตรวจสอบ Parameter Interface
+และ Source Code ที่เกี่ยวข้องเพิ่มเติม
+
+##### 4.12.15.1 Supplementary RTC Synchronization and Retention
+
+ดำเนินการทดลองตั้งเวลาและรักษาเวลา
+ของ Hardware RTC บนบอร์ด Waveshare WS28P
+
+ใช้ Source Code ต้นฉบับของผู้สอน
+จาก hardware-interface-workshop
+Commit cfd2302
+
+Original example: ex22-rtc-sync
+
+เนื่องจากยังไม่สามารถยืนยัน Parameter Registry
+สำหรับ Volume และ Backlight ได้
+จึงเลือกกิจกรรม RTC เป็นการทดลองเพิ่มเติม
+เกี่ยวกับการรักษาสถานะของฮาร์ดแวร์
+
+###### Development Environment
+
+| Parameter | Configuration |
+|---|---|
+| Application | React demos |
+| Original example | ex22-rtc-sync |
+| Development URL | localhost:5173 |
+| Board | Waveshare WS28P |
+| Firmware | robotos-fw/0.3.3 |
+| Transport | USB Serial |
+| Hardware RTC | Supported |
+| Firmware flashing | Not performed |
+
+###### Original Source References
+
+- [ex22 RTC Sync](https://github.com/drsanti/hardware-interface-workshop/tree/cfd2302/demos/src/pages/ex22-rtc-sync)
+- [useRtc.ts](https://github.com/drsanti/hardware-interface-workshop/blob/cfd2302/demos/src/hooks/useRtc.ts)
+
+###### Communication Messages
+
+| Message | ID | Direction |
+|---|---|---|
+| TimeSync | 0x8B | Host to Board |
+| CmdAck | 0x27 | Board to Host |
+| BoardInfo | 0x28 | Board to Host |
+
+###### RTC Synchronization Architecture
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant A as Web Application
+    participant F as Firmware
+    participant R as Hardware RTC
+
+    U->>A: Sync now
+    A->>F: TimeSync 0x8B
+    F->>R: Set clock
+    F-->>A: CmdAck 0x27
+    F-->>A: BoardInfo 0x28
+    A-->>U: Display board time
+```
+
+###### Actual Synchronization Evidence
+
+| Parameter | Actual Result |
+|---|---|
+| Connection | Connected |
+| Transport | USB Serial |
+| Board Time UTC | 2026-12-12 04:21:02.622 |
+| Thailand Time UTC+7 | 2026-12-12 11:21:02.622 |
+| Synced | true |
+| Hardware RTC capability | Present |
+
+Actual application message:
+
+```text
+Clock synced (and RTC persisted on ws28p).
+```
+
+จาก Source Code useRtc.ts
+Application จะแสดงข้อความสำเร็จ
+เมื่อได้รับ Return Code เท่ากับ 0
+
+ส่วนการแสดง Hardware RTC
+อ้างอิง Capability ของ Board Target
+
+จึงต้องทดลองปิดเปิดระบบเพิ่มเติม
+เพื่อยืนยันการรักษาเวลาจริง
+
+###### Actual RTC Test Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| RTC-T01 | Open ex22 application | PASS |
+| RTC-T02 | Physical USB connection | PASS |
+| RTC-T03 | Initial BoardInfo received | PASS |
+| RTC-T04 | Time synchronization | PASS |
+| RTC-T05 | Board reports synced | PASS |
+| RTC-T06 | Board time updated | PASS |
+| RTC-T07 | Second synchronization | PASS |
+| RTC-T08 | Disconnect and power cycle | PASS |
+| RTC-T09 | Read clock without resynchronization | PASS |
+| RTC-T10 | RTC retention after power cycle | PASS |
+
+###### Actual Time Record
+
+| Condition | Board Time |
+|---|---|
+| Before initial synchronization | Not recorded |
+| Recorded synchronization result | 2026-12-12 04:21:02.622 UTC |
+| Before shutdown | Not recorded |
+| After restart without Sync | Not recorded |
+
+###### RTC Retention Verification
+
+```mermaid
+flowchart TD
+    A["Synchronize board clock"]
+    A --> B["Disconnect"]
+    B --> C["Power off main system"]
+    C --> D["Power on"]
+    D --> E["Reconnect USB"]
+    E --> F["Read clock without Sync"]
+    F --> G["RTC retention confirmed by experimenter"]
+```
+
+ผู้ทดลองยืนยันว่าได้ปิดและเปิด
+ระบบหลักของบอร์ดจริง
+
+หลังจากเชื่อมต่อใหม่
+สามารถอ่านเวลาที่บอร์ดรายงานได้
+โดยไม่ส่ง TimeSync ซ้ำ
+
+และพบว่าเวลายังคงถูกต้อง
+ตามการสังเกตของผู้ทดลอง
+
+อย่างไรก็ตาม ไม่ได้บันทึกเวลา
+ก่อนปิดและหลังเปิดบอร์ดไว้โดยละเอียด
+
+จึงไม่สามารถคำนวณ Clock Drift
+หรือความคลาดเคลื่อนของ RTC ได้
+
+###### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total tests | 10 |
+| Passed | 10 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported pass rate | 100% |
+
+```mermaid
+xychart-beta
+    title "RTC Functional Verification"
+    x-axis ["PASS", "FAIL", "Pending"]
+    y-axis "Number of tests" 0 --> 10
+    bar [10, 0, 0]
+```
+
+###### Persistence Verification Boundary
+
+| Verification | Status |
+|---|---|
+| RTC synchronization | PASS |
+| RTC clock readback | PASS |
+| RTC retention after power cycle | Reported PASS |
+| Exact before and after timestamps | Not recorded |
+| RTC accuracy | Not measured |
+| RTC backup endurance | Not measured |
+| Volume NVS persistence | Not verified |
+| Backlight NVS persistence | Not verified |
+
+RTC Retention และ NVS Persistence
+เป็นกลไกการรักษาข้อมูลที่แตกต่างกัน
+
+การรักษาเวลาของ RTC
+ไม่สามารถใช้ยืนยันการจัดเก็บ
+Volume หรือ Backlight ลง NVS ได้
+
+###### Laboratory Conclusion
+
+การทดลอง ex22-rtc-sync
+ผ่านครบทั้ง 10 รายการ
+ตามผลที่ผู้ทดลองยืนยัน
+
+สามารถตั้งเวลาให้กับบอร์ด
+และอ่านเวลาได้หลังปิดเปิดระบบใหม่
+โดยไม่ต้อง Synchronize ซ้ำ
+
+**RTC Synchronization: PASS**
+
+**RTC Retention: REPORTED PASS**
+
+**RTC Verification: PASS (10/10)**
+
+**Volume NVS Persistence: NOT VERIFIED**
+
+**Backlight NVS Persistence: NOT VERIFIED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+
+
+#### 4.12.16 Discussion
+
+Workshop 04 ศึกษาการควบคุม
+Parameter ระหว่างการทำงานจริง
+
+การใช้ Live Parameter
+ช่วยให้ Application สามารถปรับเปลี่ยน
+พฤติกรรมของอุปกรณ์ได้
+โดยไม่ต้องเริ่มคำสั่ง Play ใหม่
+
+ส่วน Persisted Parameter
+เกี่ยวข้องกับการจัดเก็บข้อมูล
+เพื่อเรียกคืนหลัง Reboot
+
+ผลการอภิปรายจากการทดลองจริง
+จะเพิ่มเติมหลังดำเนินการทดลอง
+
+#### 4.12.17 Application to Digital Twin
+
+```mermaid
+flowchart LR
+    A["Digital Control Panel"]
+    A --> B["Requested Parameter"]
+    B --> C["Live Device Command"]
+    C --> D["Physical Device"]
+
+    D -.-> E["Future device readback"]
+    E -.-> A
+
+    D -.-> F["Persistent configuration"]
+    F -.-> G["Restore after reboot"]
+```
+
+Live Parameter Control
+เป็นพื้นฐานสำหรับการปรับค่าการทำงาน
+ของ Physical Device จาก Digital System
+
+ระบบ Digital Twin ที่ต้องการ
+ความสอดคล้องของสถานะทั้งสองฝั่ง
+ควรรองรับ Parameter Readback
+
+รวมถึงการตรวจสอบสถานะ
+หลังการเชื่อมต่อใหม่
+
+#### 4.12.18 Limitations
+
+- ไม่ได้วัดความดังในหน่วย dB SPL
+- ไม่ได้วัด Echo Delay และ Release Time จริง
+- ไม่ได้วัด Actual Frame Rate
+- Live frame send ไม่ใช่ Command ACK
+- ยังไม่ยืนยัน Parameter Readback
+- ยังไม่ยืนยัน NVS persistence
+- ยังไม่ได้ทดสอบข้าม Reboot
+- ไม่ได้ Flash Firmware ใหม่
+
+#### 4.12.19 Laboratory Conclusion
+
+Workshop 04 ศึกษาการควบคุม Parameter
+และการรักษาสถานะของฮาร์ดแวร์
+
+ประกอบด้วยการทดลอง Offline UI
+การควบคุม Live DSP Parameters
+การศึกษา NVS Parameter Middleware
+และการทดลอง RTC Synchronization
+
+##### Overall Experimental Results
+
+| Activity | Total Tests | Passed | Result |
+|---|---:|---:|---|
+| Offline UI Verification | 16 | 16 | PASS |
+| Live SFX Hardware | 12 | 12 | PASS |
+| RTC Sync and Retention | 10 | 10 | PASS |
+| Total executed checklist | 38 | 38 | PASS |
+
+```mermaid
+xychart-beta
+    title "Workshop 04 Verification Results"
+    x-axis ["Offline UI", "Live SFX", "RTC"]
+    y-axis "Passed tests" 0 --> 16
+    bar [16, 12, 10]
+```
+
+##### Parameter Verification
+
+| Parameter | Runtime Control | Persistence |
+|---|---|---|
+| Master Volume | PASS | Not verified |
+| Echo Mix | PASS | Not verified |
+| Release Time | PASS | Not verified |
+| Backlight | Not tested | Not verified |
+| RTC Clock | PASS | Reported PASS |
+
+##### Source Verification
+
+| Evidence | Result |
+|---|---|
+| Generic NVS implementation | Found |
+| NVS namespace rbparam | Found |
+| NVS commit operation | Found |
+| Parameter middleware | Found |
+| SET_NVS operation | Found |
+| Startup restoration interface | Found |
+| Specific Volume registry key | Not established |
+| Specific Backlight registry key | Not established |
+| Volume and Backlight readback | Not tested |
+
+##### Discussion
+
+ผลการทดลองแสดงความแตกต่าง
+ระหว่างค่าที่กำหนดก่อนเริ่มทำงาน
+ค่าที่ปรับระหว่างทำงาน
+และข้อมูลที่รักษาไว้หลังเปิดระบบใหม่
+
+Live DSP สามารถปรับเปลี่ยนได้
+ขณะที่ Speaker กำลังทำงาน
+
+ส่วน Hardware RTC สามารถรักษาเวลาไว้
+ตามผลการทดลองปิดเปิดระบบ
+
+การตรวจสอบ Source Code
+พบระบบจัดเก็บ Parameter แบบ NVS
+
+แต่ยังไม่สามารถยืนยันเส้นทาง
+การจัดเก็บและเรียกคืน Volume
+และ Backlight ของ Firmware ที่ใช้งานจริง
+
+##### Verification Boundary
+
+ผลการทดสอบผ่านครบ 38 รายการ
+ภายในขอบเขตกรณีทดสอบที่ดำเนินการแล้ว
+
+ไม่ครอบคลุมการพิสูจน์ Persistence
+ของ Volume และ Backlight
+
+จึงไม่สรุปว่าบรรลุ
+Persisted Parameter Learning Objective
+ของ Workshop 04 อย่างสมบูรณ์
+
+**Offline UI: PASS (16/16)**
+
+**Live DSP: PASS (12/12)**
+
+**RTC Sync and Retention: PASS (10/10)**
+
+**Executed Checklist: PASS (38/38)**
+
+**Volume and Backlight NVS Persistence: NOT VERIFIED**
+
+**Workshop 04 Overall: PARTIALLY COMPLETED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+**Next Workshop: Physical Input Events**
+
+---
+
+##### 4.13.14.1 Workshop 05A Physical Key Event Verification
+
+ดำเนินการทดลองรับเหตุการณ์จากปุ่มกดจริง
+บนบอร์ด Waveshare WS28P
+
+ใช้ Source Code ต้นฉบับผู้สอน
+ex16-key-hello
+จาก hardware-interface-workshop
+Commit cfd2302
+
+###### Development Environment
+
+| Parameter | Configuration |
+|---|---|
+| Application | React demos |
+| Original example | ex16-key-hello |
+| Board | WS28P |
+| Firmware | robotos-fw/0.3.3 |
+| Transport | USB Serial |
+| Physical input | Board buttons |
+| Firmware flashing | Not performed |
+
+###### Actual Hardware Test Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W04-05A-T01 | Application opened | PASS |
+| W04-05A-T02 | USB connection | PASS |
+| W04-05A-T03 | DOWN event | PASS |
+| W04-05A-T04 | UP event | PASS |
+| W04-05A-T05 | SHORT event | PASS |
+| W04-05A-T06 | LONG event | PASS |
+| W04-05A-T07 | DOUBLE event | PASS |
+| W04-05A-T08 | Hold time display | PASS |
+| W04-05A-T09 | History limit | PASS |
+| W04-05A-T10 | Clear history | PASS |
+| W04-05A-T11 | Receive after Clear | PASS |
+| W04-05A-T12 | Disconnect | PASS |
+
+###### Actual Button Event Record
+
+| Event | Reception | Hold Time | Timestamp |
+|---|---|---|---|
+| DOWN | Confirmed | Not recorded | Not recorded |
+| UP | Confirmed | Not recorded | Not recorded |
+| SHORT | Confirmed | Not recorded | Not recorded |
+| LONG | Confirmed | Not recorded | Not recorded |
+| DOUBLE | Confirmed | Not recorded | Not recorded |
+
+ผู้ทดลองยืนยันว่า Application
+สามารถรับและแสดงเหตุการณ์จากปุ่มกดจริง
+ได้ครบตามรายการที่กำหนด
+
+ไม่ได้บันทึกค่า Hold Time
+และ Timestamp รายเหตุการณ์ไว้
+
+###### Event Processing Architecture
+
+```mermaid
+flowchart TD
+    A["Physical button"]
+    A --> B["WS28P Firmware"]
+    B --> C["KeyEvent 0x2C"]
+    C --> D["USB Serial"]
+    D --> E["Protobuf decoder"]
+    E --> F["Last event"]
+    E --> G["Event history"]
+    F --> H["React UI"]
+    G --> H
+```
+
+###### Event History Verification
+
+| Verification | Result |
+|---|---|
+| Event history display | PASS |
+| Maximum 12 events | PASS |
+| Clear history | PASS |
+| Connection retained after Clear | PASS |
+| Receive new event after Clear | PASS |
+
+ผลการทดลองแสดงให้เห็นว่า
+การจัดการ Event History
+เป็นการจัดการ State ฝั่ง Application
+
+ไม่จำเป็นต้องปิดการเชื่อมต่อ
+กับฮาร์ดแวร์เมื่อต้องการล้างประวัติ
+
+###### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total tests | 12 |
+| Passed | 12 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported pass rate | 100% |
+
+**Workshop 05A: PASS (12/12)**
+
+**Physical KeyEvent Reception: CONFIRMED**
+
+**Detailed Event Log: NOT RECORDED**
+
+---
+
+##### 4.13.14.2 Workshop 05B Physical Event-to-Action Verification
+
+ดำเนินการทดลองนำเหตุการณ์จากปุ่มกด
+ไปใช้เป็นเงื่อนไขควบคุม Speaker
+
+ใช้ Source Code ต้นฉบับ
+ex17-key-action
+
+###### Event-to-Action Architecture
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant B as WS28P
+    participant A as React Application
+
+    U->>B: Short button press
+    B-->>A: KeyEvent 0x2C
+    A->>A: Decode and filter SHORT
+    A->>B: SfxCmd BEEP 0x84
+    B-->>A: CmdAck 0x27
+    B-->>U: Physical sound
+```
+
+แผนภาพแสดงการทำงานตาม Source Code
+ไม่ใช่ Packet Capture จากการทดลองจริง
+
+###### Actual Hardware Test Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W04-05B-T01 | Application opened | PASS |
+| W04-05B-T02 | USB connection | PASS |
+| W04-05B-T03 | SHORT reception | PASS |
+| W04-05B-T04 | Action hint | PASS |
+| W04-05B-T05 | Physical Beep | PASS |
+| W04-05B-T06 | LONG filter | PASS |
+| W04-05B-T07 | DOUBLE filter | PASS |
+| W04-05B-T08 | LED capability gate | PASS |
+| W04-05B-T09 | History limit | PASS |
+| W04-05B-T10 | Clear | PASS |
+| W04-05B-T11 | Disconnect | PASS |
+| W04-05B-T12 | Browser console | PASS |
+
+###### Event-to-Action Results
+
+| Event | Expected Application Behavior | Reported Result |
+|---|---|---|
+| SHORT | Trigger Beep action | PASS |
+| LONG | Record event without triggering action | PASS |
+| DOUBLE | Record event without triggering action | PASS |
+
+การตรวจสอบ LONG และ DOUBLE
+พิจารณาจากประเภท Event ที่ได้รับ
+ไม่ใช่ท่าทางการกดเพียงอย่างเดียว
+
+###### Capability-aware Control
+
+| Feature | WS28P Behavior |
+|---|---|
+| CAP.BTN | Supported |
+| CAP.LED | Not advertised |
+| SHORT event action | Speaker Beep |
+| RGB LED action | Excluded |
+| History capacity | 8 events |
+
+Application เลือกการควบคุมอุปกรณ์
+ตาม Capability ของ Board Target
+
+สำหรับ WS28P
+ใช้ Speaker เป็น Actuator หลัก
+
+###### Command Evidence
+
+| Evidence | Status |
+|---|---|
+| SHORT reception | Experimenter confirmed |
+| Action hint | Experimenter confirmed |
+| Physical sound | Experimenter confirmed |
+| Event filtering | Experimenter confirmed |
+| Exact action hint log | Not recorded |
+| Individual command return code | Not recorded |
+| Command latency | Not measured |
+
+แม้ Source Code จะใช้ writeAcked
+ในการส่งคำสั่งควบคุม Speaker
+
+แต่ Action Hint ไม่สามารถใช้แทน
+ค่า Return Code ที่ตรวจสอบโดยตรงได้
+
+ผลการทดลองจึงยืนยัน
+Functional Event-to-Action Behavior
+
+ไม่ได้ยืนยันค่า rc=0
+ของทุกคำสั่งแยกเป็นรายเหตุการณ์
+
+###### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total tests | 12 |
+| Passed | 12 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported pass rate | 100% |
+
+**Workshop 05B: PASS (12/12)**
+
+**Physical Event-to-Action Control: CONFIRMED**
+
+**Individual ACK Logs: NOT RECORDED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+
+##### 4.13.14.2 Workshop 05B Physical Event-to-Action Verification
+
+ใช้กิจกรรม ex17-key-action
+เพื่อทดลองการส่งคำสั่งควบคุม Speaker
+ตามเหตุการณ์จากปุ่มกด
+
+###### Event-to-Action Architecture
+
+```mermaid
+flowchart TD
+    A["Physical button"]
+    A --> B["KeyEvent 0x2C"]
+    B --> C["Decode and update history"]
+    C --> D{"SHORT?"}
+    D -->|No| E["Record only"]
+    D -->|Yes| F["SfxCmd BEEP 0x84"]
+    F --> G["WS28P Speaker"]
+    F --> H["ACK pipeline"]
+```
+
+สำหรับ WS28P
+ไม่มีการเรียก RGB LED Action
+ตาม Board Target Configuration
+
+###### Experimental Procedure
+
+1. Disconnect จาก ex16
+2. เลือก Ex17KeyAction ใน App.tsx
+3. เชื่อมต่อ USB Serial
+4. ทดลอง SHORT Event
+5. ตรวจสอบ Action Hint
+6. สังเกตเสียง Beep จาก Speaker
+7. ทดลอง LONG และ DOUBLE
+8. วิเคราะห์ Event Filter
+9. ตรวจสอบ History Limit
+10. ทดลอง Clear
+11. Disconnect
+12. ตรวจสอบ Browser Console
+
+###### Actual Hardware Test Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W04-05B-T01 | Application opened | Pending |
+| W04-05B-T02 | USB connection | Pending |
+| W04-05B-T03 | SHORT reception | Pending |
+| W04-05B-T04 | Action hint | Pending |
+| W04-05B-T05 | Physical Beep | Pending |
+| W04-05B-T06 | LONG filter | Pending |
+| W04-05B-T07 | DOUBLE filter | Pending |
+| W04-05B-T08 | LED capability gate | Pending |
+| W04-05B-T09 | History limit | Pending |
+| W04-05B-T10 | Clear | Pending |
+| W04-05B-T11 | Disconnect | Pending |
+| W04-05B-T12 | Browser console | Pending |
+
+###### Actual Action Record
+
+| Input Event | Action Hint | Physical Output |
+|---|---|---|
+| SHORT | Pending | Pending |
+| LONG | Pending | Pending |
+| DOUBLE | Pending | Pending |
+
+###### Evidence Limitation
+
+Action Hint ไม่ใช่ Return Code
+ที่แสดงจาก Firmware โดยตรง
+
+Source Code ใช้ writeAcked
+แต่ไม่ได้ตรวจ rc เท่ากับ 0
+ก่อนแสดง Action Hint
+
+ผลการทดลองจึงต้องแยก
+Event Reception, Action Hint,
+Command ACK และ Physical Output
+
+Workshop 05 hardware verification: Pending.
+
+Firmware flashing: Not performed.
+
+---
+#### 4.13.15 Discussion
+
+ผลการทดลอง Workshop 05
+แสดงการทำงานของระบบ Event-driven Control
+
+Firmware ตรวจจับเหตุการณ์จากปุ่มกด
+และส่งข้อมูลมายัง Web Application
+
+Application สามารถถอดรหัสข้อมูล
+จัดเก็บประวัติ และแสดงผลตามเหตุการณ์
+
+นอกจากนี้ยังสามารถใช้ Event
+เป็นเงื่อนไขในการส่งคำสั่ง
+กลับไปควบคุมอุปกรณ์จริงได้
+
+##### Telemetry and Input Event Comparison
+
+| Parameter | Telemetry | Input Events |
+|---|---|---|
+| Example | IMU and Battery | Physical buttons |
+| Data source | Sensor measurement | User interaction |
+| Transmission | Periodic | Event-driven |
+| Application behavior | Update displayed state | Evaluate event |
+| Device control | Optional | Event-triggered |
+
+##### Workshop Comparison
+
+| Feature | ex16 Key Hello | ex17 Key Action |
+|---|---|---|
+| Physical event reception | PASS | PASS |
+| Event history | PASS | PASS |
+| History capacity | 12 | 8 |
+| Event-to-Action | Not included | PASS |
+| Physical Speaker Control | Not mapped | PASS |
+
+การทดลองแสดงความแตกต่างระหว่าง
+Application ที่ทำหน้าที่รับข้อมูล
+
+กับ Application ที่นำข้อมูลไปใช้
+ตัดสินใจควบคุมอุปกรณ์
+
+#### 4.13.16 Application to Digital Twin
+
+```mermaid
+flowchart LR
+    A["Physical input"]
+    A --> B["Firmware event"]
+    B --> C["Digital event state"]
+    C --> D["Control decision"]
+    D --> E["Device command"]
+    E --> F["Physical actuator"]
+    E --> G["Command response"]
+```
+
+แนวคิด Event-driven Control
+สามารถนำไปประยุกต์ใช้กับระบบ Digital Twin
+
+ตัวอย่างเช่น
+
+- ปุ่ม Start และ Stop ของเครื่องจักร
+- Limit Switch ของระบบสายพาน
+- Sensor Trigger ของระบบคัดแยกชิ้นงาน
+- การสั่งงาน Actuator ตามเหตุการณ์
+- การแจ้งเตือนเมื่อระบบเกิดความผิดปกติ
+
+การทดลองครั้งนี้ยืนยันการสื่อสาร
+และการควบคุมแบบสองทิศทาง
+
+ภายในขอบเขต Button Events
+และ Speaker Control
+
+#### 4.13.17 Limitations
+
+| Verification | Status |
+|---|---|
+| Physical button events | Confirmed |
+| Event filtering | Confirmed |
+| Event history | Confirmed |
+| Physical speaker response | Confirmed |
+| Exact hold time values | Not recorded |
+| Event timestamp sequence | Not recorded |
+| Firmware debounce threshold | Not measured |
+| Individual command ACK | Not recorded |
+| End-to-end event latency | Not measured |
+| Independent offline UI checklist | Not reported |
+| Synthetic decoder test | Not reported |
+| Firmware flashing | Not performed |
+
+ผลการทดสอบ Hardware
+ไม่ถูกนำไปนับแทน Offline Test
+หรือ Synthetic Decoder Test
+ที่ไม่ได้รับการยืนยันแยกต่างหาก
+
+#### 4.13.18 Laboratory Conclusion
+
+Workshop 05 ศึกษาการรับเหตุการณ์
+จากปุ่มกดจริงบนบอร์ด WS28P
+
+และการนำเหตุการณ์ไปใช้ควบคุม Speaker
+
+##### Overall Test Results
+
+| Activity | Total Tests | Passed | Result |
+|---|---:|---:|---|
+| Workshop 05A Key Hello | 12 | 12 | PASS |
+| Workshop 05B Key Action | 12 | 12 | PASS |
+| Total hardware tests | 24 | 24 | PASS |
+
+```mermaid
+xychart-beta
+    title "Workshop 05 Hardware Verification"
+    x-axis ["Key Hello", "Key Action"]
+    y-axis "Passed tests" 0 --> 12
+    bar [12, 12]
+```
+
+ผู้ทดลองยืนยันผลผ่านครบทั้ง 24 รายการ
+
+Application สามารถรับเหตุการณ์
+จัดการ Event History
+และควบคุม Speaker ตาม Event ได้
+
+เป็นพื้นฐานสำหรับการพัฒนา
+Event-driven Automation
+และ Board-aware Application
+
+**Workshop 05A: PASS (12/12)**
+
+**Workshop 05B: PASS (12/12)**
+
+**Workshop 05 Hardware: PASS (24/24)**
+
+**Offline and Synthetic Decoder Tests: NOT REPORTED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+**Next Workshop: Motion Level and Shake Detection**
+
+---
+### 4.14 Workshop 06: Motion Level and Shake Detection
+
+#### 4.14.1 Introduction
+
+Workshop 06 ศึกษาการประมวลผล
+ข้อมูลจากเซนเซอร์จริง
+
+เนื่องจากบอร์ด WS28P
+ไม่ได้รายงาน CAP.MIC
+
+จึงเลือก IMU Motion Level
+เป็นกิจกรรมทดแทน Microphone Level Meter
+
+ใช้ Source Code ต้นฉบับ
+ex21-imu-shake
+
+เป็นการต่อยอดจากการรับ IMU Telemetry
+และการควบคุม Speaker
+ใน Workshop ก่อนหน้า
+
+#### 4.14.2 Learning Objectives
+
+- เข้าใจ Acceleration Magnitude
+- เข้าใจ Threshold Detection
+- เข้าใจ Hysteresis และ Rearm
+- สามารถปรับ Threshold
+- สามารถตรวจจับ Shake Event
+- เข้าใจ Sensor-to-Actuator Control
+- เข้าใจ Busy State และ Command ACK
+- สามารถประยุกต์ใช้กับระบบอัตโนมัติ
+
+#### 4.14.3 Original Source Code
+
+Repository: hardware-interface-workshop
+
+Commit: cfd2302
+
+Original example:
+
+[ex21 IMU Shake](https://github.com/drsanti/hardware-interface-workshop/tree/cfd2302/demos/src/pages/ex21-imu-shake)
+
+| File | Responsibility |
+|---|---|
+| index.tsx | Page composition |
+| useShakeSfx.ts | Shake detection and sound action |
+| ImuCard.tsx | Motion UI and threshold controls |
+| imu.ts | IMU decoding and magnitude |
+| useAckedWrite.ts | Command acknowledgement |
+
+กิจกรรมนี้เป็นการเลือก Workshop เพิ่มเติม
+ให้เหมาะสมกับ Capability ของ WS28P
+
+#### 4.14.4 Development Environment
+
+| Parameter | Configuration |
+|---|---|
+| Application | React demos |
+| Board target | ws28p |
+| Firmware | robotos-fw/0.3.3 |
+| Transport | USB Serial |
+| Input | IMU |
+| Output | Speaker |
+| Firmware flashing | Not performed |
+
+#### 4.14.5 Acceleration Magnitude
+
+ขนาดเวกเตอร์ความเร่งคำนวณจาก
+
+$$
+|a|=\sqrt{a_x^2+a_y^2+a_z^2}
+$$
+
+เมื่อบอร์ดหยุดนิ่ง
+Magnitude มักมีค่าใกล้เคียง
+ความเร่งโน้มถ่วงของโลก
+
+การเคลื่อนไหวอย่างรวดเร็ว
+สามารถทำให้ Magnitude เปลี่ยนแปลงได้
+
+Application ใช้ค่า Magnitude
+เป็นข้อมูลสำหรับ Shake Detection
+
+#### 4.14.6 Threshold and Hysteresis
+
+| Parameter | Source Configuration |
+|---|---:|
+| Minimum threshold | 12 m/s² |
+| Maximum threshold | 40 m/s² |
+| Default threshold | 18 m/s² |
+| Rearm ratio | 0.7 |
+
+เงื่อนไขตรวจจับ Shake
+
+$$
+|a|\geq T
+$$
+
+โดยระบบต้องพร้อมตรวจจับ
+และไม่มีคำสั่งที่กำลังรอผล
+
+เงื่อนไขกลับเข้าสู่สถานะ Armed
+
+$$
+|a|<0.7T
+$$
+
+เมื่อกำหนด Threshold เท่ากับ 18 m/s²
+
+$$
+T_{rearm}=0.7\times18=12.6
+$$
+
+Hysteresis ช่วยลดการตรวจจับซ้ำ
+ขณะค่า Magnitude ยังคงอยู่ระดับสูง
+
+#### 4.14.7 System Architecture
+
+```mermaid
+flowchart LR
+    A["Physical IMU"]
+    A --> B["Imu 0x20"]
+    B --> C["Magnitude calculation"]
+    C --> D["Threshold detector"]
+    D --> E["Shake counter"]
+    D --> F["SfxCmd 0x84"]
+    F --> G["Physical Speaker"]
+    F --> H["CmdAck 0x27"]
+```
+
+การตัดสินใจตรวจจับ Shake
+เกิดขึ้นใน Web Application
+
+ไม่ได้ใช้ Hardware Shake Interrupt
+โดยตรงจาก Firmware
+
+#### 4.14.8 Shake Detection Algorithm
+
+```mermaid
+flowchart TD
+    A["IMU sample"]
+    A --> B["Calculate magnitude"]
+    B --> C{"Below rearm threshold?"}
+
+    C -->|Yes| D["Armed"]
+    C -->|No| E{"Trigger conditions satisfied?"}
+
+    E -->|No| F["Ignore sample for action"]
+    E -->|Yes| G["Increment shake count"]
+    G --> H["Send Beep"]
+    H --> I["Wait for command completion"]
+```
+
+Application ใช้ Busy State
+เพื่อป้องกันคำสั่งเสียงซ้อนกัน
+
+ตัวนับ Shake เพิ่มขึ้น
+เมื่อระบบตรวจจับเหตุการณ์
+
+ไม่ได้ใช้เป็นหลักฐาน
+ว่า Speaker ทำงานสำเร็จโดยลำพัง
+
+#### 4.14.9 Communication Messages
+
+| Message | ID | Direction |
+|---|---|---|
+| Imu | 0x20 | Board to Host |
+| SfxCmd | 0x84 | Host to Board |
+| CmdAck | 0x27 | Board to Host |
+
+Sound preset: BEEP
+
+Requested volume: 10
+
+#### 4.14.10 Experimental Procedure
+
+1. เลือก Ex21ImuShake ใน App.tsx
+2. ตรวจสอบ Board Target เป็น ws28p
+3. เชื่อมต่อ USB Serial
+4. ตรวจสอบข้อมูล Acceleration
+5. กำหนด Threshold เท่ากับ 18
+6. ทดลองวางบอร์ดนิ่ง
+7. ทดลองเอียงบอร์ดช้า ๆ
+8. ทดลองขยับบอร์ดเพื่อสร้าง Shake
+9. ตรวจสอบ Shake Counter
+10. สังเกตเสียง Beep
+11. ทดลอง Threshold หลายระดับ
+12. ทดลอง Reset
+13. ตรวจสอบการรับเหตุการณ์ใหม่
+14. Disconnect และ Reconnect
+
+#### 4.14.11 Actual Hardware Test Results
+
+ดำเนินการทดลอง Motion Level and Shake Detection
+ด้วย Source Code ต้นฉบับ ex21-imu-shake
+จาก hardware-interface-workshop
+Commit cfd2302
+
+ใช้บอร์ด WS28P
+Firmware robotos-fw/0.3.3
+ผ่าน USB Serial
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W04-06-T01 | Application opened | PASS |
+| W04-06-T02 | USB connection | PASS |
+| W04-06-T03 | IMU reception | PASS |
+| W04-06-T04 | Magnitude display | PASS |
+| W04-06-T05 | Stationary behavior | PASS |
+| W04-06-T06 | Gentle tilt behavior | PASS |
+| W04-06-T07 | Shake detection | PASS |
+| W04-06-T08 | Shake counter | PASS |
+| W04-06-T09 | Physical Beep | PASS |
+| W04-06-T10 | Threshold adjustment | PASS |
+| W04-06-T11 | Reset counter | PASS |
+| W04-06-T12 | Detection after reset | PASS |
+| W04-06-T13 | Disconnect and reconnect | PASS |
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total tests | 13 |
+| Passed | 13 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported pass rate | 100% |
+
+ผลการทดลองได้รับการยืนยัน
+จากผู้ทดลองครบทั้ง 13 รายการ
+
+#### 4.14.12 Actual Motion Record
+
+##### Actual IMU Measurement
+
+| Parameter | Actual Result |
+|---|---|
+| Application | ex21-imu-shake |
+| Development URL | localhost:5173 |
+| Transport | USB Serial |
+| Connection | Connected |
+| Acceleration X | 0.73 m/s² |
+| Acceleration Y | 0.69 m/s² |
+| Acceleration Z | -9.67 m/s² |
+| Displayed magnitude | 9.72 m/s² |
+| Shake threshold | 18 m/s² |
+| Shake count | 0 |
+
+ข้อมูลดังกล่าวบันทึกจากหน้าจอ
+Application ขณะทดลองจริง
+
+##### Magnitude Calculation
+
+$$
+|a|=\sqrt{a_x^2+a_y^2+a_z^2}
+$$
+
+$$
+|a|=\sqrt{0.73^2+0.69^2+(-9.67)^2}
+$$
+
+$$
+|a|=\sqrt{94.5179}
+$$
+
+$$
+|a|\approx9.722\ m/s^2
+$$
+
+ผลคำนวณสอดคล้องกับค่า
+9.72 m/s² ที่ Application แสดง
+
+```mermaid
+xychart-beta
+    title "Actual Three-axis Acceleration"
+    x-axis ["X", "Y", "Z"]
+    y-axis "Acceleration (m/s2)" -10 --> 10
+    bar [0.73, 0.69, -9.67]
+```
+
+##### Threshold Verification
+
+กำหนด Threshold เท่ากับ 18 m/s²
+
+$$
+T_{rearm}=0.7\times18=12.6
+$$
+
+จากค่าที่บันทึกได้จริง
+
+$$
+9.72<12.6<18
+$$
+
+Magnitude มีค่าต่ำกว่า
+Trigger Threshold และ Rearm Threshold
+
+จึงสอดคล้องกับค่า Shake Count
+เท่ากับ 0 ณ เวลาที่บันทึกหน้าจอ
+
+```mermaid
+xychart-beta
+    title "Magnitude and Shake Thresholds"
+    x-axis ["Actual", "Rearm", "Trigger"]
+    y-axis "Acceleration (m/s2)" 0 --> 20
+    bar [9.72, 12.6, 18]
+```
+
+##### Physical Behavior Verification
+
+| Condition | Reported Result | Numerical Record |
+|---|---|---|
+| Stationary behavior | PASS | One low-magnitude sample available |
+| Gentle tilt | PASS | Not recorded |
+| Shake detection | PASS | Peak acceleration not recorded |
+| Shake counter | PASS | Per-trial count not recorded |
+| Physical Beep | PASS | Audio measurement not performed |
+| Threshold adjustment | PASS | Per-threshold results not recorded |
+| Counter reset | PASS | Not recorded |
+| Detection after reset | PASS | Not recorded |
+| Reconnection | PASS | Not recorded |
+
+ผลพฤติกรรมได้รับการยืนยัน
+จากผู้ทดลอง
+
+ไม่ได้บันทึกค่าตัวเลขแยกตามรอบ
+ของการเขย่าและการปรับ Threshold
+
+#### 4.14.13 Discussion
+
+ผลการทดลองแสดงให้เห็นว่า
+Application สามารถรับข้อมูล IMU
+และประมวลผลเป็นเหตุการณ์ได้
+
+ระบบใช้ Acceleration Magnitude
+เปรียบเทียบกับ Threshold
+
+เมื่อเข้าเงื่อนไขตรวจจับ Shake
+Application จะเพิ่มตัวนับ
+และส่งคำสั่งเล่นเสียงกลับไปยังบอร์ด
+
+##### Monitoring and Control Comparison
+
+| Feature | ex20 IMU Hello | ex21 IMU Shake |
+|---|---|---|
+| IMU monitoring | Supported | Supported |
+| Three-axis acceleration | Supported | Supported |
+| Magnitude calculation | Supported | Supported |
+| Threshold detection | Not included | Supported |
+| Shake counter | Not included | Supported |
+| Sensor-triggered sound | Not included | Supported |
+
+การใช้ Hysteresis
+ช่วยลดการตรวจจับซ้ำ
+ระหว่างที่ข้อมูลยังมีค่าระดับสูง
+
+อย่างไรก็ตาม Shake Count
+เป็นหลักฐานของการตรวจจับเหตุการณ์
+
+ไม่ใช่หลักฐานโดยตรง
+ว่าคำสั่งเสียงได้รับ rc=0
+
+จึงใช้การสังเกตเสียงจริง
+ประกอบการยืนยันผลการทำงาน
+
+#### 4.14.14 Application to Automation and Digital Twin
+
+```mermaid
+flowchart LR
+    A["Physical IMU"]
+    A --> B["Digital measurement"]
+    B --> C["Magnitude calculation"]
+    C --> D["Threshold and hysteresis"]
+    D --> E["Shake event"]
+    E --> F["Device command"]
+    F --> G["Physical Speaker"]
+    E --> H["Event counter"]
+```
+
+การทดลองเป็นตัวอย่าง
+Sensor-to-Actuator Control
+
+สามารถนำหลักการไปต่อยอด
+กับระบบแจ้งเตือนการเคลื่อนไหว
+และการประมวลผลข้อมูลเซนเซอร์
+ในระบบ Digital Twin
+
+การประยุกต์ใช้กับเครื่องจักรจริง
+ยังต้องกำหนด Threshold
+ตามลักษณะของอุปกรณ์
+
+และตรวจสอบความแม่นยำ
+ของการตรวจจับเพิ่มเติม
+
+#### 4.14.15 Limitations
+
+| Verification | Status |
+|---|---|
+| IMU numerical sample | Available |
+| Physical shake detection | Confirmed |
+| Physical Beep response | Confirmed |
+| Peak acceleration | Not recorded |
+| Shake count per trial | Not recorded |
+| Actual sampling rate | Not measured |
+| Sensor calibration | Not performed |
+| Detection accuracy | Not measured |
+| False positive rate | Not measured |
+| Command ACK per event | Not recorded |
+| End-to-end latency | Not measured |
+| Microphone VU meter | Not tested |
+| Firmware flashing | Not performed |
+
+กิจกรรม Motion Level เป็นกิจกรรมทดแทน
+Microphone Level Meter
+
+เนื่องจาก WS28P ไม่รายงาน CAP.MIC
+
+จึงไม่ได้ประเมินการแสดงระดับเสียง
+แบบ Logarithmic VU Meter ตามกิจกรรมเดิม
+
+#### 4.14.16 Laboratory Conclusion
+
+Workshop 06 ศึกษาการนำข้อมูล IMU
+จากฮาร์ดแวร์จริงมาประมวลผล
+ด้วย Threshold Detection
+
+Application สามารถตรวจจับ Shake
+เพิ่มตัวนับ และควบคุม Speaker ได้
+
+ผู้ทดลองยืนยันผลผ่านครบ
+ทั้ง 13 รายการ
+
+```mermaid
+xychart-beta
+    title "Workshop 06 Verification"
+    x-axis ["PASS", "FAIL", "Pending"]
+    y-axis "Number of tests" 0 --> 13
+    bar [13, 0, 0]
+```
+
+**Workshop 06: PASS (13/13)**
+
+**IMU Reception: CONFIRMED**
+
+**Shake Detection: CONFIRMED**
+
+**Physical Speaker Response: CONFIRMED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+**Next Workshop: Board-aware Dashboard**
+
+---
+### 4.15 Workshop 07: Board-aware Dashboard Capstone
+
+#### 4.15.1 Introduction
+
+Workshop 07 เป็นกิจกรรมประยุกต์
+ความรู้จาก Workshop ก่อนหน้า
+
+โดยมุ่งเน้นการออกแบบ Application
+ให้รองรับความแตกต่างของฮาร์ดแวร์
+
+และสามารถเลือกแสดงส่วนควบคุม
+ตาม Capability ของบอร์ด
+
+#### 4.15.2 Learning Objectives
+
+- เข้าใจ Capability Bitmask
+- สามารถใช้ Bitwise AND ตรวจสอบ Feature
+- เข้าใจ Static และ Runtime Capability
+- สามารถกำหนด Event-to-Action Mapping
+- เข้าใจ Board-aware User Interface
+- สามารถออกแบบ Single-session Dashboard
+- ประยุกต์ใช้ความรู้จาก Workshop 01-06
+
+#### 4.15.3 Workshop Selection
+
+| Activity | Original Source | Purpose |
+|---|---|---|
+| 07A | ex25-caps-gate | Capability verification |
+| 07B | ex24-button-appliance | Gesture-driven appliance |
+| 07C | Derived application | Integrated WS28P dashboard |
+
+เลือก ex25 และ ex24
+จาก Source Code ต้นฉบับผู้สอน
+
+ส่วน ex34-sense-appliance
+ต้องใช้ Microphone PCM บน ES3C28P
+
+จึงไม่เหมาะกับการทดลองครบทุกส่วน
+บน WS28P ที่ไม่มี CAP.MIC
+
+กิจกรรม 07C เป็นแผนพัฒนาต่อยอด
+ไม่ใช่ Example ต้นฉบับของผู้สอน
+
+#### 4.15.4 Development Environment
+
+| Parameter | Configuration |
+|---|---|
+| Repository | hardware-interface-workshop |
+| Reference commit | cfd2302 |
+| Application | React demos |
+| Development tool | Vite+ |
+| Board | WS28P |
+| Firmware | robotos-fw/0.3.3 |
+| Transport | USB Serial |
+| Firmware flashing | Not performed |
+
+#### 4.15.5 Board Capability Matrix
+
+| Capability | Bit | ES3C28P | WS28P |
+|---|---|---|---|
+| LED | 0x01 | Yes | No |
+| MIC | 0x02 | Yes | No |
+| IMU | 0x04 | No | Yes |
+| RTC | 0x08 | No | Yes |
+| BATT | 0x10 | Yes | Yes |
+| BTN | 0x20 | Yes | Yes |
+| Mask | - | 0x33 | 0x3C |
+
+WS28P Capability Mask
+
+$$
+CAPS=0x04+0x08+0x10+0x20
+$$
+
+$$
+CAPS=0x3C
+$$
+
+ใช้ Bitwise AND
+เพื่อตรวจสอบ Feature แต่ละรายการ
+
+```typescript
+(capabilityMask & capabilityBit) !== 0
+```
+
+#### 4.15.6 Static and Runtime Capability
+
+| Approach | Data Source |
+|---|---|
+| Static capability | WORKSHOP_BOARD_ID |
+| Runtime capability | BoardInfo.caps |
+
+ex25 ใช้ Static Capability
+จาก Board Target Configuration
+
+Dashboard ที่พัฒนาต่อยอด
+ควรตรวจสอบ Runtime Capability
+จากข้อมูลที่ได้รับจากบอร์ดจริง
+
+#### 4.15.7 Workshop 07A: Capability Gate
+
+ดำเนินการทดลอง ex25-caps-gate
+จาก hardware-interface-workshop
+Commit cfd2302
+
+ศึกษาการตรวจสอบ Capability
+ของบอร์ด WS28P และ ES3C28P
+
+##### Actual Test Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W04-07A-T01 | Application opened | PASS |
+| W04-07A-T02 | WS28P target | PASS |
+| W04-07A-T03 | IMU supported | PASS |
+| W04-07A-T04 | RTC supported | PASS |
+| W04-07A-T05 | Battery and Buttons supported | PASS |
+| W04-07A-T06 | LED and MIC unavailable | PASS |
+| W04-07A-T07 | Alternative target display | PASS |
+| W04-07A-T08 | Restore WS28P target | PASS |
+
+##### Capability Verification
+
+| Capability | WS28P | ES3C28P |
+|---|---|---|
+| RGB LED | No | Yes |
+| Microphone | No | Yes |
+| IMU | Yes | No |
+| RTC | Yes | No |
+| Battery | Yes | Yes |
+| Buttons | Yes | Yes |
+| Capability mask | 0x3C | 0x33 |
+
+ผลการทดลองได้รับการยืนยัน
+จากผู้ทดลองครบทั้ง 8 รายการ
+
+ex25 ใช้ Static Capability
+จาก Board Target Configuration
+
+ไม่ใช่การอ่าน Capability ใหม่
+จากบอร์ดจริงขณะทำงาน
+
+หลังจบการทดลองได้เปลี่ยน
+Board Target กลับเป็น ws28p
+
+**Workshop 07A: REPORTED PASS (8/8)**
+
+#### 4.15.8 Workshop 07B: Button Appliance
+
+ดำเนินการทดลอง ex24-button-appliance
+จาก Source Code ต้นฉบับผู้สอน
+
+ใช้บอร์ด WS28P
+Firmware robotos-fw/0.3.3
+ผ่าน USB Serial
+
+##### Actual Test Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W04-07B-T01 | Application opened | PASS |
+| W04-07B-T02 | Physical connection | PASS |
+| W04-07B-T03 | SHORT to Beep | PASS |
+| W04-07B-T04 | DOUBLE to Chime | PASS |
+| W04-07B-T05 | LONG and Stop hint | PASS |
+| W04-07B-T06 | LED capability gate | PASS |
+| W04-07B-T07 | History capacity | PASS |
+| W04-07B-T08 | Clear | PASS |
+| W04-07B-T09 | Action after Clear | PASS |
+| W04-07B-T10 | Disconnect | PASS |
+
+##### Gesture-to-Action Architecture
+
+```mermaid
+flowchart TD
+    A["Physical button"] --> B["KeyEvent"]
+    B --> C["Event router"]
+    C --> D["SHORT"]
+    C --> E["DOUBLE"]
+    C --> F["LONG"]
+    D --> G["Beep"]
+    E --> H["Chime"]
+    F --> I["Stop"]
+    G --> J["Speaker"]
+    H --> J
+    I --> J
+```
+
+##### Reported Behavior
+
+| Event | Expected Action | Result |
+|---|---|---|
+| SHORT | Beep | PASS |
+| DOUBLE | Chime | PASS |
+| LONG | Stop action hint | PASS |
+| RGB LED | Excluded for WS28P | PASS |
+
+ผู้ทดลองยืนยันการทำงาน
+ครบทั้ง 10 รายการ
+
+ไม่ได้บันทึก Event Log
+และ Return Code รายคำสั่ง
+
+จึงไม่ใช้ Action Hint
+เป็นหลักฐานยืนยัน rc=0
+หรือการหยุดเสียงที่กำลังเล่นจริง
+
+##### Combined Verification
+
+| Activity | Total Tests | Passed |
+|---|---:|---:|
+| 07A Capability Gate | 8 | 8 |
+| 07B Button Appliance | 10 | 10 |
+| Total | 18 | 18 |
+
+**Workshop 07A: REPORTED PASS (8/8)**
+
+**Workshop 07B: REPORTED PASS (10/10)**
+
+**Original Examples: PASS (18/18)**
+
+**Detailed logs: NOT RECORDED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+**Next Activity: Integrated Dashboard Development**
+
+
+#### 4.15.9 Workshop 07C: Integrated Dashboard Design
+
+Proposed application:
+
+WS28P Smart Hardware Dashboard
+
+| Module | Responsibility |
+|---|---|
+| Board Identity | Hardware model and firmware |
+| Capability Manager | Runtime feature detection |
+| Battery Monitor | Voltage and percentage |
+| Motion Monitor | Three-axis IMU and magnitude |
+| Shake Detector | Threshold and event detection |
+| RTC Monitor | Clock readback and synchronization |
+| Button Monitor | KeyEvent and history |
+| Speaker Control | Beep, Chime and Stop |
+| Connection Manager | Single shared device session |
+
+##### Proposed Architecture
+
+```mermaid
+flowchart TD
+    A["Physical WS28P"]
+    <--> B["Single USB Session"]
+    B <--> C["Original Protocol Codecs"]
+
+    C --> D["BoardInfo and Capabilities"]
+    C --> E["Telemetry and Events"]
+
+    D --> F["Capability Manager"]
+    E --> G["Application State"]
+
+    F --> H["Board-aware UI"]
+    G --> H
+
+    H --> I["Control Commands"]
+    I --> C
+```
+
+Dashboard จะใช้ Session เดียว
+ในการรับข้อมูลและส่งคำสั่ง
+
+ลดปัญหาการเปิด Serial Port
+ซ้ำจากหลาย Component
+
+#### 4.15.10 Current Capstone Status
+
+| Activity | Status |
+|---|---|
+| 07A Capability Gate | Pending experiment |
+| 07B Button Appliance | Pending experiment |
+| 07C Dashboard design | Proposed |
+| 07C Implementation | Not started |
+| Runtime capability gating | Pending |
+| Integrated hardware verification | Pending |
+
+Firmware flashing: Not performed.
+
+---
+##### Windows Software Verification
+
+ดำเนินการเตรียมโปรเจกต์
+WS28P Smart Hardware Dashboard v0.1
+บน Windows PowerShell 5.1
+
+###### Execution Policy Resolution
+
+| Parameter | Actual Result |
+|---|---|
+| Effective Execution Policy | RemoteSigned |
+| Zone.Identifier | Found |
+| Initial script execution | Blocked |
+| Resolution | Unblock-File |
+| Script execution after unblock | PASS |
+| Execution Policy modification | Not performed |
+
+แก้ไขปัญหาโดยปลดบล็อก
+เฉพาะไฟล์ prepare.ps1
+
+ไม่ได้เปลี่ยน Execution Policy
+ของระบบปฏิบัติการ
+
+###### Original Source Preparation
+
+Original instructor commit:
+
+```text
+cfd230299612fdb3a2806a4e8721b7819738f92b
+```
+
+Actual script output:
+
+```text
+Prepared instructor commit: cfd230299612fdb3a2806a4e8721b7819738f92b
+Existing dependencies linked; no install performed.
+```
+
+| Component | Result |
+|---|---|
+| Original SDK | Prepared |
+| Battery codec | Prepared |
+| IMU codec | Prepared |
+| KeyEvent codec | Prepared |
+| TimeSync codec | Prepared |
+| package.json | Prepared |
+| package-lock.json | Prepared |
+| Existing node_modules | Junction linked |
+
+ใช้ Dependency เดิมจาก
+
+`D:\Traning\ND2026\hardware-interface-workshop\web-app\node_modules`
+
+ไม่มีการติดตั้ง Package ซ้ำ
+
+###### Actual Automated Logic Test Results
+
+| Test | Result |
+|---|---|
+| Missing identity denies capabilities | PASS |
+| WS28P mask gates six features | PASS |
+| ES3C28P alternate capability mask | PASS |
+| Threshold equality triggers once when armed | PASS |
+| Continuous high sample cannot retrigger | PASS |
+| Rearm requires strictly below 70 percent | PASS |
+| Invalid sample never triggers | PASS |
+| Command eligibility guard | PASS |
+
+Actual test summary:
+
+```text
+tests 8
+suites 0
+pass 8
+fail 0
+cancelled 0
+skipped 0
+todo 0
+duration_ms 191.7493
+```
+
+###### TypeScript Verification
+
+```powershell
+.\node_modules\.bin\tsc.cmd --noEmit
+$LASTEXITCODE
+```
+
+Actual exit code:
+
+```text
+0
+```
+
+TypeScript Type Checking: PASS.
+
+###### Development Server Verification
+
+| Parameter | Actual Result |
+|---|---|
+| Tool | Vite+ |
+| Version | 1.4.0 |
+| Startup duration | 591 ms |
+| Local URL | http://localhost:5176/ |
+| Browser application | Opened successfully |
+
+Actual server output:
+
+```text
+VITE+ v1.4.0 ready in 591 ms
+
+Local: http://localhost:5176/
+```
+
+**Windows Project Preparation: PASS**
+
+**Automated Logic Tests: PASS (8/8)**
+
+**TypeScript Type Checking: PASS**
+
+**Development Server: PASS**
+
+**Firmware Flashing: NOT PERFORMED**
+#### 4.15.14 Actual Integrated Hardware Test Results
+
+ดำเนินการทดลอง WS28P Smart Hardware Dashboard v0.1
+กับบอร์ด Waveshare WS28P จริง
+
+ใช้ Firmware เดิม robotos-fw/0.3.3
+
+Application พัฒนาด้วย Vanilla TypeScript
+และ Vite+ โดยใช้ SDK และ Protocol Codec
+ต้นฉบับจาก Repository ของผู้สอน
+
+##### Development Environment
+
+| Parameter | Actual Result |
+|---|---|
+| Operating System | Windows |
+| PowerShell | 5.1 |
+| Development Tool | Vite+ 1.4.0 |
+| Development URL | http://localhost:5176/ |
+| Startup duration | 591 ms |
+| Automated logic tests | PASS 8/8 |
+| TypeScript checking | Exit code 0 |
+| Hardware | WS28P |
+| Firmware | robotos-fw/0.3.3 |
+| Transport | USB Serial |
+| Firmware flashing | Not performed |
+
+Original instructor commit:
+
+`cfd230299612fdb3a2806a4e8721b7819738f92b`
+
+##### Actual Board Identity
+
+| Parameter | Actual Result |
+|---|---|
+| Hardware model | ws28p |
+| Firmware version | robotos-fw/0.3.3 |
+| Connection status | open |
+| Ready | true |
+| Transport | serial |
+| Runtime capability | 0x3C |
+
+##### Runtime Capability Detection
+
+| Capability | Bit | Actual Support |
+|---|---|---|
+| RGB LED | 0x01 | No |
+| Microphone | 0x02 | No |
+| IMU | 0x04 | Yes |
+| RTC | 0x08 | Yes |
+| Battery | 0x10 | Yes |
+| Buttons | 0x20 | Yes |
+
+Application ตรวจสอบ Capability
+จาก BoardInfo ที่ได้รับจากบอร์ดจริง
+
+ไม่ใช้ Static Board Target
+แทนข้อมูล Runtime Capability
+
+##### Actual Battery Telemetry
+
+| Parameter | Actual Result |
+|---|---:|
+| Battery percentage | 93% |
+| Battery voltage | 4140 mV |
+| Voltage | 4.140 V |
+| Last received age | 0.9 seconds |
+
+ข้อมูลได้รับจากบอร์ดจริง
+ณ เวลาที่บันทึกหน้าจอ
+
+ไม่ได้สอบเทียบด้วยเครื่องมือวัดภายนอก
+
+##### Actual RTC Data
+
+| Parameter | Actual Result |
+|---|---|
+| Board clock UTC | 2026-12-12T05:24:28.419Z |
+| Thailand time | 2026-12-12 12:24:28.419 |
+| Synced | true |
+| Last BoardInfo age | 1.4 seconds |
+
+ผู้ทดลองยืนยันว่า Dashboard
+สามารถส่ง TimeSync
+และอ่านข้อมูลเวลาที่อัปเดตได้
+
+ไม่ได้บันทึก Timestamp
+และ Return Code ของการทดลอง Sync เพิ่มเติม
+
+##### Actual IMU Telemetry
+
+| Parameter | Actual Result |
+|---|---:|
+| Acceleration X | 0.59 m/s² |
+| Acceleration Y | 0.58 m/s² |
+| Acceleration Z | -9.68 m/s² |
+| Displayed magnitude | 9.71 m/s² |
+| Shake threshold | 18 m/s² |
+| Initial shake count | 0 |
+| Initial detector state | Armed |
+| Initial automatic Beep | Off |
+
+##### Acceleration Magnitude Verification
+
+$$
+|a|=\sqrt{a_x^2+a_y^2+a_z^2}
+$$
+
+แทนค่าจากข้อมูลจริง
+
+$$
+|a|=\sqrt{0.59^2+0.58^2+(-9.68)^2}
+$$
+
+$$
+|a|=\sqrt{94.3869}
+$$
+
+$$
+|a|\approx9.7153\ m/s^2
+$$
+
+ผลคำนวณใกล้เคียงกับ
+ค่า 9.71 m/s² ที่ Application แสดง
+
+ความแตกต่างเล็กน้อยอาจเกิดจาก
+การปัดเศษค่าของแต่ละแกนบนหน้าจอ
+
+```mermaid
+xychart-beta
+    title "Actual IMU Acceleration"
+    x-axis ["X", "Y", "Z"]
+    y-axis "Acceleration (m/s2)" -10 --> 10
+    bar [0.59, 0.58, -9.68]
+```
+
+##### Actual Capstone Verification Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| CAP-T01 | Project preparation | PASS |
+| CAP-T02 | Local automated logic tests | PASS |
+| CAP-T03 | Type checking | PASS |
+| CAP-T04 | Application startup | PASS |
+| CAP-T05 | Disconnected UI | PASS |
+| CAP-T06 | USB connection | PASS |
+| CAP-T07 | Runtime BoardInfo | PASS |
+| CAP-T08 | Runtime capability gate | PASS |
+| CAP-T09 | Battery telemetry | PASS |
+| CAP-T10 | IMU telemetry | PASS |
+| CAP-T11 | Magnitude calculation | PASS |
+| CAP-T12 | RTC synchronization and readback | PASS |
+| CAP-T13 | Physical button events | PASS |
+| CAP-T14 | Event history and clear | PASS |
+| CAP-T15 | Manual speaker commands | PASS |
+| CAP-T16 | Shake detection | PASS |
+| CAP-T17 | Automatic Beep | PASS |
+| CAP-T18 | Command guard | PASS |
+| CAP-T19 | Disconnect and state cleanup | PASS |
+| CAP-T20 | Reconnect and fresh telemetry | PASS |
+
+##### Test Evidence Classification
+
+| Test Group | Evidence |
+|---|---|
+| CAP-T01–T04 | PowerShell output |
+| CAP-T06–T11 | PowerShell and actual Dashboard data |
+| CAP-T05 | Experimenter confirmation |
+| CAP-T12–T20 | Experimenter confirmation |
+
+ผลการทดลองเพิ่มเติมได้รับการยืนยัน
+จากผู้ทดลองว่าผ่านครบทุกกรณี
+
+ไม่ได้บันทึก Event Log
+และ Command ACK รายคำสั่งเพิ่มเติม
+
+##### Physical Input and Output Verification
+
+| Function | Reported Result |
+|---|---|
+| Physical button reception | PASS |
+| Event history and clear | PASS |
+| Manual Beep | PASS |
+| Manual Chime | PASS |
+| Stop command | PASS |
+| Shake counter | PASS |
+| Automatic Beep | PASS |
+| RTC TimeSync | PASS |
+| Command guard | PASS |
+
+##### Connection Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Connecting: Connect USB
+    Connecting --> Open: Port opened
+    Open --> Ready: Session ready
+    Ready --> Identified: BoardInfo received
+    Identified --> Active: Telemetry and commands
+    Active --> Idle: Disconnect
+    Idle --> Connecting: Reconnect
+```
+
+Application สามารถล้างข้อมูลเดิม
+เมื่อยกเลิกการเชื่อมต่อ
+
+และรับข้อมูลใหม่เมื่อเชื่อมต่ออีกครั้ง
+
+##### Test Summary
+
+| Result | Number |
+|---|---:|
+| Total tests | 20 |
+| Passed | 20 |
+| Failed | 0 |
+| Pending | 0 |
+| Reported pass rate | 100% |
+
+```mermaid
+xychart-beta
+    title "Capstone Verification Results"
+    x-axis ["PASS", "FAIL", "Pending"]
+    y-axis "Number of tests" 0 --> 20
+    bar [20, 0, 0]
+```
+
+**Capstone Verification: PASS (20/20)**
+
+**Automated Logic Tests: PASS (8/8)**
+
+**TypeScript Checking: PASS**
+
+**Physical WS28P Integration: CONFIRMED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+#### 4.15.15 Current Capstone Status
+
+| Activity | Result |
+|---|---|
+| 07A Capability Gate | PASS 8/8 |
+| 07B Button Appliance | PASS 10/10 |
+| 07C Dashboard Development | Completed |
+| Local project preparation | PASS |
+| Automated logic tests | PASS 8/8 |
+| TypeScript checking | PASS |
+| Runtime capability detection | PASS |
+| Integrated Capstone verification | PASS 20/20 |
+| Production build | Pending |
+| Production preview | Pending |
+| Firmware flashing | Not performed |
+
+#### 4.15.16 Integrated Dashboard Architecture
+
+```mermaid
+flowchart TD
+    A["Physical WS28P"]
+    <--> B["Single USB Serial Session"]
+
+    B <--> C["Original SDK and Protocol Codecs"]
+
+    C --> D["Runtime BoardInfo"]
+    C --> E["Battery telemetry"]
+    C --> F["IMU telemetry"]
+    C --> G["Button events"]
+
+    D --> H["Capability manager"]
+    D --> I["RTC monitor"]
+
+    H --> J["Integrated Dashboard"]
+    E --> J
+    F --> J
+    G --> J
+    I --> J
+
+    F --> K["Shake detector"]
+
+    J --> L["Manual commands"]
+    K --> M["Automatic Beep"]
+
+    L --> N["Shared command guard"]
+    M --> N
+
+    N --> B
+```
+
+Application ใช้ BoardSession เพียงหนึ่งชุด
+
+ข้อมูลจากเซนเซอร์ทุกชนิด
+ผ่านระบบรับข้อมูลร่วมกัน
+
+และใช้ Command Guard กลาง
+สำหรับคำสั่งที่ต้องรอ ACK
+
+#### 4.15.17 Discussion
+
+ผลการพัฒนา Capstone
+แสดงให้เห็นการบูรณาการความรู้
+จาก Workshop ก่อนหน้า
+
+Application สามารถรับข้อมูล
+จากฮาร์ดแวร์จริงหลายประเภท
+
+ตรวจสอบ Capability
+และเลือกแสดงส่วนควบคุม
+ตามความสามารถของบอร์ด
+
+นอกจากนี้ยังสามารถประมวลผล
+ข้อมูล IMU เป็นเหตุการณ์
+
+และส่งคำสั่งกลับไปควบคุม Speaker
+
+การใช้ Serial Session เดียว
+ช่วยลดความซ้ำซ้อนของการเชื่อมต่อ
+
+ส่วน Command Guard
+ช่วยจัดการการส่งคำสั่งที่ต้องรอผลตอบกลับ
+
+#### 4.15.18 Limitations
+
+| Verification | Status |
+|---|---|
+| Integrated WS28P functionality | PASS |
+| Runtime capability on WS28P | PASS |
+| Physical ES3C28P integration | Not tested |
+| Individual command ACK logs | Not recorded |
+| Command latency | Not measured |
+| Sensor accuracy calibration | Not performed |
+| Long-duration stability | Not tested |
+| Unexpected USB removal | Not separately verified |
+| Concurrency under stress | Not tested |
+| Volume NVS persistence | Not verified |
+| Backlight NVS persistence | Not verified |
+| Production build | Pending |
+| Production preview | Pending |
+
+ผลการทดลองยืนยันการทำงาน
+ภายในขอบเขตกรณีทดสอบที่กำหนด
+
+ยังไม่ได้ประเมินความทนทาน
+ในระดับระบบอุตสาหกรรม
+
+#### 4.15.19 Application to Digital Twin
+
+```mermaid
+flowchart LR
+    A["Physical device"]
+    --> B["Sensor and event data"]
+    --> C["Digital representation"]
+
+    C --> D["Application logic"]
+    D --> E["Device command"]
+    E --> A
+
+    A --> F["Command response"]
+    F --> C
+```
+
+Capstone Dashboard เป็นพื้นฐาน
+สำหรับการพัฒนาระบบ Digital Twin
+
+เนื่องจากมีการเชื่อมโยง
+ข้อมูลจากฮาร์ดแวร์จริง
+
+การแสดงสถานะในรูปแบบดิจิทัล
+และการส่งคำสั่งควบคุมกลับไปยังอุปกรณ์
+
+สามารถนำไปประยุกต์ใช้กับ
+
+- IoT monitoring
+- Industrial dashboards
+- Robot monitoring
+- Sensor-based automation
+- Digital Twin applications
+
+การทดลองครั้งนี้ยังไม่ได้สร้าง
+แบบจำลองพฤติกรรมทางกายภาพ
+ของอุปกรณ์อย่างสมบูรณ์
+
+#### 4.15.20 Laboratory Conclusion
+
+| Activity | Total Tests | Passed |
+|---|---:|---:|
+| 07A Capability Gate | 8 | 8 |
+| 07B Button Appliance | 10 | 10 |
+| 07C Integrated Dashboard | 20 | 20 |
+| Total | 38 | 38 |
+
+```mermaid
+xychart-beta
+    title "Workshop 07 Results"
+    x-axis ["07A", "07B", "07C"]
+    y-axis "Passed tests" 0 --> 20
+    bar [8, 10, 20]
+```
+
+Workshop 07 สามารถดำเนินการทดลอง
+ผ่านครบทั้ง 38 รายการ
+ตาม Checklist ที่กำหนด
+
+ชิ้นงาน Capstone สามารถสื่อสาร
+กับบอร์ด WS28P จริง
+
+รับข้อมูลเซนเซอร์และเหตุการณ์
+
+ตรวจสอบ Runtime Capability
+
+และควบคุม Speaker ได้
+
+**Workshop 07: PASS (38/38)**
+
+**Capstone Development Verification: PASS**
+
+**Production Verification: PENDING**
+
+**Firmware Flashing: NOT PERFORMED**
+
+---
+### 4.17 Final Production Verification
+
+#### 4.17.1 Final Logic Tests
+
+ดำเนินการทดสอบ Automated Logic Tests
+ของ WS28P Smart Hardware Dashboard v0.1
+ก่อนสร้าง Production Build
+
+| Parameter | Actual Result |
+|---|---:|
+| Total tests | 8 |
+| Passed | 8 |
+| Failed | 0 |
+| Cancelled | 0 |
+| Skipped | 0 |
+| Todo | 0 |
+| Duration | 109.7208 ms |
+| Exit code | 0 |
+
+**Final Logic Tests: PASS (8/8)**
+
+#### 4.17.2 Final TypeScript Verification
+
+ตรวจสอบ TypeScript ด้วยคำสั่ง
+
+```powershell
+.\node_modules\.bin\tsc.cmd --noEmit
+```
+
+Actual exit code: 0
+
+**TypeScript Checking: PASS**
+
+#### 4.17.3 Production Preview Initial Issue
+
+พบข้อผิดพลาดเมื่อเรียก Production Preview
+ก่อนดำเนินการ Production Build
+
+```text
+Error: The directory "dist" does not exist.
+Did you build your project?
+```
+
+| Verification | Result |
+|---|---|
+| Source Code Logic Tests | PASS |
+| TypeScript Checking | PASS |
+| Production Build | Not executed |
+| dist/index.html | Not found |
+| Production Preview | Blocked |
+
+สาเหตุเกิดจากยังไม่ได้ดำเนินการ vp build
+
+แนวทางแก้ไขคือดำเนินการ Production Build
+ก่อนเปิด Production Preview
+
+ไม่มีการแก้ไข Source Code
+ไม่มีการติดตั้ง Dependency ซ้ำ
+และไม่มีการ Flash Firmware
+
+Resolution status: Pending verification.
+
+---
+##### Production Preview Recovery
+
+หลังจากพบข้อผิดพลาด
+เนื่องจากยังไม่มีโฟลเดอร์ dist
+
+สามารถเปิด Production Preview
+และใช้งาน Dashboard ได้สำเร็จ
+
+| Verification | Actual Result |
+|---|---|
+| Production Preview | PASS |
+| Production URL | http://127.0.0.1:4176/ |
+| Dashboard rendering | PASS |
+| Physical USB connection | PASS |
+| Production Build raw output | Not recorded |
+| Production Build exit code | Not recorded |
+
+ปัญหาการเปิด Production Preview
+ได้รับการแก้ไขในเชิงการใช้งานแล้ว
+
+ยังต้องบันทึกรายละเอียด Build Output
+เพิ่มเติมเพื่อให้หลักฐานครบถ้วน
+
+Resolution status: FUNCTIONALLY RESOLVED.
+
+##### Production Build Artifact Verification
+
+ดำเนินการตรวจสอบไฟล์
+ที่ได้จาก Production Build
+ของ WS28P Smart Hardware Dashboard v0.1
+
+ตรวจสอบไฟล์หลักด้วยคำสั่ง
+
+```powershell
+Test-Path .\dist\index.html
+```
+
+Actual result:
+
+```text
+True
+```
+
+ตรวจสอบรายการไฟล์ทั้งหมด
+
+```powershell
+Get-ChildItem .\dist -Recurse -File |
+    Select-Object FullName, Length
+```
+
+###### Actual Production Files
+
+| File | Size (bytes) | Size (KiB) |
+|---|---:|---:|
+| index.html | 3443 | 3.36 |
+| assets/index-CiRCJf8K.js | 138877 | 135.62 |
+| assets/index-CxN2y35N.css | 1767 | 1.73 |
+| Total | 144087 | 140.71 |
+
+###### Production Directory Structure
+
+```text
+dist/
+├── index.html
+└── assets/
+    ├── index-CiRCJf8K.js
+    └── index-CxN2y35N.css
+```
+
+###### Total Build Size Verification
+
+```powershell
+Get-ChildItem .\dist -Recurse -File |
+    Measure-Object -Property Length -Sum
+```
+
+Actual output:
+
+```text
+Count    : 3
+Sum      : 144087
+Property : Length
+```
+
+###### Production Bundle Composition
+
+| Component | Size (bytes) | Percentage |
+|---|---:|---:|
+| JavaScript | 138877 | 96.38% |
+| HTML | 3443 | 2.39% |
+| CSS | 1767 | 1.23% |
+
+```mermaid
+pie showData
+    title Production Bundle Composition
+    "JavaScript" : 138877
+    "HTML" : 3443
+    "CSS" : 1767
+```
+
+Production Application มีขนาดรวม
+144087 bytes หรือประมาณ 140.71 KiB
+
+เป็นขนาดไฟล์จริงก่อนการบีบอัด
+สำหรับส่งข้อมูลผ่านเครือข่าย
+
+###### PowerShell Command Issue
+
+พบข้อผิดพลาดระหว่างตรวจสอบ
+ขนาดไฟล์ Production
+
+```text
+A parameter cannot be found that matches
+parameter name 'Sumcd'.
+```
+
+สาเหตุเกิดจากคำสั่ง PowerShell
+สองคำสั่งถูกนำมาต่อกัน
+
+แก้ไขโดยเรียก Measure-Object
+ด้วยพารามิเตอร์ -Sum ที่ถูกต้อง
+
+ผลการตรวจสอบครั้งถัดไปสำเร็จ
+
+ข้อผิดพลาดดังกล่าวไม่เกี่ยวข้อง
+กับ Source Code ของ Dashboard
+
+###### Build Verification Summary
+
+| Verification | Result |
+|---|---|
+| Production directory | Found |
+| dist/index.html | PASS |
+| JavaScript bundle | Found |
+| CSS bundle | Found |
+| Total production files | 3 |
+| Total production size | 144087 bytes |
+| Production Preview | PASS |
+| Functional build outcome | Confirmed |
+| Original build exit code | Not recorded |
+| Build duration | Not recorded |
+| Compressed transfer size | Not measured |
+| Firmware flashing | Not performed |
+
+การตรวจสอบไฟล์และการเปิด Production Preview
+ยืนยันว่า Production Application
+สามารถนำมาใช้งานได้
+
+ไม่ได้บันทึก Raw Build Log
+และ Exit Code จากคำสั่ง vp build
+
+จึงไม่กำหนดระยะเวลา Build
+หรือ Exit Code ขึ้นเอง
+
+**Production Build Artifacts: PASS**
+
+**Production Preview: PASS**
+
+**PowerShell Command Issue: RESOLVED**
+
+
+
+#### 4.17.4 Production Preview Verification
+
+ดำเนินการทดลอง
+WS28P Smart Hardware Dashboard v0.1
+ผ่าน Production Preview
+
+| Parameter | Actual Result |
+|---|---|
+| Production URL | http://127.0.0.1:4176/ |
+| Secure Context | true |
+| Web Serial API | true |
+| Connection | open |
+| Ready | true |
+| Transport | USB Serial |
+| Hardware model | ws28p |
+| Firmware | robotos-fw/0.3.3 |
+| Runtime Capability | 0x3C |
+
+ตรวจสอบ Browser API ด้วยคำสั่ง
+
+```javascript
+console.table({
+    secureContext: window.isSecureContext,
+    webSerial: "serial" in navigator
+});
+```
+
+Actual result:
+
+| Property | Value |
+|---|---|
+| secureContext | true |
+| webSerial | true |
+
+Production Preview สามารถเข้าถึง
+Web Serial API และเชื่อมต่อ
+กับฮาร์ดแวร์จริงได้
+
+#### 4.17.5 Actual Production Telemetry
+
+##### Battery Telemetry
+
+| Parameter | Sample 1 | Sample 2 |
+|---|---:|---:|
+| Battery percentage | 95% | 78% |
+| Battery voltage | 4158 mV | 4008 mV |
+| Voltage | 4.158 V | 4.008 V |
+| Last received age | 5.1 s | 4.1 s |
+
+ข้อมูลได้จากการแสดงผล
+Production Dashboard จริง
+
+ไม่ได้สอบเทียบแรงดัน
+หรือวัดอัตราการคายประจุ
+
+##### IMU Telemetry
+
+| Parameter | Sample 1 | Sample 2 |
+|---|---:|---:|
+| X (m/s²) | -1.61 | 0.40 |
+| Y (m/s²) | -1.48 | 1.26 |
+| Z (m/s²) | -8.03 | -9.70 |
+| Magnitude (m/s²) | 8.32 | 9.79 |
+| Shake threshold | 23 | 23 |
+| Shake count | 0 | 0 |
+| Detector state | Armed | Armed |
+| Automatic Beep | Off | Off |
+
+##### Magnitude Verification
+
+Sample 1:
+
+$$
+|a|=\sqrt{(-1.61)^2+(-1.48)^2+(-8.03)^2}
+$$
+
+$$
+|a|\approx8.32\ m/s^2
+$$
+
+Sample 2:
+
+$$
+|a|=\sqrt{0.40^2+1.26^2+(-9.70)^2}
+$$
+
+$$
+|a|\approx9.79\ m/s^2
+$$
+
+ผลคำนวณสอดคล้องกับค่าที่แสดง
+บน Production Dashboard
+
+```mermaid
+xychart-beta
+    title "Production IMU Telemetry"
+    x-axis ["Sample 1", "Sample 2"]
+    y-axis "Magnitude (m/s2)" 0 --> 12
+    bar [8.32, 9.79]
+```
+
+##### Shake Detection State
+
+กำหนด Threshold เท่ากับ 23 m/s²
+
+$$
+T_{rearm}=0.7\times23=16.1
+$$
+
+ทั้งสองตัวอย่างมี Magnitude
+ต่ำกว่า Rearm Threshold
+
+จึงสอดคล้องกับสถานะ Armed
+และ Shake Count เท่ากับ 0
+
+ยังไม่ได้บันทึกผลการตรวจจับ Shake
+จากภาพการทดลอง Production รอบนี้
+
+#### 4.17.6 RTC and Command Verification
+
+##### Actual RTC Data
+
+| Parameter | Actual Result |
+|---|---|
+| Board time UTC | 2026-12-12T06:38:37.377Z |
+| Thailand time | 2026-12-12 13:38:37.377 |
+| Synced | true |
+| Last BoardInfo age | 25.1 seconds |
+
+##### Actual Command ACK Records
+
+| Timestamp UTC | Command | Return Code |
+|---|---|---:|
+| 06:38:44.857 | Beep (volume=10) | 0 |
+| 06:38:45.772 | Chime (volume=10) | 0 |
+| 06:39:00.155 | TimeSync | 0 |
+
+Actual application log:
+
+```text
+2026-12-12T06:38:44.857Z
+Beep (volume=10): rc=0 (ACK success)
+
+2026-12-12T06:38:45.772Z
+Chime (volume=10): rc=0 (ACK success)
+
+2026-12-12T06:39:00.155Z
+TimeSync: rc=0 (ACK success)
+```
+
+Production Application สามารถส่งคำสั่ง
+และรับ Command ACK จาก Firmware ได้
+
+เวลา BoardInfo ที่บันทึกไว้
+เกิดขึ้นก่อน TimeSync ACK ล่าสุด
+
+จึงยังต้องตรวจสอบ Readback
+หลังการส่ง TimeSync เพิ่มเติม
+
+##### Command Verification Boundary
+
+| Verification | Status |
+|---|---|
+| Beep command ACK | PASS |
+| Chime command ACK | PASS |
+| TimeSync command ACK | PASS |
+| Physical speaker response | Pending confirmation |
+| RTC readback after latest Sync | Pending |
+| NVS parameter persistence | Not verified |
+
+#### 4.17.7 Connection and Browser Observations
+
+##### Actual Connection Event Sequence
+
+| Timestamp UTC | Event |
+|---|---|
+| 06:38:01.271 | Connection error |
+| 06:38:14.321 | Connection open |
+| 06:38:16.825 | BoardInfo received |
+
+พบ Connection Error หนึ่งรายการ
+ก่อนสามารถเชื่อมต่อได้สำเร็จ
+
+ยังไม่ทราบสาเหตุของ Error
+
+Application สามารถรับ BoardInfo
+และส่งคำสั่งได้ภายหลัง Error ดังกล่าว
+
+##### Browser Serial Blocklist
+
+Chrome แสดงข้อความเกี่ยวกับ
+Serial blocklist ของอุปกรณ์ Bluetooth
+
+ข้อความดังกล่าวไม่ได้ขัดขวาง
+การเชื่อมต่อ WS28P ผ่าน USB
+
+ไม่ได้แก้ไข Browser Security
+หรือ Serial blocklist
+
+##### Console Verification
+
+| Evidence | Status |
+|---|---|
+| Secure Context | PASS |
+| Web Serial API | PASS |
+| Bluetooth blocklist messages | Observed |
+| Console error counter | 1 observed |
+| Unexpected error classification | Pending |
+
+ยังไม่สรุปว่า Browser Console
+ปราศจาก Error ที่ไม่คาดหมาย
+
+#### 4.17.8 Final Verification Results
+
+ดำเนินการทดสอบ Production Application
+ของ WS28P Smart Hardware Dashboard v0.1
+
+ผ่าน Production Preview ที่
+
+http://127.0.0.1:4176/
+
+โดยใช้บอร์ด WS28P จริง
+และ Firmware robotos-fw/0.3.3 เดิม
+
+##### Final Test Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| FINAL-T01 | Logic Tests | PASS |
+| FINAL-T02 | Type Checking | PASS |
+| FINAL-T03 | Production Build | Indirectly verified |
+| FINAL-T04 | Build output inspection | PASS |
+| FINAL-T05 | Production Preview | PASS |
+| FINAL-T06 | Secure Context and Web Serial | PASS |
+| FINAL-T07 | USB connection | PASS |
+| FINAL-T08 | Runtime BoardInfo | PASS |
+| FINAL-T09 | Battery telemetry | PASS |
+| FINAL-T10 | IMU telemetry | PASS |
+| FINAL-T11 | RTC sync and readback | PASS |
+| FINAL-T12 | Physical button events | PASS |
+| FINAL-T13 | Physical speaker and ACK | PASS |
+| FINAL-T14 | Shake and Automatic Beep | PASS |
+| FINAL-T15 | Disconnect and reconnect | PASS |
+| FINAL-T16 | Browser console review | PASS |
+
+##### Evidence Classification
+
+| Evidence | Result |
+|---|---|
+| Automated logic tests | PowerShell output |
+| Type checking | Exit code 0 |
+| Production artifacts | PowerShell output |
+| Production Preview | Browser observation |
+| Runtime BoardInfo | Actual Dashboard data |
+| Battery telemetry | Actual Dashboard data |
+| IMU telemetry | Actual Dashboard data |
+| Beep ACK | rc=0 recorded |
+| Chime ACK | rc=0 recorded |
+| TimeSync ACK | rc=0 recorded |
+| Additional hardware tests | Experimenter confirmed |
+| Final console review | Experimenter confirmed |
+| Original build exit code | Not recorded |
+| Build duration | Not recorded |
+
+ผู้ทดลองยืนยันผลการทดลองเพิ่มเติม
+ใน Production Preview ผ่านครบทุกกรณี
+
+สำหรับ Production Build
+มีหลักฐานจากไฟล์ที่สร้างขึ้น
+และการใช้งาน Production Preview สำเร็จ
+
+แต่ไม่ได้บันทึก Exit Code
+ของคำสั่ง vp build โดยตรง
+
+##### Final Verification Summary
+
+| Result | Number |
+|---|---:|
+| Total planned tests | 16 |
+| PASS | 15 |
+| Indirectly verified | 1 |
+| Unresolved failed tests | 0 |
+| Pending functional tests | 0 |
+
+```mermaid
+xychart-beta
+    title "Final Production Verification"
+    x-axis ["PASS", "Indirect", "FAIL", "Pending"]
+    y-axis "Number of tests" 0 --> 16
+    bar [15, 1, 0, 0]
+```
+
+ผลการทดลองยืนยันว่า
+Production Application สามารถทำงาน
+ร่วมกับฮาร์ดแวร์จริงได้
+
+ภายในขอบเขต Functional Checklist
+ที่กำหนดไว้
+
+**Production Build Artifacts: PASS**
+
+**Production Preview: PASS**
+
+**Physical Hardware Integration: PASS**
+
+**Final Production Verification: COMPLETED**
+
+**Firmware Flashing: NOT PERFORMED**
+---
+
+#### 4.17.9 Production Application Summary
+
+##### Build Configuration
+
+| Parameter | Actual Result |
+|---|---|
+| Application | WS28P Smart Hardware Dashboard |
+| Version | 0.1 |
+| Language | TypeScript |
+| Development tool | Vite+ 1.4.0 |
+| Production output | dist |
+| Production URL | http://127.0.0.1:4176/ |
+| Total files | 3 |
+| Total size | 144087 bytes |
+| Total size (KiB) | 140.71 |
+| Type checking | PASS |
+| Logic tests | PASS 8/8 |
+| Final logic test duration | 109.7208 ms |
+
+##### Production File Structure
+
+```text
+dist/
+├── index.html
+└── assets/
+    ├── index-CiRCJf8K.js
+    └── index-CxN2y35N.css
+```
+
+| File | Size (bytes) |
+|---|---:|
+| index.html | 3443 |
+| index-CiRCJf8K.js | 138877 |
+| index-CxN2y35N.css | 1767 |
+| Total | 144087 |
+
+```mermaid
+pie showData
+    title Production Application Size
+    "JavaScript" : 138877
+    "HTML" : 3443
+    "CSS" : 1767
+```
+
+Production Application สามารถทำงาน
+ผ่าน Local Preview Server
+
+โดยไม่ต้องใช้ Development Server
+สำหรับประมวลผล TypeScript ระหว่างใช้งาน
+
+#### 4.17.10 Development and Production Comparison
+
+| Feature | Development | Production |
+|---|---|---|
+| Application rendering | PASS | PASS |
+| USB Serial connection | PASS | PASS |
+| Runtime BoardInfo | PASS | PASS |
+| Runtime capability detection | PASS | PASS |
+| Battery telemetry | PASS | PASS |
+| IMU telemetry | PASS | PASS |
+| RTC synchronization | PASS | PASS |
+| Physical button events | PASS | PASS |
+| Speaker control | PASS | PASS |
+| Shake detection | PASS | PASS |
+| Automatic Beep | PASS | PASS |
+| Disconnect and reconnect | PASS | PASS |
+
+ผลการทดลองแสดงว่า
+Application ที่ผ่าน Production Build
+ยังคงสามารถทำงานร่วมกับฮาร์ดแวร์จริงได้
+
+ภายในขอบเขตการทดสอบที่กำหนด
+
+#### 4.17.11 Issues and Resolutions
+
+| Issue | Cause or Observation | Resolution |
+|---|---|---|
+| prepare.ps1 blocked | RemoteSigned and downloaded file marker | Unblock-File |
+| Production Preview failed initially | dist directory not found | Production artifacts generated |
+| PowerShell Sumcd error | Incorrect command concatenation | Corrected command |
+| Bluetooth serial blocklist | Chrome device filtering | USB Serial used normally |
+| Initial connection error | Cause not established | Subsequent connection succeeded |
+| Console error indicator | Observed during initial preview | Final review reported PASS |
+
+ข้อผิดพลาดจาก PowerShell
+ได้รับการแก้ไขแล้ว
+
+Application สามารถเชื่อมต่อ
+และทำงานได้ภายหลัง Connection Error
+
+ยังไม่ได้ระบุ Root Cause
+ของ Connection Error ครั้งแรก
+
+ไม่มีการเปลี่ยน Execution Policy
+ไม่มีการปิด Browser Security
+ไม่มีการติดตั้ง Dependency ซ้ำ
+และไม่มีการ Flash Firmware
+
+#### 4.17.12 Final Production Conclusion
+
+ดำเนินการตรวจสอบ Software
+และ Production Application สำเร็จ
+
+Application สามารถรับข้อมูล
+จากฮาร์ดแวร์จริงหลายประเภท
+
+ตรวจสอบ Runtime Capability
+ประมวลผลเหตุการณ์จากเซนเซอร์
+และส่งคำสั่งควบคุมอุปกรณ์
+
+ใช้ Serial Session ร่วมกันเพียงหนึ่งชุด
+
+ผลการทดสอบ Production
+ผ่าน 15 รายการ
+
+และยืนยันผล Build ทางอ้อมอีก 1 รายการ
+จาก Production Artifacts
+และการใช้งาน Preview สำเร็จ
+
+ไม่พบกรณีทดสอบเชิงหน้าที่
+ที่ยังไม่ได้รับการยืนยัน
+
+**Final Logic Tests: PASS (8/8)**
+
+**TypeScript Checking: PASS**
+
+**Production Artifacts: PASS**
+
+**Production Preview: PASS**
+
+**Production Hardware Verification: PASS**
+
+**Original Build Exit Code: NOT RECORDED**
+
+**Production Verification: COMPLETED**
+
+---
+### 4.18 Week 04 Conclusion
+
+#### 4.18.1 Laboratory Overview
+
+Week 04: The Real Board
+
+ศึกษาและทดลองการเชื่อมต่อ
+Web Application กับฮาร์ดแวร์จริง
+
+โดยใช้บอร์ด WS28P
+ซึ่งใช้ ESP32-S3 เป็นหน่วยประมวลผล
+
+ดำเนินการทดลองโดยใช้
+Source Code ต้นฉบับของผู้สอน
+
+และพัฒนา Application ต่อยอด
+เป็น Capstone Project
+
+#### 4.18.2 Hardware and Development Environment
+
+| Parameter | Configuration |
+|---|---|
+| Hardware | WS28P |
+| Microcontroller | ESP32-S3 |
+| Firmware | robotos-fw/0.3.3 |
+| Transport | USB Serial |
+| Runtime capability | 0x3C |
+| Operating system | Windows |
+| Development language | TypeScript |
+| UI development | React and Vanilla TypeScript |
+| Development tool | Vite+ |
+| Protocol | COBS, CRC16 and Protobuf |
+| Firmware flashing | Not performed |
+
+#### 4.18.3 Original Source References
+
+- [ND02 Week 04 Course Documentation](https://github.com/drsanti/kmutt-nd69/tree/main/nd2/docs/week04)
+
+- [Firmware ESP32-S3 Workshop](https://github.com/drsanti/firmware-esp32-s3-workshop)
+
+- [Hardware Interface Workshop](https://github.com/drsanti/hardware-interface-workshop)
+
+Reference application commit:
+
+cfd230299612fdb3a2806a4e8721b7819738f92b
+
+Reference firmware source commit:
+
+c701f3f
+
+#### 4.18.4 Overall Workshop Results
+
+| Workshop | Activity | Total | Passed |
+|---|---|---:|---:|
+| 01 | First Connect | 12 | 12 |
+| 02 | Real Telemetry | 18 | 18 |
+| 03 | Device Commands | 18 | 18 |
+| 04 | Live Parameters and RTC | 38 | 38 |
+| 05 | Physical Input Events | 24 | 24 |
+| 06 | Motion Level and Shake Detection | 13 | 13 |
+| 07 | Board-aware Dashboard | 38 | 38 |
+| Total | Laboratory Checklist | 161 | 161 |
+
+```mermaid
+xychart-beta
+    title "ND02 Week 04 Laboratory Results"
+    x-axis ["W01", "W02", "W03", "W04", "W05", "W06", "W07"]
+    y-axis "Passed tests" 0 --> 40
+    bar [12, 18, 18, 38, 24, 13, 38]
+```
+
+#### 4.18.5 Final Verification Summary
+
+| Verification Group | Total | PASS | Indirect |
+|---|---:|---:|---:|
+| Laboratory checklist | 161 | 161 | 0 |
+| Final production checklist | 16 | 15 | 1 |
+| Total verification records | 177 | 176 | 1 |
+
+ผลรวมดังกล่าวเป็นจำนวนรายการตรวจสอบ
+จากการทดลองในแต่ละรอบ
+
+Final Production Verification
+เป็นการทดสอบซ้ำบางความสามารถ
+หลังสร้าง Production Application
+
+จึงไม่ใช่จำนวนกรณีทดสอบ
+ที่ไม่ซ้ำกันทั้งหมด
+
+#### 4.18.6 Final Capstone Project
+
+Project name:
+
+**WS28P Smart Hardware Dashboard v0.1**
+
+Project directory:
+
+`labs/week04/ws28p-dashboard/`
+
+##### Application Features
+
+| Module | Verification |
+|---|---|
+| USB Serial connection | PASS |
+| Single BoardSession | PASS |
+| Runtime BoardInfo | PASS |
+| Runtime capability detection | PASS |
+| Battery monitoring | PASS |
+| Three-axis IMU monitoring | PASS |
+| Acceleration magnitude | PASS |
+| Hardware RTC | PASS |
+| RTC synchronization | PASS |
+| Physical button events | PASS |
+| Event history | PASS |
+| Speaker control | PASS |
+| Shake detection | PASS |
+| Automatic Beep | PASS |
+| Command busy guard | PASS |
+| Disconnect and reconnect | PASS |
+
+##### Capstone Architecture
+
+```mermaid
+flowchart TD
+    A["Physical WS28P"]
+
+    A <--> B["Single USB Serial Session"]
+
+    B <--> C["COBS CRC16 Protobuf"]
+
+    C --> D["BoardInfo"]
+    C --> E["Battery"]
+    C --> F["IMU"]
+    C --> G["Button Events"]
+
+    D --> H["Runtime Capability"]
+    D --> I["Hardware RTC"]
+
+    E --> J["Integrated Dashboard"]
+    F --> J
+    G --> J
+    H --> J
+    I --> J
+
+    F --> K["Shake Detection"]
+    K --> L["Automatic Action"]
+
+    J --> M["Manual Commands"]
+
+    L --> N["Shared Command Guard"]
+    M --> N
+
+    N --> B
+```
+
+#### 4.18.7 Learning Outcomes
+
+จากการทดลองสามารถอธิบาย
+และประยุกต์ใช้หลักการต่อไปนี้ได้
+
+1. การเชื่อมต่อ Browser กับฮาร์ดแวร์
+   ผ่าน Web Serial API
+
+2. การรับและถอดรหัส Binary Protocol
+
+3. การตรวจสอบ Hardware Model
+   และ Firmware Version
+
+4. การตรวจสอบ Hardware Capability
+   ด้วย Bitmask
+
+5. การรับข้อมูล Battery และ IMU
+
+6. การควบคุม Speaker
+   ผ่าน Command และ ACK
+
+7. การปรับ Live DSP Parameters
+
+8. การตั้งเวลาและอ่าน Hardware RTC
+
+9. การรับ Physical Button Events
+
+10. การควบคุมแบบ Event-driven
+
+11. การประมวลผล Threshold
+    และ Hysteresis
+
+12. การออกแบบ Board-aware Dashboard
+
+13. การจัดการ Single Serial Session
+
+14. การทดสอบ Software Logic
+
+15. การสร้าง Production Application
+
+#### 4.18.8 Learning Progression
+
+```mermaid
+flowchart TD
+    A["Week 01: Web Application"]
+    --> B["Week 02: Hardware Access and TypeScript"]
+
+    B --> C["Week 03: Browser Hardware Communication"]
+
+    C --> D["Week 04: Real Hardware"]
+
+    D --> E["Telemetry and Device Commands"]
+
+    E --> F["Event-driven Control"]
+
+    F --> G["Board-aware Dashboard"]
+
+    G --> H["Production Application"]
+```
+
+การทดลอง Week 04
+เป็นการนำความรู้จากสัปดาห์ก่อนหน้า
+มาประยุกต์ใช้กับฮาร์ดแวร์จริง
+
+จากการแสดงข้อมูลบน Web Application
+ไปสู่การรับข้อมูลเซนเซอร์จริง
+
+การประมวลผลเหตุการณ์
+
+และการส่งคำสั่งควบคุมอุปกรณ์
+
+#### 4.18.9 Application to Digital Twin
+
+```mermaid
+flowchart LR
+    A["Physical Hardware"]
+    --> B["Sensor and Event Data"]
+
+    B --> C["Digital Representation"]
+
+    C --> D["Application Decision"]
+
+    D --> E["Control Command"]
+
+    E --> A
+
+    A --> F["Command ACK"]
+
+    F --> C
+```
+
+Capstone Dashboard แสดงหลักการ
+เชื่อมโยงข้อมูลระหว่างฮาร์ดแวร์จริง
+กับ Application
+
+สามารถใช้เป็นพื้นฐาน
+สำหรับการพัฒนาระบบ Digital Twin
+และระบบควบคุมอัตโนมัติ
+
+อย่างไรก็ตาม ยังไม่ได้พัฒนา
+แบบจำลองพฤติกรรมทางกายภาพ
+หรือระบบ Simulation ที่สมบูรณ์
+
+จึงจัดเป็นพื้นฐานของระบบ Digital Twin
+ในด้านการเชื่อมโยงข้อมูลและการควบคุม
+
+#### 4.18.10 Limitations
+
+| Item | Status |
+|---|---|
+| Volume NVS persistence | Not verified |
+| Backlight NVS persistence | Not verified |
+| RTC retention | Reported PASS |
+| RTC drift and accuracy | Not measured |
+| Microphone Level Meter | Adapted to IMU |
+| RGB LED hardware | Not supported on WS28P |
+| Physical ES3C28P testing | Not performed |
+| Sensor calibration | Not performed |
+| Command latency | Not measured |
+| Long-duration stability | Not tested |
+| USB removal robustness | Not separately verified |
+| Stress concurrency | Not tested |
+| Initial connection error root cause | Not established |
+| Original Build Exit Code | Not recorded |
+| Build duration | Not recorded |
+
+ผลการทดลองครอบคลุม
+ความสามารถของบอร์ด WS28P
+ตามแผนการทดลองที่ปรับไว้
+
+ไม่ได้ยืนยันการจัดเก็บ Volume
+และ Backlight ลง NVS
+
+การทดลอง RTC Retention
+ไม่สามารถใช้แทนหลักฐานดังกล่าวได้
+
+#### 4.18.11 Final Reflection
+
+จากการทดลองพบว่า
+การพัฒนา Application ที่เชื่อมต่อฮาร์ดแวร์
+จำเป็นต้องเข้าใจทั้งการสื่อสารข้อมูล
+
+การจัดการสถานะของการเชื่อมต่อ
+และความสามารถของอุปกรณ์แต่ละรุ่น
+
+การส่งคำสั่งสำเร็จ
+ไม่ได้หมายความว่าอุปกรณ์
+ตอบสนองทางกายภาพตามที่ต้องการเสมอไป
+
+จึงต้องตรวจสอบทั้ง Command ACK
+และผลที่เกิดขึ้นกับฮาร์ดแวร์จริง
+
+การพัฒนา Capstone ช่วยให้เข้าใจ
+การรวมข้อมูลเซนเซอร์หลายประเภท
+และการจัดการคำสั่งผ่าน Session เดียว
+
+ความรู้ที่ได้รับสามารถนำไปต่อยอด
+กับระบบ IoT ระบบอัตโนมัติ
+และการพัฒนา Digital Twin ได้
+
+#### 4.18.12 Final Status
+
+| Verification | Result |
+|---|---|
+| Workshop laboratory checklist | PASS 161/161 |
+| Capstone verification | PASS 20/20 |
+| Automated logic tests | PASS 8/8 |
+| TypeScript checking | PASS |
+| Production artifacts | PASS |
+| Production preview | PASS |
+| Final production checklist | 15 PASS + 1 indirect |
+| Physical hardware integration | PASS |
+| Volume and Backlight Persistence | Not verified |
+| Firmware flashing | Not performed |
+| Git commit | Pending |
+| GitHub push | Pending |
+
+**ND02 Week 04 Adapted Laboratory: COMPLETED**
+
+**WS28P Smart Hardware Dashboard v0.1: COMPLETED**
+
+**Production Application: VERIFIED**
+
+**Original NVS Persistence Objective: NOT FULLY VERIFIED**
+
+---
 ## Week 05
 
 ### Learning Summary

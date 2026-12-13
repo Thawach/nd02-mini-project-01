@@ -15,6 +15,141 @@
 
 ---
 
+## Project Overview
+
+**ND02 Mini-Project 01: Learning Portfolio**
+
+Web and Mobile Application Developer
+for IoT and Edge Devices
+
+KMUTT ND69 — ND02 Application Developers
+
+### บทสรุปโครงการ
+
+โครงการนี้จัดทำขึ้นเพื่อรวบรวม
+และสังเคราะห์ความรู้จากการศึกษา
+ND02 ในช่วง Week 01 ถึง Week 05
+
+ครอบคลุมการพัฒนา Web Application
+การใช้ TypeScript และ Vite
+การเข้าถึงฮาร์ดแวร์ผ่าน Browser
+
+การสื่อสารกับ Embedded Device
+ผ่าน Web Serial และ Web Bluetooth
+
+รวมถึงการนำ AI มาสนับสนุน
+การวิเคราะห์ Source Code
+การพัฒนาโปรแกรม
+และการตรวจสอบผลการทำงาน
+
+ผลงานสำคัญของโครงการคือ
+
+**WS28P Smart Hardware Dashboard v0.1**
+
+เป็น Web Application สำหรับติดตามข้อมูล
+และควบคุมอุปกรณ์บนบอร์ด WS28P
+
+สามารถรับข้อมูล Battery, IMU,
+RTC และ Physical Button Events
+
+รองรับการควบคุม Speaker
+และการตรวจจับ Shake Event
+
+โดยใช้ SDK ต้นฉบับของผู้สอน
+ร่วมกับ Application Logic
+ที่พัฒนาขึ้นเพิ่มเติม
+
+ดำเนินการตรวจสอบโปรแกรม
+ทั้งใน Development Environment
+และ Production Preview
+
+รวมถึงทดสอบกับฮาร์ดแวร์จริง
+
+### Learning Portfolio
+
+| Week | Topic | Learning Outcome |
+|---|---|---|
+| 01 | Web Application Foundation | Web Dashboard |
+| 02 | Application Development Tools | TypeScript Application |
+| 03 | Browser Hardware Communication | Monitor and Control |
+| 04 | Real Hardware Integration | WS28P Smart Hardware Dashboard |
+| 05 | Self-learning and Integration | Source Review and Software Testing |
+
+กิจกรรม Week 05 เป็นกิจกรรม Self-study
+ที่จัดทำเพิ่มเติมตามแนวทาง Mini-Project
+
+### Highlighted Project
+
+**WS28P Smart Hardware Dashboard v0.1**
+
+- [Capstone README](labs/week04/ws28p-dashboard/README.md)
+- [Application Source Code](labs/week04/ws28p-dashboard/main.ts)
+- [Application Logic](labs/week04/ws28p-dashboard/logic.ts)
+- [Automated Logic Tests](labs/week04/ws28p-dashboard/tests/logic.test.mjs)
+- [Source Preparation Script](labs/week04/ws28p-dashboard/prepare.ps1)
+
+### Key Technologies
+
+| Category | Technology |
+|---|---|
+| Frontend | HTML, CSS, TypeScript |
+| Development environment | Node.js, Vite, Vite+ |
+| Browser hardware access | Web Serial, Web Bluetooth |
+| Embedded hardware | WS28P / ESP32-S3 |
+| Communication protocol | Protobuf, COBS, CRC16 |
+| Testing | Node.js Test Runner, Browser Console |
+| Version control | Git, GitHub |
+| Documentation | Markdown, Mermaid |
+
+### Key Verification Results
+
+| Verification | Result |
+|---|---|
+| Week 04 laboratory checklist | PASS 161/161 |
+| Capstone checklist | PASS 20/20 |
+| Original logic tests | PASS 8/8 |
+| TypeScript checking | PASS |
+| Final production verification | 15 PASS + 1 indirect |
+| Production application size | 144087 bytes |
+| Week 05 protocol tests | PASS 10/10 |
+| Week 05 application state tests | Reported PASS 13/13 |
+| Week 05 sensor-to-actuator tests | Reported PASS 14/14 |
+| Week 05 software testing | PASS 14/14 |
+| AI-assisted learning activities | Completed 8/8 |
+| AI knowledge check | 6/8 (75%) |
+
+ผลการตรวจสอบมีทั้งหลักฐานจาก
+Automated Tests, Compiler Output,
+Browser Console, Hardware Observation
+และการยืนยันของผู้ทดลอง
+
+ผลการตรวจสอบบางรายการ
+เป็นรายการย่อยหรือการทดสอบซ้ำ
+
+จึงไม่นำมารวมเป็นจำนวน
+Unique Test Cases ทั้งหมด
+
+### Documented Limitations
+
+- Volume NVS persistence: Not verified.
+- Backlight NVS persistence: Not verified.
+- Microphone laboratory adapted to IMU.
+- Physical ES3C28P testing: Not performed.
+- Code coverage: Not measured.
+- Long-duration stability: Not tested.
+- Original production build exit code: Not recorded.
+- Firmware flashing: Not performed.
+
+---
+
+## Detailed Learning Portfolio
+
+เนื้อหาส่วนถัดไปแสดงรายละเอียดการศึกษา
+และผลการทดลองในแต่ละสัปดาห์
+
+ตั้งแต่ Week 01 ถึง Week 05
+---
+
 ## Table of Contents
 
 - [Introduction](#introduction)
@@ -18775,7 +18910,7 @@ Capstone Dashboard แสดงหลักการ
 
 | Verification | Result |
 |---|---|
-| Workshop laboratory checklist | PASS 161/161 |
+| Laboratory checklist | PASS 161/161 |
 | Capstone verification | PASS 20/20 |
 | Automated logic tests | PASS 8/8 |
 | TypeScript checking | PASS |
@@ -18783,10 +18918,11 @@ Capstone Dashboard แสดงหลักการ
 | Production preview | PASS |
 | Final production checklist | 15 PASS + 1 indirect |
 | Physical hardware integration | PASS |
-| Volume and Backlight Persistence | Not verified |
+| Volume and Backlight NVS Persistence | Not verified |
 | Firmware flashing | Not performed |
-| Git commit | Pending |
-| GitHub push | Pending |
+| Git commit | Completed |
+| GitHub push | Completed |
+| GitHub repository verification | PASS 8/8 |
 
 **ND02 Week 04 Adapted Laboratory: COMPLETED**
 
@@ -18794,28 +18930,3408 @@ Capstone Dashboard แสดงหลักการ
 
 **Production Application: VERIFIED**
 
+**GitHub Publication: CONFIRMED BY EXPERIMENTER**
+
 **Original NVS Persistence Objective: NOT FULLY VERIFIED**
+#### 4.18.13 GitHub Publication and Repository Verification
+
+ดำเนินการจัดเก็บผลงาน Week 04
+ใน Repository ของ ND02 Mini-Project 01
+
+ครอบคลุมเอกสารการทดลอง
+Source Code ของ Capstone Dashboard
+และ Automated Logic Tests
+
+##### Actual GitHub Verification
+
+| Test ID | Verification | Result |
+|---|---|---|
+| GH-W04-T01 | Week 04 README content | PASS |
+| GH-W04-T02 | Markdown tables and Mermaid | PASS |
+| GH-W04-T03 | Dashboard project directory | PASS |
+| GH-W04-T04 | Source code and logic tests | PASS |
+| GH-W04-T05 | Source preparation script | PASS |
+| GH-W04-T06 | Dependency and build exclusions | PASS |
+| GH-W04-T07 | Original SDK and codec exclusions | PASS |
+| GH-W04-T08 | Local and remote commit matching | PASS |
+
+##### Published Project Structure
+
+```text
+labs/week04/ws28p-dashboard/
+├── .gitignore
+├── README.md
+├── index.html
+├── main.ts
+├── logic.ts
+├── style.css
+├── prepare.ps1
+├── tsconfig.json
+├── vite.config.ts
+└── tests/
+    └── logic.test.mjs
+```
+
+โครงสร้างข้างต้นแสดงไฟล์หลัก
+ของชิ้นงานที่พัฒนาขึ้น
+
+SDK และ Protocol Codec
+ต้นฉบับของผู้สอนสามารถเตรียมใหม่
+ผ่าน prepare.ps1
+
+โดยอ้างอิง Git Commit
+
+cfd230299612fdb3a2806a4e8721b7819738f92b
+
+ไม่ได้เผยแพร่ node_modules, dist
+หรือสำเนา SDK และ Codec
+ที่เตรียมจากต้นฉบับ
+
+##### Publication Summary
+
+| Parameter | Result |
+|---|---|
+| Git commit | Completed |
+| GitHub push | Completed |
+| Repository verification | PASS 8/8 |
+| Local and remote commit | Matching |
+| Exact portfolio commit SHA | Not recorded |
+| Evidence source | Experimenter confirmation |
+
+**GitHub Verification: PASS (8/8)**
+
+**Week 04 Publication: COMPLETED**
+
+#### 4.18.14 Week 04 Final Completion
+
+ดำเนินการทดลอง Week 04
+ตามแผนที่ปรับให้เหมาะสมกับ WS28P สำเร็จ
+
+รวมถึงการพัฒนา Capstone Dashboard
+การทดลองกับฮาร์ดแวร์จริง
+การตรวจสอบ Production Application
+และการเผยแพร่ Source Code บน GitHub
+
+ยังคงข้อจำกัดเกี่ยวกับ
+Volume และ Backlight NVS Persistence
+ที่ไม่ได้รับการยืนยัน
+
+**Week 04: COMPLETED WITH DOCUMENTED LIMITATIONS**
+
+**Next: Week 05**
+
+---
+
 
 ---
 ## Week 05
 
-### Learning Summary
+### Self-learning and Mini-Project Integration
 
-รอตรวจสอบเอกสารและขอบเขตเนื้อหาเพิ่มเติม
+### 5.1 Introduction
 
+Week 05 เป็นช่วงการเรียนรู้ด้วยตนเอง
+เพื่อทบทวนและสังเคราะห์ความรู้
+สำหรับจัดทำ Mini-Project 01
+
+ศึกษาหลักการทำงานของ Source Code
+และสถาปัตยกรรมของ Application
+
+โดยเชื่อมโยงกับผลการทดลองจริง
+จาก Week 01 ถึง Week 04
+
+### 5.2 Original Course References
+
+- [ND02 Course Schedule](https://github.com/drsanti/kmutt-nd69/blob/main/Schedule/ND2.md)
+
+- [ND02 Course Documents](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/README.md)
+
+- [Mini-Project 01 Requirements](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week06/README.md)
+
+- [Hardware Interface Workshop](https://github.com/drsanti/hardware-interface-workshop)
+
+Reference application commit:
+
+cfd230299612fdb3a2806a4e8721b7819738f92b
+
+### 5.3 Original Course Document Verification
+
+| Verification | Result |
+|---|---|
+| Online course schedule | Reviewed |
+| Session 5 topic | Mini-Project 1 self-study |
+| Session 5 date | 2026-11-07 |
+| ND02 course index | Reviewed |
+| Week 05 direct index link | Not found |
+| Online Week 05 README | Not accessible |
+| Local Week 05 documents | Pending inspection |
+| Week 06 Mini-Project requirements | Reviewed |
+
+ยังไม่สามารถยืนยันรายละเอียด
+Workshop เฉพาะของ Week 05
+
+กิจกรรมทบทวนที่กำหนดเพิ่มเติม
+จึงเป็น Proposed Self-learning Activities
+
+### 5.4 Learning Objectives
+
+- เข้าใจโครงสร้าง Application
+- เข้าใจ Communication Layer
+- เข้าใจการจัดการ Connection State
+- เข้าใจ Protocol Codec
+- เข้าใจ Runtime Capability
+- เข้าใจ Command Acknowledgement
+- วิเคราะห์ผลการทดลองและข้อจำกัด
+- สังเคราะห์ความรู้สำหรับ Mini-Project
+
+### 5.5 Proposed Self-learning Activities
+
+| Activity | Topic |
+|---|---|
+| 01 | Original Source Code Review |
+| 02 | Communication Architecture |
+| 03 | Application State Management |
+| 04 | Sensor-to-Actuator Control |
+| 05 | Software Testing |
+| 06 | AI-assisted Development |
+| 07 | Mini-Project Integration |
+
+กิจกรรมข้างต้นเป็นแผนการทบทวน
+ที่จัดทำเพิ่มเติมสำหรับ Learning Portfolio
+
+ไม่ใช่รายการ Workshop ต้นฉบับ
+ที่ได้รับการยืนยันจากผู้สอน
+
+### 5.6 Previous Learning Evidence
+
+| Week | Topic | Status |
+|---|---|---|
+| 01 | Web Dashboard | Completed |
+| 02 | Hardware Access and TypeScript | Completed |
+| 03 | Browser Hardware Communication | Completed |
+| 04 | Real Hardware Integration | Completed |
+
+ใช้ชิ้นงาน WS28P Smart Hardware Dashboard
+เป็นกรณีศึกษาสำหรับ Week 05
+
+### 5.7 Workshop 01: Original Source Code Review
+
+#### 5.7.1 Original Source Architecture
+
+| Layer | Responsibility |
+|---|---|
+| User Interface | Display and user interaction |
+| Application Logic | State and decision making |
+| BoardSession | Hardware connection |
+| Frame Codec | Binary framing |
+| Payload Codec | Protobuf encoding and decoding |
+| Physical Board | Sensor and actuator operation |
+
+```mermaid
+flowchart TD
+    A["User Interface"]
+    <--> B["Application Logic"]
+    B <--> C["BoardSession"]
+    C <--> D["Frame and Payload Codec"]
+    D <--> E["USB Serial or BLE"]
+    E <--> F["Physical Hardware"]
+```
+
+#### 5.7.2 Source Code References
+
+| Source | Responsibility |
+|---|---|
+| ex10-web-serial/main.ts | Application and UI |
+| sdk/session.ts | Session management |
+| sdk/browser.ts | Browser capability |
+| sdk/caps.ts | Hardware capability |
+| sdk/wire/frame.ts | Frame handling |
+| sdk/wire/boardInfo.ts | Board identity decoding |
+| sdk/wire/sfx.ts | Speaker commands |
+
+#### 5.7.3 Connection State
+
+```mermaid
+flowchart TD
+    A["Idle"] --> B["Picking"]
+    B --> C["Open"]
+    C --> D["Open and ready"]
+    D --> E["BoardInfo received"]
+    E --> F["Application active"]
+    F --> A
+    B --> A
+```
+
+Ready เป็นสถานะความพร้อม
+ที่แยกจาก Connection Status
+
+Application ต้องตรวจสอบข้อมูลบอร์ด
+ก่อนเปิดใช้งานส่วนควบคุมที่เกี่ยวข้อง
+
+#### 5.7.4 Command Acknowledgement
+
+```mermaid
+sequenceDiagram
+    participant A as Application
+    participant S as BoardSession
+    participant B as Physical Board
+
+    A->>S: Command
+    S->>B: Encoded Frame
+    B-->>S: Command ACK
+    S-->>A: Return Code
+```
+
+Command ACK เป็นผลตอบกลับ
+จากการประมวลผลคำสั่ง
+
+ไม่สามารถใช้แทนการตรวจสอบ
+Physical Output หรือ NVS Persistence
+#### 5.7.5 Local Source Review Results
+
+ดำเนินการศึกษาเอกสารและ Source Code
+ต้นฉบับของผู้สอน
+
+รวมถึงเปรียบเทียบกับ Source Code
+ของ WS28P Smart Hardware Dashboard v0.1
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W05-01-T01 | Inspect local course documents | PASS |
+| W05-01-T02 | Verify original application commit | PASS |
+| W05-01-T03 | Inspect original SDK structure | PASS |
+| W05-01-T04 | Review ex10 application source | PASS |
+| W05-01-T05 | Review BoardSession source | PASS |
+| W05-01-T06 | Review ACK implementation | PASS |
+| W05-01-T07 | Review Capstone source | PASS |
+| W05-01-T08 | Compare original and derived application | PASS |
+
+##### Review Summary
+
+| Parameter | Result |
+|---|---|
+| Total review items | 8 |
+| Completed | 8 |
+| Pending | 0 |
+| Reported completion rate | 100% |
+| Local document output | Not recorded |
+| Detailed source inspection output | Not recorded |
+| Evidence | Learner confirmation |
+
+#### 5.7.6 Learning Reflection
+
+จากการศึกษา Source Code
+สามารถอธิบายการแบ่งหน้าที่ระหว่าง
+User Interface, Application Logic,
+Communication Layer และ Protocol Codec
+
+เข้าใจการใช้ BoardSession
+สำหรับจัดการการเชื่อมต่อฮาร์ดแวร์
+
+และการรับส่งข้อมูลผ่าน Frame
+ที่มี Message Type และ Sequence Number
+
+การเปรียบเทียบกับ Capstone
+ช่วยให้เห็นแนวทางนำ SDK ต้นฉบับ
+มาประยุกต์ใช้กับ Application
+ที่รับข้อมูลจากเซนเซอร์หลายประเภท
+
+การตรวจสอบ Command ACK
+ต้องแยกจากการสังเกต Physical Output
+และการตรวจสอบ Parameter Persistence
+
+#### 5.7.7 Workshop Conclusion
+
+ดำเนินการศึกษาและทบทวน Source Code
+ครบทั้ง 8 รายการตามที่กำหนด
+
+ไม่ได้บันทึกผลการอ่าน Source Code
+รายบรรทัดเพิ่มเติม
+
+ผลการศึกษาจึงอ้างอิง
+การยืนยันจากผู้ศึกษา
+
+**Source Code Review: REPORTED PASS (8/8)**
+
+**Dependency Installation: NOT PERFORMED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+### 5.8 Workshop 02: Communication Architecture
+
+#### 5.8.1 Introduction
+
+ศึกษาสถาปัตยกรรมการสื่อสารข้อมูล
+ระหว่าง Web Application และ Embedded Device
+
+โดยใช้ Protocol Codec
+ต้นฉบับของผู้สอน
+
+ทำการทดลอง Encoding และ Decoding
+โดยไม่เชื่อมต่อฮาร์ดแวร์
+
+กิจกรรมนี้เป็น Self-learning Activity
+สำหรับทบทวนความรู้จาก Week 03 และ Week 04
+
+#### 5.8.2 Learning Objectives
+
+- เข้าใจ Binary Communication
+- เข้าใจหน้าที่ของ Protobuf
+- เข้าใจ COBS Encoding และ Decoding
+- เข้าใจ CRC16 Error Detection
+- เข้าใจ Binary Frame Structure
+- เข้าใจ Streaming Frame Decoder
+- สามารถทดลอง Protocol Codec
+- สามารถอธิบายการปฏิเสธข้อมูลที่เสียหาย
+
+#### 5.8.3 Original Source References
+
+Repository:
+
+[hardware-interface-workshop](https://github.com/drsanti/hardware-interface-workshop)
+
+Reference commit:
+
+cfd230299612fdb3a2806a4e8721b7819738f92b
+
+| File | Responsibility |
+|---|---|
+| sdk/wire/frame.ts | Frame encoding and streaming decoding |
+| sdk/wire/cobs.ts | COBS encoding and decoding |
+| sdk/wire/crc16.ts | CRC-16/XMODEM calculation |
+
+ใช้ Source Code ต้นฉบับที่เตรียมไว้
+ใน Capstone Project ของ Week 04
+
+ไม่ได้แก้ไข Protocol Codec
+
+#### 5.8.4 Communication Architecture
+
+```mermaid
+flowchart TD
+    A["Application data"]
+    --> B["Protobuf payload"]
+
+    B --> C["Binary frame"]
+    C --> D["CRC16"]
+    D --> E["COBS encoding"]
+
+    E --> F["USB Serial or BLE"]
+
+    F --> G["COBS decoding"]
+    G --> H["CRC verification"]
+    H --> I["Payload decoding"]
+    I --> J["Application state"]
+```
+
+การสื่อสารประกอบด้วย
+Transport Layer, Framing Layer
+และ Payload Encoding
+
+แต่ละส่วนทำหน้าที่แตกต่างกัน
+
+#### 5.8.5 Binary Frame Structure
+
+| Field | Size |
+|---|---:|
+| Message Type | 1 byte |
+| Sequence Number | 2 bytes |
+| Payload Length | 2 bytes |
+| Payload | N bytes |
+| CRC16 | 2 bytes |
+
+Frame body length:
+
+$$
+L=7+N
+$$
+
+Sequence Number, Payload Length
+และ CRC16 ใช้ Little-endian
+
+On-wire structure:
+
+```text
+0x00 | COBS encoded frame body | 0x00
+```
+
+#### 5.8.6 CRC16 Error Detection
+
+Source Code ใช้ CRC-16/XMODEM
+
+| Parameter | Value |
+|---|---|
+| Polynomial | 0x1021 |
+| Initial value | 0x0000 |
+| Standard test input | 123456789 |
+| Expected CRC | 0x31C3 |
+
+CRC16 ใช้ตรวจจับความผิดพลาด
+ของข้อมูลใน Frame
+
+ไม่ได้ทำหน้าที่แก้ไขข้อมูลที่เสียหาย
+
+#### 5.8.7 COBS Encoding and Decoding
+
+Synthetic input:
+
+```text
+17, 0, 34, 0, 51
+```
+
+Expected encoded data:
+
+```text
+2, 17, 2, 34, 2, 51
+```
+
+Expected decoded data:
+
+```text
+17, 0, 34, 0, 51
+```
+
+COBS ทำให้ข้อมูลที่เข้ารหัส
+ไม่มีค่า 0x00 ภายใน
+
+จึงสามารถใช้ 0x00
+เป็น Frame Delimiter ได้
+
+#### 5.8.8 Synthetic Frame Experiment
+
+| Parameter | Test Value |
+|---|---|
+| Message Type | 0x7E |
+| Sequence | 42 |
+| Payload | 10, 0, 20, 30 |
+| Payload length | 4 bytes |
+| Frame body length | 11 bytes |
+
+ข้อมูลที่ใช้เป็น Synthetic Test Data
+
+ไม่ใช่ข้อมูลจากบอร์ดจริง
+หรือคำสั่งที่ส่งไปยัง Firmware
+
+#### 5.8.9 Streaming Frame Decoder
+
+```mermaid
+sequenceDiagram
+    participant S as Data Stream
+    participant D as FrameDecoder
+    participant A as Application
+
+    S->>D: Partial frame
+    Note over D: Store incomplete bytes
+    S->>D: Remaining bytes
+    D->>D: Validate length and CRC
+    D->>A: Valid complete frame
+```
+
+FrameDecoder สามารถเก็บข้อมูล
+ที่ยังไม่ครบ Frame ไว้ชั่วคราว
+
+และส่งคืน Frame
+เมื่อได้รับข้อมูลครบและผ่านการตรวจสอบ
+
+#### 5.8.10 Corrupted Frame Verification
+
+```mermaid
+flowchart TD
+    A["Encoded frame"]
+    --> B["Change one payload byte"]
+
+    B --> C["Keep original CRC"]
+    C --> D["COBS encode again"]
+    D --> E["FrameDecoder"]
+
+    E --> F{"CRC valid?"}
+    F -->|Yes| G["Accept"]
+    F -->|No| H["Reject"]
+```
+
+การทดลองเปลี่ยนข้อมูล Payload
+โดยไม่คำนวณ CRC ใหม่
+
+เพื่อศึกษาการปฏิเสธข้อมูล
+ที่ไม่ผ่านการตรวจสอบ
+
+#### 5.8.11 Experimental Environment
+
+| Parameter | Configuration |
+|---|---|
+| Application | WS28P Smart Hardware Dashboard |
+| Development URL | localhost:5176 |
+| Runtime | Chrome browser |
+| Tools | Existing Vite+ |
+| Test execution | Browser Developer Console |
+| Codec | Original instructor SDK |
+| Physical board connection | Not required |
+| Dependency installation | Not performed |
+| Firmware flashing | Not performed |
+
+#### 5.8.12 Actual Protocol Test Results
+
+ดำเนินการทดลอง Protocol Codec
+ต้นฉบับของผู้สอนผ่าน Browser Console
+
+ใช้ WS28P Smart Hardware Dashboard
+เป็นสภาพแวดล้อมสำหรับการทดลอง
+
+Development URL: http://localhost:5176/
+
+##### Actual CRC16 Results
+
+| Parameter | Original | Modified |
+|---|---|---|
+| Input | 123456789 | 123456788 |
+| CRC16 decimal | 12739 | 8674 |
+| CRC16 hexadecimal | 0x31C3 | 0x21E2 |
+| Different | - | true |
+
+ผล CRC16 ของข้อมูลต้นฉบับ
+ตรงกับ Standard Test Vector
+
+เมื่อเปลี่ยนข้อมูล
+ค่า CRC เปลี่ยนแปลงตามข้อมูลที่ใช้ทดสอบ
+
+##### Actual COBS Results
+
+```text
+Original:      [17, 0, 34, 0, 51]
+Encoded:       [2, 17, 2, 34, 2, 51]
+Decoded:       [17, 0, 34, 0, 51]
+Contains zero: false
+Round trip:    true
+```
+
+| Verification | Actual Result |
+|---|---|
+| Original data length | 5 bytes |
+| Encoded data length | 6 bytes |
+| Decoded data length | 5 bytes |
+| Zero byte in encoded data | false |
+| Data recovery | true |
+
+สามารถถอดรหัสข้อมูล
+กลับเป็นข้อมูลต้นฉบับได้ครบถ้วน
+
+##### Actual Automated Protocol Test Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W05-02-T01 | CRC16 standard vector | PASS |
+| W05-02-T02 | CRC detects changed input | PASS |
+| W05-02-T03 | COBS removes zero delimiters | PASS |
+| W05-02-T04 | COBS round trip | PASS |
+| W05-02-T05 | Frame delimiters | PASS |
+| W05-02-T06 | Frame encode/decode | PASS |
+| W05-02-T07 | Fragmented frame recovery | PASS |
+| W05-02-T08 | Multiple frames | PASS |
+| W05-02-T09 | Corrupted frame rejected | PASS |
+| W05-02-T10 | Recovery after corrupted frame | PASS |
+
+##### Actual Browser Console Summary
+
+```text
+Protocol tests: 10/10
+Hardware commands sent: 0
+```
+
+##### Test Summary
+
+| Parameter | Actual Result |
+|---|---:|
+| Total tests | 10 |
+| Passed | 10 |
+| Failed | 0 |
+| Pass rate | 100% |
+| Hardware commands sent | 0 |
+
+```mermaid
+xychart-beta
+    title "Week 05 Protocol Verification"
+    x-axis ["CRC16", "COBS", "Binary Frame"]
+    y-axis "Passed tests" 0 --> 6
+    bar [2, 2, 6]
+```
+
+#### 5.8.13 Discussion
+
+ผลการทดลองแสดงให้เห็นว่า
+Protocol Codec ต้นฉบับสามารถเข้ารหัส
+และถอดรหัสข้อมูลได้ตามกรณีที่กำหนด
+
+CRC16 สามารถตรวจจับ
+การเปลี่ยนแปลงข้อมูลในกรณีที่ทดลอง
+
+COBS สามารถเข้ารหัสข้อมูล
+โดยไม่มี Zero Byte ภายใน
+
+FrameDecoder สามารถจัดการ
+ข้อมูลที่แบ่งเป็นหลายช่วง
+
+รวมถึงกรณีที่ได้รับหลาย Frame
+ภายในข้อมูลชุดเดียวกัน
+
+เมื่อได้รับ Frame ที่ CRC ไม่ถูกต้อง
+Decoder สามารถปฏิเสธ Frame ดังกล่าว
+
+และรับ Frame ที่ถูกต้องในครั้งถัดไปได้
+
+ผลการทดลองช่วยให้เข้าใจกลไก
+การสื่อสารของ Dashboard
+ที่พัฒนาขึ้นใน Week 04
+
+#### 5.8.14 Limitations
+
+| Verification | Status |
+|---|---|
+| CRC16 standard vector | PASS |
+| COBS round trip | PASS |
+| Fragmented frame | PASS |
+| Multiple frames | PASS |
+| Selected corruption rejection | PASS |
+| Decoder recovery | PASS |
+| Physical serial transmission | Not tested |
+| Physical BLE transmission | Not tested |
+| Transmission latency | Not measured |
+| Bit error rate | Not measured |
+| Protobuf message semantics | Not tested |
+| Exhaustive corruption testing | Not performed |
+
+การทดลองใช้ Synthetic Data
+
+ไม่ได้ส่งข้อมูลไปยังบอร์ดจริง
+และไม่ได้ทดสอบความผิดพลาดทุกประเภท
+
+#### 5.8.15 Laboratory Conclusion
+
+Workshop 02 ศึกษา Communication Architecture
+โดยใช้ Protocol Codec ต้นฉบับของผู้สอน
+
+ผลการทดลองผ่านครบทั้ง 10 รายการ
+
+สามารถอธิบายหน้าที่ของ CRC16, COBS
+Binary Frame และ Streaming Decoder ได้
+
+**Offline Protocol Verification: PASS (10/10)**
+
+**Hardware Commands Sent: 0**
+
+**Original Protocol Codec Modification: NOT PERFORMED**
+
+**Dependency Installation: NOT PERFORMED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+---
+### 5.9 Workshop 03: Application State Management
+
+#### 5.9.1 Introduction
+
+ศึกษาการจัดการสถานะของ Application
+ที่เชื่อมต่อกับ Embedded Device
+
+โดยใช้ BoardSession และ Capability
+จาก Source Code ต้นฉบับของผู้สอน
+
+ร่วมกับ Application State
+ของ WS28P Smart Hardware Dashboard
+
+#### 5.9.2 Learning Objectives
+
+- เข้าใจ Connection State
+- เข้าใจ Session Ready Flag
+- เข้าใจ Runtime BoardInfo
+- เข้าใจ Capability Bitmask
+- เข้าใจ Conditional UI Rendering
+- เข้าใจ Command Busy Guard
+- สามารถตรวจสอบ DOM State
+- สามารถทดสอบ Application Logic
+
+#### 5.9.3 Source Code References
+
+Original repository:
+
+[hardware-interface-workshop](https://github.com/drsanti/hardware-interface-workshop)
+
+Reference commit:
+
+cfd230299612fdb3a2806a4e8721b7819738f92b
+
+| File | Source | Responsibility |
+|---|---|---|
+| sdk/session.ts | Instructor | Session management |
+| sdk/caps.ts | Instructor | Capability checking |
+| main.ts | Capstone | Application state |
+| logic.ts | Capstone | Application guards |
+| index.html | Capstone | UI structure |
+
+#### 5.9.4 Connection State
+
+| Status | Description |
+|---|---|
+| idle | Not connected |
+| picking | Selecting an interface |
+| open | Transport opened |
+| error | Connection error |
+
+Ready เป็น Boolean Flag
+ที่แยกจาก Connection Status
+
+USB Serial settle time:
+
+2500 milliseconds
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Picking: Connect
+    Picking --> Idle: Cancel
+    Picking --> Open: Port opened
+    Picking --> Error: Failed
+    Open --> Idle: Disconnect
+    Error --> Picking: Connect again
+```
+
+#### 5.9.5 Application State Variables
+
+| Variable | Responsibility |
+|---|---|
+| board | Serial session |
+| info | Runtime BoardInfo |
+| busy | Pending command state |
+| transitioning | Connection transition |
+| generation | Connection lifecycle identity |
+| armed | Shake detection state |
+| lastImu | Latest IMU reception time |
+| lastBattery | Latest battery reception time |
+
+Application State ใช้ควบคุม
+การแสดงผลและสิทธิ์การส่งคำสั่ง
+
+#### 5.9.6 Runtime Capability
+
+| Capability | Bit | WS28P | ES3C28P |
+|---|---|---|---|
+| LED | 0x01 | No | Yes |
+| MIC | 0x02 | No | Yes |
+| IMU | 0x04 | Yes | No |
+| RTC | 0x08 | Yes | No |
+| BATT | 0x10 | Yes | Yes |
+| BTN | 0x20 | Yes | Yes |
+
+WS28P capability mask:
+
+0x3C
+
+ES3C28P capability mask:
+
+0x33
+
+ใช้ Bitwise AND
+ตรวจสอบ Feature แต่ละรายการ
+
+เมื่อยังไม่มี BoardInfo
+จะถือว่า Capability ยังไม่ทราบ
+
+#### 5.9.7 Command Eligibility
+
+```mermaid
+flowchart TD
+    A["Command request"]
+    --> B{"Application ready?"}
+
+    B -->|No| X["Block command"]
+    B -->|Yes| C{"Hardware is WS28P?"}
+
+    C -->|No| X
+    C -->|Yes| D{"Command busy?"}
+
+    D -->|Yes| X
+    D -->|No| E["Allow command"]
+```
+
+Application ตรวจสอบ
+ความพร้อมของ Session
+
+รุ่นฮาร์ดแวร์ และ Busy State
+ก่อนอนุญาตให้ส่งคำสั่ง
+
+คำสั่ง TimeSync
+ต้องตรวจสอบ CAP.RTC เพิ่มเติม
+
+#### 5.9.8 State Cleanup
+
+เมื่อยกเลิกการเชื่อมต่อ
+
+Application จะล้าง BoardInfo
+ข้อมูล Battery และ IMU
+ข้อมูล RTC และประวัติปุ่ม
+
+รวมถึงปิด Automatic Beep
+
+เพื่อป้องกันการนำข้อมูลเก่า
+มาแสดงเป็นข้อมูลสด
+
+#### 5.9.9 Experimental Environment
+
+| Parameter | Configuration |
+|---|---|
+| Application | WS28P Smart Hardware Dashboard |
+| Development URL | localhost:5176 |
+| Runtime | Chrome |
+| Test execution | Browser Console |
+| Instructor SDK | Existing local copy |
+| Physical board | Not required |
+| Hardware commands | Not sent by test script |
+| Dependency installation | Not performed |
+| Firmware flashing | Not performed |
+
+#### 5.9.10 Actual Application State Test Results
+
+ดำเนินการทดลอง Application State Management
+โดยใช้ SDK ต้นฉบับของผู้สอน
+ร่วมกับ WS28P Smart Hardware Dashboard v0.1
+
+ทดลองผ่าน Browser Console
+และตรวจสอบพฤติกรรมของ User Interface
+
+##### Automated State Test Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W05-03-T01 | Original BoardSession initial state | PASS |
+| W05-03-T02 | Dashboard idle state | PASS |
+| W05-03-T03 | Hardware panels hidden | PASS |
+| W05-03-T04 | Disconnected command controls | PASS |
+| W05-03-T05 | Missing identity denies capabilities | PASS |
+| W05-03-T06 | WS28P capability agreement | PASS |
+| W05-03-T07 | ES3C28P capability agreement | PASS |
+| W05-03-T08 | Not ready blocks commands | PASS |
+| W05-03-T09 | Unknown model blocks commands | PASS |
+| W05-03-T10 | Wrong board blocks commands | PASS |
+| W05-03-T11 | Busy state blocks commands | PASS |
+| W05-03-T12 | Ready WS28P permits command | PASS |
+
+##### Manual State Test
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W05-03-T13 | Cancel picker and return to idle | PASS |
+
+##### Command Eligibility Verification
+
+| Scenario | Expected permission | Reported result |
+|---|---|---|
+| Session not ready | Blocked | PASS |
+| Unknown hardware model | Blocked | PASS |
+| ES3C28P model | Blocked | PASS |
+| Command busy | Blocked | PASS |
+| Ready WS28P without busy command | Allowed | PASS |
+
+การปฏิเสธคำสั่งสำหรับ ES3C28P
+เป็นข้อกำหนดของ Capstone รุ่นปัจจุบัน
+
+ไม่ได้หมายความว่าบอร์ด ES3C28P
+ไม่สามารถรองรับคำสั่งควบคุมอุปกรณ์ได้
+
+##### Test Summary
+
+| Parameter | Result |
+|---|---:|
+| Automated tests | 12 |
+| Automated tests passed | 12 |
+| Manual tests | 1 |
+| Manual tests passed | 1 |
+| Total tests | 13 |
+| Reported passed | 13 |
+| Reported failed | 0 |
+| Reported pass rate | 100% |
+
+```mermaid
+xychart-beta
+    title "Application State Verification"
+    x-axis ["Automated", "Manual"]
+    y-axis "Passed tests" 0 --> 12
+    bar [12, 1]
+```
+
+##### Evidence Classification
+
+| Evidence | Status |
+|---|---|
+| Automated State Test results | Learner confirmed |
+| Device Picker cancellation | Learner confirmed |
+| Detailed Console output | Not recorded |
+| Physical device commands | Not part of this experiment |
+
+ผลการทดลองได้รับการยืนยัน
+จากผู้ศึกษาครบทั้ง 13 รายการ
+
+ไม่ได้บันทึก Console Output
+รายกรณีเพิ่มเติม
+
+#### 5.9.11 Discussion
+
+ผลการทดลองแสดงให้เห็นว่า
+Application สามารถจัดการสถานะเริ่มต้น
+และเงื่อนไขการอนุญาตคำสั่งได้
+
+การใช้ Runtime Capability
+ช่วยให้ User Interface สอดคล้อง
+กับความสามารถของฮาร์ดแวร์
+
+เมื่อยังไม่มี BoardInfo
+Application จะไม่เปิดใช้งาน
+ความสามารถของบอร์ดโดยอาศัยข้อมูลสมมติ
+
+การใช้ Command Guard
+ช่วยป้องกันการส่งคำสั่ง
+ในสถานะที่ไม่เหมาะสม
+
+ส่วนการทดลอง Cancel Device Picker
+แสดงให้เห็นว่า Application
+สามารถกลับสู่สถานะ idle ได้
+
+หลักการดังกล่าวมีความสำคัญ
+ต่อการพัฒนา IoT Dashboard
+และระบบควบคุมอุปกรณ์ผ่าน Browser
+
+#### 5.9.12 Limitations
+
+| Verification | Status |
+|---|---|
+| Initial application state | Reported PASS |
+| Capability fixture evaluation | Reported PASS |
+| Command eligibility logic | Reported PASS |
+| Device Picker cancellation | Reported PASS |
+| Detailed Console output | Not recorded |
+| Physical ES3C28P connection | Not tested |
+| Physical device command execution | Not tested in this activity |
+| Command concurrency under stress | Not tested |
+| Unexpected USB removal | Not tested |
+| All connection failure scenarios | Not tested |
+| Firmware modification | Not performed |
+
+การทดลองมุ่งเน้นการตรวจสอบ
+Application Logic และ UI State
+
+ไม่ได้ใช้ข้อมูลสังเคราะห์
+เป็นหลักฐานแทนการทำงาน
+ของฮาร์ดแวร์จริง
+
+#### 5.9.13 Laboratory Conclusion
+
+Workshop 03 ศึกษาการจัดการสถานะ
+ของ Application ที่เชื่อมต่อฮาร์ดแวร์
+
+ครอบคลุม Connection State,
+Runtime Capability,
+Conditional User Interface
+และ Command Eligibility
+
+ผู้ศึกษายืนยันผลผ่านครบ
+ทั้ง 13 รายการ
+
+**Application State Verification: REPORTED PASS (13/13)**
+
+**Automated State Tests: REPORTED PASS (12/12)**
+
+**Manual State Test: REPORTED PASS (1/1)**
+
+**Detailed Console Output: NOT RECORDED**
+
+**Dependency Installation: NOT PERFORMED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+**Next: Sensor-to-Actuator Control**
+
+---
+### 5.10 Workshop 04: Sensor-to-Actuator Control
+
+#### 5.10.1 Introduction
+
+ศึกษาการนำข้อมูลจากเซนเซอร์
+มาประมวลผลเพื่อสร้างเหตุการณ์
+
+และใช้เหตุการณ์เป็นเงื่อนไข
+ในการสร้างคำสั่งควบคุม Actuator
+
+ใช้ ex21-imu-shake ต้นฉบับของผู้สอน
+และ WS28P Smart Hardware Dashboard v0.1
+เป็นกรณีศึกษา
+
+กิจกรรมนี้เป็น Self-learning Activity
+ที่จัดทำเพิ่มเติมสำหรับ Mini-Project 01
+
+#### 5.10.2 Learning Objectives
+
+- เข้าใจ Sensor-to-Actuator Architecture
+- เข้าใจการถอดรหัสข้อมูล IMU
+- สามารถคำนวณ Acceleration Magnitude
+- เข้าใจ Threshold และ Hysteresis
+- เข้าใจ Armed State และ Rearm
+- เข้าใจ Event-driven Control
+- เข้าใจ Automatic Action และ Command Guard
+- สามารถสร้าง SFX Command Payload
+- เข้าใจ Command ACK และ Physical Output
+
+#### 5.10.3 Original Source References
+
+Repository:
+
+[hardware-interface-workshop](https://github.com/drsanti/hardware-interface-workshop)
+
+Reference commit:
+
+cfd230299612fdb3a2806a4e8721b7819738f92b
+
+Original example:
+
+[ex21-imu-shake](https://github.com/drsanti/hardware-interface-workshop/tree/cfd2302/demos/src/pages/ex21-imu-shake)
+
+| Source File | Responsibility |
+|---|---|
+| useShakeSfx.ts | Shake event and sound action |
+| imu.ts | IMU decoding and magnitude |
+| sfx.ts | Speaker command encoding |
+| frame.ts | Command framing |
+| led.ts | Command ACK decoding |
+| session.ts | Command transmission and ACK handling |
+| logic.ts | Capstone detection and command guards |
+| main.ts | Integrated application behavior |
+
+#### 5.10.4 Sensor-to-Actuator Architecture
+
+```mermaid
+flowchart TD
+    A["Physical Sensor"]
+    --> B["IMU Message"]
+
+    B --> C["Decode IMU"]
+    C --> D["Calculate Magnitude"]
+    D --> E["Threshold Detection"]
+    E --> F["Shake Event"]
+
+    F --> G["Shake Counter"]
+    F --> H["Automatic Action Policy"]
+
+    H --> I["Command Guard"]
+    I --> J["Encode SfxCmd"]
+    J --> K["Serial Transport"]
+    K --> L["Physical Speaker"]
+    K --> M["Command ACK"]
+```
+
+แผนภาพแสดงสถาปัตยกรรม
+ของระบบที่เชื่อมต่อกับฮาร์ดแวร์
+
+การทดลอง Offline ในกิจกรรมนี้
+จะหยุดอยู่ที่การสร้างข้อมูลคำสั่ง
+และตรวจสอบ Codec
+
+ไม่ได้ส่งคำสั่งผ่าน Serial Transport
+
+#### 5.10.5 Acceleration Magnitude
+
+ขนาดเวกเตอร์ความเร่งคำนวณจาก
+
+$$
+|a|=\sqrt{a_x^2+a_y^2+a_z^2}
+$$
+
+กำหนดข้อมูลสังเคราะห์ดังนี้
+
+| Axis | Value |
+|---|---:|
+| X | 6 m/s² |
+| Y | 8 m/s² |
+| Z | 0 m/s² |
+
+Expected magnitude:
+
+$$
+|a|=\sqrt{6^2+8^2+0^2}
+$$
+
+$$
+|a|=10\ m/s^2
+$$
+
+ใช้ accelMagnitude()
+จาก Source Code ต้นฉบับ
+
+ข้อมูลที่กำหนดขึ้น
+ไม่ใช่ผลการวัด IMU จริง
+
+#### 5.10.6 Threshold and Hysteresis
+
+| Parameter | Configuration |
+|---|---:|
+| Default threshold | 18 m/s² |
+| Capstone threshold range | 16-40 m/s² |
+| Rearm ratio | 0.7 |
+| Rearm threshold at default | 12.6 m/s² |
+| Initial armed state | false |
+
+Trigger condition:
+
+$$
+|a|\geq T
+$$
+
+ระบบต้องอยู่ในสถานะ Armed
+จึงจะตรวจจับเหตุการณ์ใหม่ได้
+
+Rearm condition:
+
+$$
+|a|<0.7T
+$$
+
+การใช้ Hysteresis
+ช่วยป้องกันการตรวจจับซ้ำ
+ขณะที่ค่าความเร่งยังอยู่ระดับสูง
+
+#### 5.10.7 Shake Detection State
+
+```mermaid
+stateDiagram-v2
+    [*] --> NotArmed
+
+    NotArmed --> Armed: Below rearm threshold
+
+    Armed --> NotArmed: At or above trigger threshold
+
+    NotArmed --> NotArmed: Continuous high sample
+
+    Armed --> Armed: Below trigger threshold
+```
+
+เมื่อเกิด Shake Event
+Application จะเพิ่ม Shake Counter
+
+แต่การตรวจจับเหตุการณ์
+ไม่ได้หมายความว่ามีการส่งคำสั่งเสียง
+สำเร็จทุกครั้ง
+
+#### 5.10.8 Synthetic Motion Sequence
+
+กำหนด Threshold เท่ากับ 18 m/s²
+
+| Sample | Magnitude | Expected Armed | Expected Trigger | Expected Count |
+|---|---:|---|---|---:|
+| 1 | 20 | false | false | 0 |
+| 2 | 9.81 | true | false | 0 |
+| 3 | 18 | false | true | 1 |
+| 4 | 24 | false | false | 1 |
+| 5 | 12.6 | false | false | 1 |
+| 6 | 12 | true | false | 1 |
+| 7 | 20 | false | true | 2 |
+| 8 | 9.81 | true | false | 2 |
+
+```mermaid
+xychart-beta
+    title "Synthetic Acceleration Sequence"
+    x-axis ["1","2","3","4","5","6","7","8"]
+    y-axis "Acceleration (m/s2)" 0 --> 30
+    line [20, 9.81, 18, 24, 12.6, 12, 20, 9.81]
+    line [18, 18, 18, 18, 18, 18, 18, 18]
+    line [12.6, 12.6, 12.6, 12.6, 12.6, 12.6, 12.6, 12.6]
+```
+
+ตารางและกราฟแสดงข้อมูล
+ที่กำหนดสำหรับการทดลอง
+
+ยังไม่ใช่ผลทดสอบที่ได้รับจริง
+
+#### 5.10.9 Automatic Action and Command Guard
+
+```mermaid
+flowchart TD
+    A["Detected Shake"]
+    --> B["Increment Counter"]
+
+    B --> C{"Automatic Beep enabled?"}
+
+    C -->|No| D["No command"]
+
+    C -->|Yes| E{"Command allowed?"}
+
+    E -->|No| D
+
+    E -->|Yes| F["Create Beep command"]
+```
+
+Application แยก Shake Detection
+ออกจาก Speaker Control
+
+กำหนดให้การสร้างคำขอส่งเสียง
+ต้องผ่านเงื่อนไข Automatic Beep,
+Application Ready,
+Hardware Model และ Busy State
+
+ในชุดทดสอบ Offline
+มีการนำเงื่อนไขดังกล่าว
+มาสร้าง Test Harness แยกต่างหาก
+
+ไม่ได้เรียก send() ของ main.ts
+หรือเปิด Serial Connection
+
+#### 5.10.10 Original and Derived Implementation
+
+| Feature | Original ex21 | Capstone v0.1 |
+|---|---|---|
+| IMU input | Supported | Supported |
+| Default threshold | 18 | 18 |
+| Rearm ratio | 0.7 | 0.7 |
+| Initial detector | Armed | Not armed |
+| Automatic Beep | On detection | User-selectable |
+| Busy handling | Local hook | Shared guard |
+| ACK result display | Not explicit in hook | Command log |
+| Stale IMU auto-disable | Not found in hook | Implemented |
+
+Capstone พัฒนาต่อยอด
+จากหลักการของ Source Code ผู้สอน
+
+โดยเพิ่มการจัดการสถานะ
+และการตรวจสอบเงื่อนไขของคำสั่ง
+
+#### 5.10.11 Command Encoding
+
+| Parameter | Synthetic Test Value |
+|---|---|
+| Message type | 0x84 |
+| Preset | BEEP |
+| Preset value | 2 |
+| Requested volume | 10 |
+| Requested loops | 1 |
+| Frame sequence | 42 |
+
+ใช้ encodeSfxPlay()
+จาก SDK ต้นฉบับ
+
+นำ Payload ไปสร้าง Binary Frame
+ด้วย frameEncode()
+
+และตรวจสอบข้อมูล
+ด้วย FrameDecoder
+
+ไม่มีการส่ง Frame ไปยัง Firmware
+
+#### 5.10.12 Command ACK
+
+| Evidence | Meaning |
+|---|---|
+| Shake counter | Detected event |
+| Encoded command | Command representation |
+| rc=0 from actual board | Firmware-reported success |
+| rc nonzero from actual board | Firmware-reported unsuccessful result |
+| ACK timeout | Outcome unconfirmed |
+| Physical sound | Observable actuator response |
+
+การทดลองใช้ Synthetic ACK Payload
+เพื่อศึกษาการทำงานของ decodeCmdAck()
+
+ข้อมูล ACK ที่สร้างขึ้น
+ไม่ได้มาจาก Firmware จริง
+
+#### 5.10.13 Experimental Environment
+
+| Parameter | Configuration |
+|---|---|
+| Application | WS28P Smart Hardware Dashboard v0.1 |
+| Development URL | localhost:5176 |
+| Runtime | Chrome |
+| Test execution | Browser Console |
+| SDK | Original instructor source |
+| Application logic | Derived Capstone logic |
+| Test data | Synthetic |
+| Physical hardware connection | Not required |
+| Dependency installation | Not performed |
+| Firmware flashing | Not performed |
+
+#### 5.10.14 Actual Sensor-to-Actuator Test Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W05-04-T01 | Synthetic IMU payload decoded | Pending |
+| W05-04-T02 | Acceleration magnitude | Pending |
+| W05-04-T03 | Unarmed high sample blocked | Pending |
+| W05-04-T04 | Low sample arms detector | Pending |
+| W05-04-T05 | Threshold equality triggers | Pending |
+| W05-04-T06 | Repeated high sample blocked | Pending |
+| W05-04-T07 | Rearm equality does not arm | Pending |
+| W05-04-T08 | Below rearm threshold arms | Pending |
+| W05-04-T09 | Second shake after rearm | Pending |
+| W05-04-T10 | Invalid sensor values rejected | Pending |
+| W05-04-T11 | Automatic command guards | Pending |
+| W05-04-T12 | Beep command payload | Pending |
+| W05-04-T13 | SFX command frame round trip | Pending |
+| W05-04-T14 | Synthetic ACK return code decoding | Pending |
+
+Actual Console output: Pending.
+
+#### 5.10.15 Discussion
+
+การควบคุมแบบ Sensor-to-Actuator
+ประกอบด้วยการรับข้อมูล
+
+การประมวลผลเงื่อนไข
+การสร้างเหตุการณ์
+และการสร้างคำสั่งควบคุม
+
+การใช้ Threshold และ Hysteresis
+ช่วยจัดการเหตุการณ์จากเซนเซอร์
+
+Command Guard ช่วยตรวจสอบ
+ความพร้อมก่อนส่งคำสั่ง
+
+ผลอภิปรายจากการทดลองจริง
+จะเพิ่มเติมหลังได้รับ Console Output
+
+#### 5.10.16 Application to Digital Twin
+
+```mermaid
+flowchart LR
+    A["Physical Sensor"]
+    --> B["Digital State"]
+
+    B --> C["Decision Logic"]
+    C --> D["Actuator Command"]
+    D --> E["Physical Actuator"]
+
+    E --> F["Physical Response"]
+```
+
+แนวคิดนี้สามารถนำไปประยุกต์ใช้
+กับระบบควบคุมอัตโนมัติ
+
+ตัวอย่างเช่น
+
+- Motor vibration warning
+- Conveyor sensor-triggered control
+- Robot motion monitoring
+- Machine condition monitoring
+- Event-driven Digital Twin
+
+การประยุกต์ดังกล่าวเป็นแนวทางต่อยอด
+ยังไม่ได้ทดสอบในระบบอุตสาหกรรมจริง
+
+#### 5.10.17 Limitations
+
+- ใช้ข้อมูล IMU สังเคราะห์
+- ไม่ได้วัดค่าจากเซนเซอร์จริงในรอบนี้
+- ไม่ได้เชื่อมต่อ Serial Port
+- ไม่ได้ส่ง SFX Command ไปยัง Firmware
+- ไม่ได้ทดสอบ Physical Speaker Response
+- ACK ที่ใช้เป็น Synthetic Fixture
+- ไม่ได้ทดสอบ writeAcked lifecycle จริง
+- ไม่ได้ทดสอบ Concurrency ทุกกรณี
+- ไม่ได้วัด End-to-end Latency
+- ไม่ได้แก้ไข Source Code หรือ Firmware
+
+#### 5.10.18 Laboratory Conclusion
+
+Sensor-to-Actuator source review: Prepared.
+
+Offline codec and logic experiment: Pending.
+
+Physical hardware integration: Not tested in this activity.
+
+Firmware flashing: Not performed.
+
+---
+
+### 5.11 Workshop 05: Software Testing
+
+#### 5.11.1 Introduction
+
+ศึกษาหลักการทดสอบ Software
+สำหรับ Application ที่เชื่อมต่อฮาร์ดแวร์
+
+ใช้ WS28P Smart Hardware Dashboard v0.1
+เป็นกรณีศึกษา
+
+ทบทวน Automated Logic Tests เดิม
+และเพิ่มเติมการทดสอบ Boundary Conditions
+และ Negative Testing
+
+รวมถึงวิเคราะห์ความน่าเชื่อถือ
+ของหลักฐานจากการทดลองที่ผ่านมา
+
+#### 5.11.2 Learning Objectives
+
+- เข้าใจ Unit Testing
+- เข้าใจ Integration Testing
+- เข้าใจ System Testing
+- เข้าใจ Regression Testing
+- สามารถออกแบบ Boundary Value Test
+- สามารถออกแบบ Negative Test
+- เข้าใจ Assertion
+- สามารถวิเคราะห์ Test Evidence
+- สามารถสร้าง Test Traceability Matrix
+
+#### 5.11.3 Source Code References
+
+Original repository:
+
+[hardware-interface-workshop](https://github.com/drsanti/hardware-interface-workshop)
+
+Reference commit:
+
+cfd230299612fdb3a2806a4e8721b7819738f92b
+
+Capstone location:
+
+`labs/week04/ws28p-dashboard/`
+
+| Source File | Responsibility |
+|---|---|
+| logic.ts | Capability and detection logic |
+| tests/logic.test.mjs | Automated logic tests |
+| sdk/caps.ts | Original capability logic |
+| main.ts | Integrated application |
+| tsconfig.json | TypeScript configuration |
+
+ใช้ Source Code และ Dependency เดิม
+
+ไม่มีการติดตั้งเครื่องมือเพิ่มเติม
+
+#### 5.11.4 Software Testing Levels
+
+| Test Level | Example |
+|---|---|
+| Unit testing | Shake detection function |
+| Component testing | Protocol codec |
+| Integration testing | Browser and firmware |
+| System testing | Complete WS28P dashboard |
+| Acceptance testing | Capstone checklist |
+| Regression testing | Re-execution of existing tests |
+
+```mermaid
+flowchart TD
+    A["Unit Testing"]
+    --> B["Component Testing"]
+
+    B --> C["Integration Testing"]
+
+    C --> D["System Testing"]
+
+    D --> E["Acceptance Testing"]
+```
+
+การทดสอบแต่ละระดับ
+มีวัตถุประสงค์แตกต่างกัน
+
+ผล Unit Test ไม่สามารถใช้แทน
+Physical Hardware Verification ได้
+
+#### 5.11.5 Arrange-Act-Assert
+
+```mermaid
+flowchart LR
+    A["Arrange"]
+    --> B["Act"]
+    B --> C["Assert"]
+    C --> D["Test Result"]
+```
+
+Arrange เป็นการกำหนดข้อมูล
+และเงื่อนไขเริ่มต้น
+
+Act เป็นการเรียกฟังก์ชัน
+หรือดำเนินกิจกรรมที่ต้องการทดสอบ
+
+Assert เป็นการเปรียบเทียบผลจริง
+กับผลที่คาดหวัง
+
+#### 5.11.6 Regression Testing
+
+ดำเนินการทดสอบ Automated Logic Tests
+ของ WS28P Smart Hardware Dashboard v0.1
+อีกครั้งใน Week 05
+
+เพื่อทบทวนการตรวจสอบความถูกต้อง
+ของ Application Logic ที่พัฒนาใน Week 04
+
+##### Experimental Environment
+
+| Parameter | Actual Result |
+|---|---|
+| Operating system | Windows |
+| PowerShell | 7.6.11 |
+| Test runner | Node.js built-in test runner |
+| Test file | tests/logic.test.mjs |
+| Application | WS28P Smart Hardware Dashboard v0.1 |
+
+##### Test Execution
+
+```powershell
+node --experimental-strip-types --test tests/logic.test.mjs
+
+$LASTEXITCODE
+```
+
+##### Actual Automated Test Results
+
+| Test | Duration (ms) | Result |
+|---|---:|---|
+| Missing identity denies capabilities | 1.0719 | PASS |
+| WS28P mask gates six features | 0.9952 | PASS |
+| ES3C28P alternate capability mask | 0.1058 | PASS |
+| Threshold equality triggers once when armed | 0.3357 | PASS |
+| Continuous high sample cannot retrigger | 0.2951 | PASS |
+| Rearm requires strictly below 70 percent | 0.0762 | PASS |
+| Invalid sample never triggers | 0.0826 | PASS |
+| Commands require ready known WS28P and no busy command | 0.1824 | PASS |
+
+##### Actual Test Summary
+
+```text
+tests 8
+suites 0
+pass 8
+fail 0
+cancelled 0
+skipped 0
+todo 0
+duration_ms 181.2034
+```
+
+Actual exit code:
+
+```text
+0
+```
+
+##### Verification Summary
+
+| Parameter | Expected | Actual |
+|---|---:|---:|
+| Total tests | 8 | 8 |
+| Passed | 8 | 8 |
+| Failed | 0 | 0 |
+| Cancelled | 0 | 0 |
+| Skipped | 0 | 0 |
+| Exit code | 0 | 0 |
+| Duration (ms) | Not specified | 181.2034 |
+
+##### Historical Test Comparison
+
+| Test Run | Passed | Failed | Duration (ms) |
+|---|---:|---:|---:|
+| Week 04 Initial Verification | 8 | 0 | 191.7493 |
+| Week 04 Final Verification | 8 | 0 | 109.7208 |
+| Week 05 Regression Testing | 8 | 0 | 181.2034 |
+
+```mermaid
+xychart-beta
+    title "Regression Test Execution Time"
+    x-axis ["W04 Initial", "W04 Final", "W05 Regression"]
+    y-axis "Duration (ms)" 0 --> 220
+    bar [191.7493, 109.7208, 181.2034]
+```
+
+ผลการทดสอบทั้งสามรอบ
+ผ่านครบทั้ง 8 กรณี
+
+ไม่พบ Regression
+ภายในขอบเขตชุดทดสอบที่กำหนด
+
+ระยะเวลาที่แตกต่างกัน
+ยังไม่เพียงพอสำหรับสรุป
+การเปลี่ยนแปลงประสิทธิภาพของโปรแกรม
+
+**Regression Logic Tests: PASS (8/8)**
+
+**Exit Code: 0**
+
+#### 5.11.7 TypeScript Verification
+
+ดำเนินการตรวจสอบความถูกต้อง
+ของชนิดข้อมูลใน Source Code
+
+โดยใช้ TypeScript Compiler
+จาก Dependency เดิมของ Capstone
+
+##### Test Execution
+
+```powershell
+.\node_modules\.bin\tsc.cmd --noEmit
+
+$LASTEXITCODE
+```
+
+##### Actual Result
+
+```text
+0
+```
+
+| Verification | Result |
+|---|---|
+| TypeScript command execution | Completed |
+| TypeScript diagnostics | None displayed |
+| Exit code | 0 |
+| Type checking | PASS |
+| JavaScript emission | Disabled by --noEmit |
+
+TypeScript Compiler
+ไม่รายงานข้อผิดพลาด
+จากการตรวจสอบในรอบนี้
+
+อย่างไรก็ตาม Type Checking
+ไม่ได้ยืนยันความถูกต้อง
+ของพฤติกรรม Application ทุกกรณี
+
+จึงต้องใช้ร่วมกับ
+Automated Logic Tests
+และ Hardware Verification
+
+**TypeScript Checking: PASS**
+
+**Exit Code: 0**
+
+
+#### 5.11.8 Boundary Value Analysis
+
+กำหนด Trigger Threshold
+เท่ากับ 18 m/s²
+
+| Input | Expected Trigger |
+|---:|---|
+| 17.99 | false |
+| 18.00 | true |
+| 18.01 | true |
+
+กำหนด Rearm Threshold
+เท่ากับ 12.6 m/s²
+
+| Input | Expected Armed |
+|---:|---|
+| 12.59 | true |
+| 12.60 | false |
+| 12.61 | false |
+
+การทดสอบค่าบริเวณขอบเขต
+ช่วยตรวจสอบความถูกต้อง
+ของเงื่อนไขเปรียบเทียบในโปรแกรม
+
+#### 5.11.9 Negative Testing
+
+| Scenario | Expected Behavior |
+|---|---|
+| NaN | No trigger |
+| Positive infinity | No trigger |
+| Negative infinity | No trigger |
+| Negative magnitude | No trigger |
+| Unknown hardware model | Command blocked |
+| Zero capability mask | All capabilities unavailable |
+
+ข้อมูลดังกล่าวเป็น Synthetic Test Data
+
+ไม่ได้ส่งข้อมูลไปยัง Firmware จริง
+
+#### 5.11.10 Actual Software Test Results
+
+ดำเนินการทดสอบ Software
+ของ WS28P Smart Hardware Dashboard v0.1
+
+ประกอบด้วย Regression Testing,
+TypeScript Checking,
+Boundary Value Analysis
+และ Negative Testing
+
+##### Regression and Static Verification
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W05-05-R01 | Existing logic tests 8/8 | PASS |
+| W05-05-R02 | TypeScript checking | PASS |
+
+##### Actual Boundary and Negative Test Results
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W05-05-T01 | Below trigger | PASS |
+| W05-05-T02 | Exactly at trigger | PASS |
+| W05-05-T03 | Above trigger | PASS |
+| W05-05-T04 | Below rearm | PASS |
+| W05-05-T05 | Exactly at rearm | PASS |
+| W05-05-T06 | Above rearm | PASS |
+| W05-05-T07 | Minimum threshold 16 | PASS |
+| W05-05-T08 | Maximum threshold 40 | PASS |
+| W05-05-T09 | Invalid sensor inputs | PASS |
+| W05-05-T10 | Hardware model case handling | PASS |
+| W05-05-T11 | Zero capability mask | PASS |
+| W05-05-T12 | All six capability bits | PASS |
+
+##### Actual Browser Console Summary
+
+```text
+Boundary and Negative Tests: 12/12
+Hardware commands sent by script: 0
+```
+
+##### Test Category Summary
+
+| Category | Total | Passed |
+|---|---:|---:|
+| Trigger boundary | 3 | 3 |
+| Rearm boundary | 3 | 3 |
+| Threshold range | 2 | 2 |
+| Invalid sensor inputs | 1 | 1 |
+| Hardware model handling | 1 | 1 |
+| Capability mask | 2 | 2 |
+| Total | 12 | 12 |
+
+```mermaid
+xychart-beta
+    title "Boundary and Negative Test Results"
+    x-axis ["Trigger", "Rearm", "Range", "Invalid", "Model", "Capability"]
+    y-axis "Passed tests" 0 --> 4
+    bar [3, 3, 2, 1, 1, 2]
+```
+
+##### Actual Software Verification Summary
+
+| Parameter | Actual Result |
+|---|---|
+| Regression logic tests | PASS 8/8 |
+| Regression duration | 181.2034 ms |
+| Regression exit code | 0 |
+| TypeScript checking | PASS |
+| TypeScript exit code | 0 |
+| Boundary and negative tests | PASS 12/12 |
+| Hardware commands sent by script | 0 |
+| PowerShell output | Recorded |
+| Browser Console output | Recorded |
+
+##### Workshop Test Accounting
+
+| Verification Group | Total | Passed |
+|---|---:|---:|
+| Regression test suite | 1 | 1 |
+| TypeScript checking | 1 | 1 |
+| Boundary and negative tests | 12 | 12 |
+| Total | 14 | 14 |
+
+นับ Regression Test Suite
+เป็นหนึ่งรายการใน Checklist ของ Workshop
+
+ไม่นับ Unit Test ย่อยทั้ง 8 รายการ
+ซ้ำอีกครั้งในผลรวม
+
+##### Evidence Classification
+
+| Evidence | Status |
+|---|---|
+| Node.js test runner output | Direct evidence |
+| TypeScript exit code | Direct evidence |
+| Browser Console test table | Direct evidence |
+| Historical hardware verification | Referenced from Week 04 |
+| New physical hardware experiment | Not performed |
+
+**Regression Verification: PASS**
+
+**Static Verification: PASS**
+
+**Boundary and Negative Tests: PASS (12/12)**
+
+**Overall Workshop Verification: PASS (14/14)**
+
+
+
+#### 5.11.11 Historical Hardware Evidence
+
+| Verification | Previous Evidence |
+|---|---|
+| Week 04 laboratory | PASS 161/161 |
+| Capstone checklist | PASS 20/20 |
+| Logic tests | PASS 8/8 |
+| TypeScript checking | Exit code 0 |
+| Production artifacts | 3 files |
+| Production size | 144087 bytes |
+| Production verification | 15 PASS + 1 indirect |
+| GitHub verification | PASS 8/8 |
+
+ข้อมูลในตารางเป็นหลักฐานเดิม
+จากการทดลอง Week 04
+
+ไม่ได้เป็นผลการทดลอง
+ฮาร์ดแวร์รอบใหม่ใน Week 05
+
+#### 5.11.12 Test Traceability Matrix
+
+| Requirement ID | Requirement | Test Reference |
+|---|---|---|
+| REQ-01 | Hardware connection | CAP-T06 |
+| REQ-02 | Board identity | CAP-T07 |
+| REQ-03 | Runtime capability | CAP-T08 |
+| REQ-04 | Battery monitoring | CAP-T09 |
+| REQ-05 | Motion monitoring | CAP-T10–T11 |
+| REQ-06 | RTC synchronization | CAP-T12 |
+| REQ-07 | Button events | CAP-T13–T14 |
+| REQ-08 | Speaker control | CAP-T15 |
+| REQ-09 | Shake detection | CAP-T16–T17 |
+| REQ-10 | Command guard | CAP-T18 |
+| REQ-11 | Connection lifecycle | CAP-T19–T20 |
+
+Requirement Traceability
+ช่วยตรวจสอบว่าข้อกำหนดของระบบ
+มีกรณีทดสอบรองรับหรือไม่
+
+ไม่ใช่การวัด Code Coverage
+
+#### 5.11.13 Evidence Classification
+
+| Evidence Type | Interpretation |
+|---|---|
+| Automated test output | Direct logic test evidence |
+| TypeScript exit code | Static verification evidence |
+| Dashboard telemetry | Hardware communication evidence |
+| Firmware ACK | Command result evidence |
+| Physical observation | Actuator response evidence |
+| Build artifacts | Production output evidence |
+| Learner confirmation | Reported verification |
+| Missing evidence | Not verified |
+
+การสรุปผลต้องพิจารณา
+ประเภทและขอบเขตของหลักฐาน
+
+ไม่ใช้ผลการทดสอบส่วนหนึ่ง
+แทนการตรวจสอบอีกส่วนหนึ่ง
+
+#### 5.11.14 Discussion
+
+ผลการทดลองแสดงให้เห็นว่า
+Application Logic ของ Capstone
+ยังสามารถทำงานผ่านชุดทดสอบเดิม
+ในการตรวจสอบ Regression รอบใหม่
+
+Automated Logic Tests ผ่านครบ 8 รายการ
+
+และ TypeScript Compiler
+ไม่รายงานข้อผิดพลาด
+
+การทดสอบ Boundary Value Analysis
+ยืนยันพฤติกรรมของ Shake Detector
+บริเวณ Trigger Threshold
+และ Rearm Threshold
+
+ระบบสามารถตรวจจับเหตุการณ์
+เมื่ออยู่ในสถานะ Armed
+และค่าความเร่งถึง Threshold
+
+ส่วนการกลับเข้าสู่สถานะ Armed
+ต้องได้รับค่าความเร่ง
+ต่ำกว่า Rearm Threshold
+
+การทดสอบ Negative Testing
+ช่วยตรวจสอบการจัดการข้อมูลผิดปกติ
+
+รวมถึงเงื่อนไข Hardware Model
+และ Capability Mask
+
+ผลการทดสอบทุกกรณี
+สอดคล้องกับเงื่อนไขที่กำหนดไว้
+
+อย่างไรก็ตาม การผ่านชุดทดสอบ
+ไม่ได้หมายความว่า Application
+ปราศจากข้อผิดพลาดทุกประเภท
+
+จึงต้องพิจารณาขอบเขตของกรณีทดสอบ
+และหลักฐานจากฮาร์ดแวร์ร่วมด้วย
+
+#### 5.11.15 Limitations
+
+| Verification | Status |
+|---|---|
+| Existing logic regression | PASS |
+| TypeScript checking | PASS |
+| Selected trigger boundaries | PASS |
+| Selected rearm boundaries | PASS |
+| Minimum and maximum thresholds | PASS |
+| Selected invalid sensor inputs | PASS |
+| Hardware model handling | PASS |
+| Capability mask evaluation | PASS |
+| Statement coverage | Not measured |
+| Branch coverage | Not measured |
+| Exhaustive input combinations | Not tested |
+| Stress concurrency | Not tested |
+| Communication latency | Not measured |
+| Sensor calibration | Not performed |
+| New physical hardware verification | Not performed |
+| Volume NVS persistence | Not verified |
+| Backlight NVS persistence | Not verified |
+
+การทดลองครั้งนี้เน้นตรวจสอบ
+Software Logic และเงื่อนไขขอบเขต
+
+โดยใช้ข้อมูลสังเคราะห์
+และ Source Code ที่มีอยู่เดิม
+
+ไม่ได้ใช้ผลการทดลอง Offline
+แทนหลักฐานการทำงานของฮาร์ดแวร์จริง
+
+#### 5.11.16 Laboratory Conclusion
+
+Workshop 05 ศึกษาหลักการ
+Software Testing และ Regression Testing
+
+สามารถทดสอบ Logic เดิม
+ตรวจสอบ TypeScript
+
+และออกแบบการทดลองเพิ่มเติม
+สำหรับ Boundary Conditions
+และ Negative Testing
+
+| Verification | Result |
+|---|---|
+| Regression logic tests | PASS 8/8 |
+| TypeScript checking | PASS |
+| Boundary and negative tests | PASS 12/12 |
+| Workshop checklist | PASS 14/14 |
+
+**Software Testing Workshop: PASS (14/14)**
+
+**Regression Logic Tests: PASS (8/8)**
+
+**TypeScript Checking: PASS**
+
+**Boundary and Negative Tests: PASS (12/12)**
+
+**Hardware Commands Sent by Script: 0**
+
+**Dependency Installation: NOT PERFORMED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+**Next: AI-assisted Development**
+
+---
+### 5.12 Workshop 06: AI-assisted Development
+
+#### 5.12.1 Introduction
+
+ศึกษาการใช้ Generative AI
+เป็นเครื่องมือสนับสนุนการพัฒนา Software
+
+โดยใช้ประสบการณ์การพัฒนา
+ND02 Mini-Project 01
+ตั้งแต่ Week 01 ถึง Week 05
+
+เป็นกรณีศึกษา
+
+มุ่งเน้นการกำหนด Requirements
+การวิเคราะห์ Source Code
+การสร้างและตรวจสอบโปรแกรม
+
+รวมถึงการประเมินความถูกต้อง
+ของคำตอบจาก AI
+
+กิจกรรมนี้เป็น Self-learning Activity
+ที่จัดทำเพิ่มเติมตามแนวทาง Mini-Project
+
+#### 5.12.2 Learning Objectives
+
+- เข้าใจบทบาทของ AI ใน Software Development
+- สามารถเขียน Prompt ที่มีข้อกำหนดชัดเจน
+- สามารถใช้ AI วิเคราะห์ Source Code
+- สามารถตรวจสอบ AI-generated Code
+- เข้าใจกระบวนการ Debugging ร่วมกับ AI
+- สามารถใช้ผลการทดลองตรวจสอบคำตอบ AI
+- เข้าใจข้อจำกัดของ Generative AI
+- สามารถจัดทำเอกสารและ Version History
+
+#### 5.12.3 AI-assisted Development Workflow
+
+```mermaid
+flowchart TD
+    A["Requirements"]
+    --> B["Source Code and Context"]
+
+    B --> C["Prompt"]
+    C --> D["AI-generated response"]
+
+    D --> E["Human review"]
+    E --> F["Actual testing"]
+
+    F --> G{"Verified?"}
+
+    G -->|No| H["Collect error evidence"]
+    H --> C
+
+    G -->|Yes| I["Documentation"]
+    I --> J["Version control"]
+```
+
+AI ทำหน้าที่สนับสนุน
+การวิเคราะห์และการพัฒนา
+
+ผู้พัฒนาทำหน้าที่ตรวจสอบ
+และยืนยันผลการทำงานจริง
+
+#### 5.12.4 AI-assisted Development in Mini-Project
+
+| Week | AI-assisted Activity |
+|---|---|
+| 01 | Web dashboard development |
+| 02 | TypeScript and application logic |
+| 03 | Hardware communication |
+| 04 | Real hardware integration |
+| 05 | Source review and software testing |
+
+ใช้ AI สนับสนุนการอธิบายหลักการ
+
+วิเคราะห์ Source Code
+สร้างตัวอย่างโปรแกรม
+ออกแบบกรณีทดสอบ
+
+และจัดทำเอกสารประกอบการทดลอง
+
+#### 5.12.5 Actual Development Case Studies
+
+| Case | Problem or Task | Verification |
+|---|---|---|
+| AI-01 | Web dashboard development | Browser execution |
+| AI-02 | TypeScript development | Type checking |
+| AI-03 | Serial communication | Actual telemetry |
+| AI-04 | Hardware capability selection | Runtime BoardInfo |
+| AI-05 | Dependency compatibility | Existing environment |
+| AI-06 | PowerShell execution policy | Script execution |
+| AI-07 | Integrated dashboard development | Software and hardware tests |
+| AI-08 | Missing production artifacts | Build output and preview |
+| AI-09 | Protocol testing | Console tests 10/10 |
+| AI-10 | Boundary testing | Console tests 12/12 |
+
+กรณีศึกษาข้างต้นมาจาก
+กระบวนการพัฒนา Mini-Project จริง
+
+ไม่ได้สร้างผลการทดลองเพิ่มเติม
+เพื่อใช้ประกอบรายงาน
+
+#### 5.12.6 Hardware-aware AI Assistance
+
+Runtime BoardInfo ของ WS28P:
+
+| Parameter | Actual Result |
+|---|---|
+| Hardware model | ws28p |
+| Firmware | robotos-fw/0.3.3 |
+| Capability mask | 0x3C |
+
+ใช้ข้อมูล Capability จริง
+ประกอบการเลือกกิจกรรม
+
+ปรับกิจกรรม Microphone Level Meter
+เป็น IMU Motion Level
+และ Shake Detection
+
+เลือก Speaker Control
+ให้เหมาะสมกับฮาร์ดแวร์ที่ใช้งาน
+
+#### 5.12.7 AI-assisted Troubleshooting
+
+##### Case: PowerShell Execution Policy
+
+| Parameter | Observation |
+|---|---|
+| Script | prepare.ps1 |
+| Initial error | PSSecurityException |
+| Execution Policy | RemoteSigned |
+| Downloaded file marker | Zone.Identifier found |
+| Resolution | Unblock-File |
+| Final script execution | PASS |
+
+ตรวจสอบสาเหตุจากข้อมูลจริง
+
+เลือกแก้ไขปัญหาเฉพาะไฟล์
+หลังตรวจสอบ Source Code
+
+ไม่ได้เปลี่ยน Execution Policy
+ของระบบปฏิบัติการ
+
+##### Case: Production Preview
+
+| Parameter | Observation |
+|---|---|
+| Initial problem | dist not found |
+| Required activity | Production build |
+| Production artifacts | 3 files |
+| Total size | 144087 bytes |
+| Production Preview | PASS |
+
+ผลการตรวจสอบยืนยัน
+การใช้งาน Production Application
+
+ไม่ได้บันทึก Build Exit Code
+และ Build Duration โดยตรง
+
+#### 5.12.8 AI-assisted Capstone Development
+
+Project:
+
+WS28P Smart Hardware Dashboard v0.1
+
+| Development Stage | AI Contribution |
+|---|---|
+| Requirements | Requirement analysis |
+| Architecture | Application structure |
+| Implementation | Code generation and explanation |
+| Debugging | Error analysis |
+| Testing | Test case design |
+| Documentation | Markdown preparation |
+| Version control | Git workflow guidance |
+
+ผลการพัฒนาต้องผ่าน
+การตรวจสอบจากผู้ทดลอง
+
+ไม่ถือว่าคำตอบของ AI
+เป็นหลักฐานการทำงานจริงโดยอัตโนมัติ
+
+#### 5.12.9 Prompt Engineering
+
+Prompt ที่ใช้ในการพัฒนาโปรแกรม
+ประกอบด้วยองค์ประกอบสำคัญ
+
+| Component | Purpose |
+|---|---|
+| Role | Define expertise |
+| Context | Explain application background |
+| Task | Define required work |
+| Source | Provide source code |
+| Constraints | Limit permitted actions |
+| Verification | Define acceptance criteria |
+| Output | Specify expected response |
+
+การกำหนดขอบเขตที่ชัดเจน
+ช่วยให้สามารถตรวจสอบ
+คำตอบจาก AI ได้เป็นระบบ
+
+#### 5.12.10 Source-grounded AI Review
+
+ดำเนินการใช้ Generative AI
+วิเคราะห์ Source Code ของ Capstone
+
+ประกอบด้วยไฟล์
+
+- logic.ts
+- tests/logic.test.mjs
+
+โดยให้ AI วิเคราะห์หน้าที่ของฟังก์ชัน
+เงื่อนไขการตรวจสอบข้อมูล
+และความครอบคลุมของ Automated Tests
+
+##### Git History Verification
+
+| Commit | Description |
+|---|---|
+| c1b3353 | Week 04 hardware workshops and dashboard |
+| c26a6a1 | Week 03 browser hardware communication |
+| b1b0e2c | Week 02 hardware access |
+| 8880cb4 | Week 01 dashboard |
+| 24d85e4 | Create learning portfolio |
+| 6d9eadc | Initial commit |
+
+##### Current Repository Status
+
+```text
+## main
+ M README.md
+```
+
+| Parameter | Result |
+|---|---|
+| Current branch | main |
+| Current HEAD | c1b3353 |
+| Commits displayed | 6 |
+| Capstone commit | c1b3353 |
+| Modified tracked file | README.md |
+| Week 05 commit | Pending |
+
+##### Actual Source Code Analysis
+
+| Function | Responsibility |
+|---|---|
+| hasCapability() | Capability bitmask evaluation |
+| commandAllowed() | Command eligibility |
+| shakeStep() | Shake detection and hysteresis |
+
+##### Existing Automated Tests
+
+| Function | Test Blocks |
+|---|---:|
+| hasCapability() | 3 |
+| shakeStep() | 4 |
+| commandAllowed() | 1 |
+| Total | 8 |
+
+ผลการรัน Automated Tests
+ใน Workshop 05 ผ่านครบ 8 รายการ
+
+การวิเคราะห์ AI ครั้งนี้
+เป็น Static Source Code Analysis
+
+ไม่ได้รัน Automated Tests ใหม่
+
+##### AI Response Verification
+
+| Review Item | Result |
+|---|---|
+| Source Code provided | Completed |
+| Structured prompt submitted | Completed |
+| Capability explanation | Consistent with source |
+| Command guard explanation | Consistent with source |
+| Shake detection explanation | Consistent with source |
+| Invalid data handling | Consistent with source |
+| Existing test block count | Correct |
+| Code coverage limitations | Correctly identified |
+
+##### Comparison with Previous Experiments
+
+| AI Recommendation | Previous Evidence | Status |
+|---|---|---|
+| Trigger boundary testing | W05-05-T01–T03 | PASS |
+| Rearm boundary testing | W05-05-T04–T06 | PASS |
+| Variable thresholds | W05-05-T07–T08 | PASS |
+| Invalid magnitude | W05-05-T09 | PASS |
+| Uppercase model | W05-05-T10 | PASS |
+| Zero capability mask | W05-05-T11 | PASS |
+| All capability bits | W05-05-T12 | PASS |
+| State transition testing | W05-04-T03–T09 | Reported PASS |
+| Invalid threshold testing | No direct evidence | Not verified |
+| Composite bitmask | Static analysis | Not tested |
+| Complete result assertions | Partial evidence | Partial |
+| Code coverage | No measurement | Not measured |
+
+##### Additional Findings
+
+AI ตรวจพบว่า hasCapability()
+ตรวจสอบการตรงกันของบิต
+อย่างน้อยหนึ่งตำแหน่ง
+
+ไม่ได้ตรวจสอบว่าบิตทั้งหมด
+ที่ร้องขอต้องตรงกัน
+
+ส่วน commandAllowed()
+รองรับชื่อรุ่นแบบตัวพิมพ์ใหญ่
+และตัวพิมพ์เล็ก
+
+แต่ไม่ได้ตัดช่องว่างออกจากชื่อรุ่น
+
+ฟังก์ชัน shakeStep()
+รักษาค่า Armed เดิม
+เมื่อได้รับข้อมูลที่ไม่ถูกต้อง
+
+และต้องอาศัยโปรแกรมส่วนที่เรียกใช้งาน
+ในการส่งต่อสถานะระหว่างการประมวลผล
+
+##### AI Review Conclusion
+
+คำอธิบายของ AI ในประเด็นที่ตรวจสอบ
+มีความสอดคล้องกับ Source Code
+
+ข้อเสนอการเพิ่มกรณีทดสอบบางส่วน
+ได้รับการทดลองแล้วใน Workshop ก่อนหน้า
+
+จึงต้องพิจารณาประวัติการทดลอง
+ร่วมกับคำตอบของ AI
+
+ก่อนตัดสินใจเพิ่มหรือแก้ไขโปรแกรม
+
+ไม่มีการแก้ไข Application Source Code
+จากข้อเสนอของ AI ในกิจกรรมนี้
+
+
+#### 5.12.11 Human Verification
+
+```mermaid
+flowchart LR
+    A["AI response"]
+    --> B["Source verification"]
+
+    B --> C["Test execution"]
+    C --> D["Actual evidence"]
+
+    D --> E["Human decision"]
+```
+
+ผู้พัฒนาต้องตรวจสอบ
+
+- ความถูกต้องของ Source Code
+- ความสอดคล้องกับ Requirements
+- ความเข้ากันได้กับฮาร์ดแวร์
+- ผลการทดสอบจริง
+- ข้อจำกัดของหลักฐาน
+
+#### 5.12.12 AI Limitations and Responsible Use
+
+| Risk | Verification Approach |
+|---|---|
+| Incorrect generated code | Software tests |
+| Unsupported hardware assumptions | Runtime BoardInfo |
+| Incorrect API usage | Original source review |
+| Fabricated test results | Actual execution evidence |
+| Unsupported persistence claim | Readback verification |
+| Unnecessary dependency installation | Environment inspection |
+| Inappropriate security changes | Review execution scope |
+| Unverified documentation | Compare with actual evidence |
+
+ไม่เปิดเผย API Key
+ข้อมูลลับ หรือข้อมูลระบุตัวอุปกรณ์
+ที่ไม่จำเป็นต่อการทดลอง
+
+ตรวจสอบสิทธิ์การใช้ Source Code
+ก่อนนำไปเผยแพร่
+
+#### 5.12.13 Knowledge Check
+
+ดำเนินการประเมินความเข้าใจ
+เกี่ยวกับ AI-assisted Development
+
+โดยใช้แบบประเมินจำนวน 8 ข้อ
+
+##### Actual Assessment Results
+
+| Question | Learner Answer | Correct Answer | Result |
+|---|---|---|---|
+| 1 | False | False | Correct |
+| 2 | True | True | Correct |
+| 3 | True | False | Incorrect |
+| 4 | True | True | Correct |
+| 5 | True | True | Correct |
+| 6 | True | False | Incorrect |
+| 7 | True | True | Correct |
+| 8 | True | True | Correct |
+
+##### Assessment Summary
+
+| Parameter | Actual Result |
+|---|---:|
+| Total questions | 8 |
+| Correct answers | 6 |
+| Incorrect answers | 2 |
+| Score | 75% |
+
+```mermaid
+pie showData
+    title AI-assisted Development Knowledge Check
+    "Correct" : 6
+    "Incorrect" : 2
+```
+
+##### Learning Points Requiring Review
+
+Question 3:
+
+การได้รับ Command ACK
+ไม่สามารถใช้เป็นหลักฐานยืนยัน
+NVS Persistence โดยตรง
+
+ต้องตรวจสอบการจัดเก็บค่า
+และการอ่านค่าหลังเริ่มระบบใหม่
+
+Question 6:
+
+AI สามารถกำหนด Expected Result
+และช่วยออกแบบ Test Cases ได้
+
+แต่การบันทึกผล PASS หรือ FAIL
+ต้องอาศัยหลักฐานจากการทดลองจริง
+
+ผลการประเมินครั้งแรก
+มีคะแนนเท่ากับ 6/8 หรือ 75%
+
+ไม่ได้กำหนดเกณฑ์คะแนนผ่าน
+สำหรับแบบประเมินนี้
+
+#### 5.12.14 Actual Workshop Results
+
+ดำเนินการศึกษาการใช้ AI
+สนับสนุนการพัฒนา Software
+
+โดยใช้ Source Code และประวัติการพัฒนา
+ND02 Mini-Project 01 เป็นกรณีศึกษา
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W05-06-T01 | Git history inspection | PASS |
+| W05-06-T02 | Original and derived source review | Completed |
+| W05-06-T03 | Structured prompt preparation | Completed |
+| W05-06-T04 | AI source explanation review | PASS |
+| W05-06-T05 | Compare AI response with actual tests | Completed |
+| W05-06-T06 | Analyze development case studies | Completed |
+| W05-06-T07 | Review AI limitations | Completed |
+| W05-06-T08 | Knowledge check and review | Completed |
+
+##### Workshop Summary
+
+| Parameter | Result |
+|---|---|
+| Total learning activities | 8 |
+| Completed activities | 8 |
+| Completion rate | 100% |
+| First-attempt knowledge score | 6/8 |
+| First-attempt percentage | 75% |
+| Follow-up review | Completed |
+| Git HEAD during inspection | c1b3353 |
+| Application Source Code modification | Not performed |
+
+ผู้ศึกษาได้ทบทวนประเด็นเกี่ยวกับ
+Command ACK และ NVS Persistence
+
+รวมถึงความแตกต่างระหว่าง
+Expected Result และ Actual Result
+
+##### Evidence Classification
+
+| Evidence | Status |
+|---|---|
+| Git history | Recorded PowerShell output |
+| Application logic | Source Code inspected |
+| Automated test source | Source Code inspected |
+| AI-generated analysis | Recorded and reviewed |
+| Previous automated test results | Referenced |
+| Knowledge check | Learner confirmed |
+| Final learning reflection | Learner confirmed |
+
+ผลการศึกษาครบทั้ง 8 กิจกรรม
+เป็นผลการดำเนินกิจกรรมการเรียนรู้
+
+ไม่ใช่คะแนน Knowledge Check 100%
+
+**AI-assisted Development Activities: COMPLETED (8/8)**
+
+**First-attempt Knowledge Check: 6/8 (75%)**
+
+
+#### 5.12.15 Discussion
+
+การใช้ AI ช่วยวิเคราะห์ Source Code
+ทำให้สามารถอธิบายหน้าที่
+ของฟังก์ชันแต่ละส่วนได้ชัดเจนขึ้น
+
+รวมถึงตรวจพบข้อจำกัด
+ของ Automated Tests เดิม
+
+อย่างไรก็ตาม AI วิเคราะห์
+จาก Source Code ที่ได้รับใน Prompt
+
+จึงอาจไม่ทราบประวัติการทดลอง
+ที่ดำเนินการเพิ่มเติมก่อนหน้า
+
+เมื่อนำข้อเสนอของ AI
+มาเปรียบเทียบกับผลการทดลองจริง
+
+พบว่ากรณีทดสอบบางส่วน
+ได้รับการตรวจสอบแล้ว
+
+ผู้พัฒนาจึงควรพิจารณา
+Source Code, Requirements
+และประวัติการทดสอบร่วมกัน
+
+ก่อนตัดสินใจแก้ไขโปรแกรม
+หรือเพิ่มกรณีทดสอบ
+
+การจัดทำ Version History
+และบันทึก Actual Test Results
+
+ช่วยให้สามารถตรวจสอบ
+กระบวนการพัฒนาร่วมกับ AI ได้
+
+#### 5.12.16 Limitations
+
+| Item | Status |
+|---|---|
+| Static source analysis | Completed |
+| Existing unit tests | Previously verified |
+| Additional boundary tests | Previously verified |
+| Invalid threshold tests | Not verified |
+| Composite bitmask tests | Not executed |
+| Code coverage | Not measured |
+| AI model comparison | Not performed |
+| AI development time reduction | Not measured |
+| Statistical AI accuracy | Not measured |
+| Physical hardware retesting | Not performed |
+
+กิจกรรมนี้เป็นการศึกษา
+และสะท้อนกระบวนการพัฒนาโปรแกรม
+
+ไม่ได้เป็นการวิจัยทดลอง
+เพื่อเปรียบเทียบประสิทธิผลของ AI
+
+ไม่ได้วัดว่า AI
+ช่วยลดเวลาในการพัฒนาได้เท่าใด
+
+และไม่ได้ใช้ Static Analysis
+เป็นหลักฐานแทนการทดสอบจริง
+
+#### 5.12.17 Laboratory Conclusion
+
+Workshop 06 ศึกษาการใช้ Generative AI
+สนับสนุนการพัฒนา Software
+
+โดยใช้ Source Code จริง
+ประวัติการพัฒนา Git
+และผลการทดลองจาก Mini-Project
+
+สามารถวิเคราะห์หน้าที่ของฟังก์ชัน
+ตรวจสอบคำอธิบายที่ได้รับจาก AI
+และพิจารณาข้อจำกัดของ Automated Tests
+
+ผู้ศึกษาได้เปรียบเทียบข้อเสนอจาก AI
+กับผลการทดลองก่อนหน้า
+
+เพื่อพิจารณาว่ากรณีใด
+ได้รับการตรวจสอบแล้ว
+
+และกรณีใดควรศึกษาเพิ่มเติมในอนาคต
+
+ผล Knowledge Check ครั้งแรก
+เท่ากับ 6/8 หรือ 75%
+
+ได้ทบทวนประเด็นที่ตอบผิดแล้ว
+โดยยังคงบันทึกคะแนนครั้งแรกไว้ตามจริง
+
+การศึกษาครั้งนี้ช่วยให้เข้าใจว่า
+ผู้พัฒนาต้องตรวจสอบคำตอบของ AI
+กับ Source Code และหลักฐานการทดลอง
+
+ไม่สรุปผลการทำงานของโปรแกรม
+จากคำตอบของ AI เพียงอย่างเดียว
+
+**AI-assisted Development: COMPLETED (8/8)**
+
+**Source-grounded AI Review: COMPLETED**
+
+**Knowledge Check: 6/8 (75%)**
+
+**Final Learning Reflection: COMPLETED**
+
+**Application Source Code Modification: NOT PERFORMED**
+
+**Dependency Installation: NOT PERFORMED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+**Next: Mini-Project Integration**
+
+---
+
+### 5.13 Workshop 07: Mini-Project Integration
+
+#### 5.13.1 Introduction
+
+กิจกรรมสุดท้ายของ Week 05
+มุ่งรวบรวมและสังเคราะห์องค์ความรู้
+จากการศึกษา Week 01 ถึง Week 05
+
+รวมถึงตรวจสอบความสมบูรณ์
+ของ Learning Portfolio
+
+เพื่อเตรียมส่ง Mini-Project 01
+ตามข้อกำหนดของผู้สอน
+
+#### 5.13.2 Original Assignment References
+
+- [ND02 Mini-Project 01 Assignment](https://github.com/drsanti/kmutt-nd69/blob/main/nd2/docs/week06/README.md)
+
+- [ND02 Course Schedule](https://github.com/drsanti/kmutt-nd69/blob/main/Schedule/ND2.md)
+
+- [GitHub Hands-On](https://github.com/drsanti/github-hands-on)
+
+ศึกษาข้อกำหนดการจัดทำ Mini-Project
+
+โดยเน้นการสังเคราะห์ความรู้
+การจัดทำเอกสาร Markdown
+และการเผยแพร่ผลงานผ่าน GitHub
+
+#### 5.13.3 Learning Objectives
+
+- สามารถสังเคราะห์ความรู้จาก Week 01–05
+- สามารถอธิบายสถาปัตยกรรม Web Application
+- สามารถอธิบายการสื่อสารกับ Embedded Device
+- สามารถเชื่อมโยง Sensor กับ Actuator
+- สามารถวิเคราะห์ผล Software Testing
+- สามารถสะท้อนกระบวนการใช้ AI
+- สามารถจัดทำ Learning Portfolio
+- สามารถใช้ Git และ GitHub จัดเก็บผลงาน
+
+#### 5.13.4 Learning Integration
+
+| Week | Knowledge | Practical Application |
+|---|---|---|
+| 01 | HTML, CSS, JavaScript | Dashboard development |
+| 02 | TypeScript and Vite | Application development |
+| 03 | Web Serial and Web Bluetooth | Hardware communication |
+| 04 | Real sensors and actuators | Integrated WS28P dashboard |
+| 05 | Testing and AI-assisted development | Application verification |
+
+```mermaid
+flowchart TD
+    A["Week 01: Web Application"]
+    --> B["Week 02: Development Tools"]
+
+    B --> C["Week 03: Hardware Communication"]
+    C --> D["Week 04: Real Hardware Integration"]
+
+    D --> E["Week 05: Software Verification"]
+    E --> F["Mini-Project Learning Portfolio"]
+```
+
+ความรู้จากแต่ละสัปดาห์
+สามารถนำมาเชื่อมโยงกัน
+
+เพื่อพัฒนา Application
+ที่สื่อสารกับฮาร์ดแวร์จริงได้
+
+#### 5.13.5 Final Project Architecture
+
+```mermaid
+flowchart TD
+    A["User Interface"]
+    <--> B["Application State"]
+
+    B --> C["Runtime Capability"]
+    B --> D["Sensor Processing"]
+
+    D --> E["Shake Detection"]
+    E --> F["Command Guard"]
+    B --> F
+
+    F --> G["BoardSession"]
+
+    G <--> H["Protocol Codec"]
+    H <--> I["USB Serial"]
+
+    I <--> J["WS28P ESP32-S3"]
+
+    J --- K["Battery"]
+    J --- L["IMU"]
+    J --- M["RTC"]
+    J --- N["Buttons"]
+    J --- O["Speaker"]
+```
+
+Application แบ่งหน้าที่
+ระหว่างส่วนแสดงผล
+
+ส่วนประมวลผลตรรกะ
+ส่วนจัดการการสื่อสาร
+และอุปกรณ์จริง
+
+การนำ SDK ต้นฉบับมาใช้
+ช่วยให้สามารถมุ่งพัฒนา
+Application Logic
+
+โดยไม่ต้องสร้างระบบ Protocol ใหม่ทั้งหมด
+
+#### 5.13.6 Monitor and Control Architecture
+
+ระบบ Monitor and Control
+ประกอบด้วยกระบวนการสำคัญสองส่วน
+
+##### Monitoring
+
+```mermaid
+flowchart LR
+    A["Physical Sensors"]
+    --> B["Hardware Firmware"]
+    B --> C["Binary Protocol"]
+    C --> D["Browser Decoder"]
+    D --> E["Application State"]
+    E --> F["Dashboard"]
+```
+
+ข้อมูลจากฮาร์ดแวร์
+ถูกส่งผ่าน Communication Interface
+
+และถอดรหัสเพื่อแสดงผล
+ภายใน Web Application
+
+##### Control
+
+```mermaid
+flowchart LR
+    A["User or Sensor Event"]
+    --> B["Application Logic"]
+
+    B --> C["Command Guard"]
+    C --> D["Command Encoder"]
+    D --> E["BoardSession"]
+    E --> F["Firmware"]
+    F --> G["Actuator"]
+    F --> H["Command ACK"]
+```
+
+คำสั่งควบคุมอุปกรณ์
+ต้องผ่านการตรวจสอบสถานะ
+
+และสร้างข้อมูลตาม Protocol
+ที่ฮาร์ดแวร์รองรับ
+
+Command ACK และ Physical Response
+เป็นหลักฐานคนละประเภท
+
+จึงต้องตรวจสอบให้เหมาะสม
+กับวัตถุประสงค์การทดลอง
+
+#### 5.13.7 Application to IoT and Digital Twin
+
+ความรู้จาก Mini-Project
+สามารถนำไปประยุกต์ใช้
+
+กับระบบ IoT ระบบติดตามเครื่องจักร
+และระบบควบคุมอัตโนมัติ
+
+```mermaid
+flowchart LR
+    A["Physical System"]
+    --> B["Sensor Data"]
+    B --> C["Digital Representation"]
+
+    C --> D["Decision Logic"]
+    D --> E["Control Command"]
+    E --> A
+```
+
+Capstone แสดงหลักการเชื่อมโยง
+ข้อมูลระหว่าง Physical Device
+กับ Digital Application
+
+มีการรับข้อมูลและส่งคำสั่ง
+ระหว่างฮาร์ดแวร์กับ Browser
+
+จึงสามารถใช้เป็นพื้นฐาน
+สำหรับการพัฒนาระบบ Digital Twin
+
+อย่างไรก็ตาม ยังไม่ได้พัฒนา
+Physical Simulation หรือ Behavioral Model
+ของอุปกรณ์อย่างสมบูรณ์
+
+จึงไม่ถือว่า Capstone
+เป็น Digital Twin สมบูรณ์ทุกองค์ประกอบ
+
+#### 5.13.8 Software Quality and Verification
+
+| Verification Method | Purpose |
+|---|---|
+| Unit testing | Verify isolated application logic |
+| Protocol testing | Verify data encoding and decoding |
+| Boundary testing | Verify threshold conditions |
+| Negative testing | Verify selected invalid inputs |
+| Type checking | Verify TypeScript consistency |
+| Hardware testing | Verify physical device interaction |
+| Regression testing | Recheck existing functionality |
+| Git history | Trace project development |
+
+ใช้หลักฐานหลายประเภท
+ประกอบการตรวจสอบผลการพัฒนา
+
+ไม่สรุปว่าระบบปราศจากข้อผิดพลาด
+เพียงเพราะชุดทดสอบที่กำหนดผ่านทั้งหมด
+
+#### 5.13.9 AI-assisted Development Integration
+
+ใช้ AI สนับสนุนการเรียนรู้
+การวิเคราะห์ Source Code
+การพัฒนาโปรแกรม
+และการออกแบบ Test Cases
+
+```mermaid
+flowchart LR
+    A["Requirements"]
+    --> B["AI Assistance"]
+    B --> C["Source Review"]
+    C --> D["Actual Testing"]
+    D --> E["Human Verification"]
+    E --> F["Documentation"]
+```
+
+ผู้พัฒนาต้องตรวจสอบ
+ความถูกต้องของคำตอบ AI
+
+โดยพิจารณา Source Code จริง
+ข้อกำหนดของระบบ
+และหลักฐานการทดลอง
+
+ไม่ใช้คำตอบ AI
+แทนผลการทดสอบจริง
+
+#### 5.13.10 Previous Git History
+
+| Commit | Development Activity |
+|---|---|
+| 6d9eadc | Initial repository |
+| 24d85e4 | Create learning portfolio |
+| 8880cb4 | Week 01 |
+| b1b0e2c | Week 02 |
+| c26a6a1 | Week 03 |
+| c1b3353 | Week 04 and WS28P capstone |
+
+Git history แสดงพัฒนาการ
+ของ Mini-Project ตามลำดับ
+
+ข้อมูลดังกล่าวมาจาก
+การตรวจสอบ PowerShell ใน Workshop 06
+
+ไม่ได้สร้าง Commit ID ขึ้นเอง
+
+#### 5.13.11 Final Project Review Checklist
+
+| Test ID | Verification | Result |
+|---|---|---|
+| W05-07-T01 | Original assignment requirements reviewed | Reviewed |
+| W05-07-T02 | Week 01–05 knowledge synthesis | Pending final review |
+| W05-07-T03 | Final application architecture | Pending final review |
+| W05-07-T04 | Test evidence and limitations reviewed | Pending final review |
+| W05-07-T05 | Final README and project structure | Pending |
+| W05-07-T06 | Git commit | Pending |
+| W05-07-T07 | GitHub push and remote commit matching | Pending |
+| W05-07-T08 | Public visibility and rendered README | Pending |
+
+#### 5.13.12 Conclusion
+
+Workshop 07 รวบรวมความรู้
+จากการศึกษาตลอด Week 01 ถึง Week 05
+
+และสังเคราะห์เป็นภาพรวม
+ของการพัฒนา Web Application
+สำหรับ IoT และ Edge Devices
+
+จัดทำ Final README
+เพื่ออธิบายหลักการ
+กระบวนการพัฒนา
+ผลการทดลอง และข้อจำกัด
+
+**Knowledge Integration: Prepared**
+
+**Final Repository Verification: Pending**
+
+**Mini-Project Submission: Pending**
+
+---
+### 5.14 Week 05 Conclusion
+
+#### 5.14.1 Self-learning Activities
+
+Week 05 เป็นช่วงการศึกษาด้วยตนเอง
+
+เพื่อทบทวนและสังเคราะห์ความรู้
+สำหรับจัดทำ Mini-Project 01
+
+กิจกรรมที่จัดทำเพิ่มเติม
+เน้นการศึกษา Source Code
+สถาปัตยกรรมการสื่อสาร
+การจัดการ Application State
+
+การประมวลผลข้อมูลเซนเซอร์
+การทดสอบ Software
+
+และการใช้ AI สนับสนุนการพัฒนา
+
+#### 5.14.2 Activity Summary
+
+| Workshop | Activity | Total | Completed |
+|---|---|---:|---:|
+| 01 | Original Source Code Review | 8 | 8 |
+| 02 | Communication Architecture | 10 | 10 |
+| 03 | Application State Management | 13 | 13 |
+| 04 | Sensor-to-Actuator Control | 14 | 14 |
+| 05 | Software Testing | 14 | 14 |
+| 06 | AI-assisted Development | 8 | 8 |
+| Subtotal | Workshop 01–06 | 67 | 67 |
+| 07 | Mini-Project Integration | 8 | Pending review |
+
+จำนวนดังกล่าวเป็นรายการตรวจสอบ
+และกิจกรรมการเรียนรู้ตามแผนที่กำหนด
+
+ไม่ได้หมายถึงจำนวน Software Tests
+ที่ไม่ซ้ำกันทั้งหมด
+
+#### 5.14.3 Evidence Summary
+
+| Workshop | Evidence |
+|---|---|
+| 01 | Learner-confirmed source review |
+| 02 | Actual Browser Console output |
+| 03 | Learner-confirmed state tests |
+| 04 | Learner-confirmed sensor-to-actuator tests |
+| 05 | PowerShell and Browser Console output |
+| 06 | Git history, Source Code and AI review |
+| 07 | Final repository verification |
+
+#### 5.14.4 Software Verification
+
+| Verification | Result |
+|---|---|
+| Protocol tests | PASS 10/10 |
+| Application state tests | Reported PASS 13/13 |
+| Sensor-to-actuator tests | Reported PASS 14/14 |
+| Regression logic tests | PASS 8/8 |
+| Regression duration | 181.2034 ms |
+| Regression exit code | 0 |
+| TypeScript checking | Exit code 0 |
+| Boundary and negative tests | PASS 12/12 |
+
+#### 5.14.5 Learning Reflection
+
+การศึกษา Week 05
+ช่วยให้เข้าใจการทำงานเบื้องหลัง
+ของ Application ที่พัฒนาใน Week 04
+
+สามารถอธิบายการรับส่งข้อมูล
+การจัดการสถานะ
+การประมวลผลข้อมูลเซนเซอร์
+
+และการสร้างคำสั่งควบคุมอุปกรณ์
+
+การทดสอบ Software
+ช่วยให้เข้าใจความสำคัญ
+ของการกำหนด Expected Result
+
+การตรวจสอบค่าบริเวณขอบเขต
+และการเก็บหลักฐานผลการทดลอง
+
+การใช้ AI ช่วยพัฒนาโปรแกรม
+ต้องอาศัยการตรวจสอบจากผู้พัฒนา
+
+โดยเปรียบเทียบคำตอบ
+กับ Source Code จริง
+
+และผลการทดลองที่ตรวจสอบได้
+
+#### 5.14.6 Final Status
+
+| Activity | Status |
+|---|---|
+| Workshop 01–06 | Completed |
+| Learning verification subtotal | 67/67 |
+| Knowledge check | 6/8 (75%) |
+| Workshop 07 | Pending final repository review |
+| Week 05 final commit | Pending |
+| Week 05 GitHub publication | Pending |
+
+**Week 05 Learning Activities 01–06: COMPLETED**
+
+**Mini-Project Integration: IN PROGRESS**
+
+**Dependency Installation: NOT PERFORMED**
+
+**Firmware Flashing: NOT PERFORMED**
+
+---
+## Final Mini-Project Conclusion
+
+### 1. Project Summary
+
+ND02 Mini-Project 01
+เป็นการรวบรวมองค์ความรู้
+จากการศึกษา Week 01 ถึง Week 05
+
+เริ่มจากการพัฒนา Web Application
+การใช้ TypeScript และ Vite
+
+การเข้าถึงฮาร์ดแวร์ผ่าน Browser
+และการสื่อสารกับ Embedded Device
+
+นำความรู้มาประยุกต์ใช้
+ในการพัฒนา WS28P Smart Hardware Dashboard
+
+สามารถรับข้อมูลจากเซนเซอร์
+แสดงสถานะของอุปกรณ์
+และส่งคำสั่งควบคุมฮาร์ดแวร์
+
+โดยใช้ Source Code และ SDK
+ต้นฉบับของผู้สอนเป็นพื้นฐาน
+
+### 2. Knowledge Synthesis
+
+| Knowledge Area | Acquired Knowledge |
+|---|---|
+| Web development | HTML, CSS, JavaScript and DOM |
+| Application architecture | State and component responsibilities |
+| Development tools | TypeScript, Node.js and Vite |
+| Hardware communication | Web Serial and Web Bluetooth |
+| Data protocol | JSON, Protobuf, COBS and CRC16 |
+| Embedded hardware | Sensor and actuator interaction |
+| Control logic | Threshold, hysteresis and event-driven control |
+| Software quality | Unit, boundary and regression testing |
+| AI-assisted development | Prompting, code review and verification |
+| Version control | Git and GitHub |
+
+### 3. Practical Achievement
+
+ผลงานหลักของโครงการคือ
+WS28P Smart Hardware Dashboard v0.1
+
+ประกอบด้วยความสามารถ
+
+- เชื่อมต่อฮาร์ดแวร์ผ่าน USB Serial
+- ตรวจสอบ BoardInfo และ Runtime Capability
+- แสดงข้อมูล Battery
+- แสดงข้อมูล IMU และ Acceleration Magnitude
+- อ่านข้อมูลและตั้งเวลา RTC
+- รับ Physical Button Events
+- ควบคุม Speaker
+- ตรวจจับ Shake Event
+- สร้าง Automatic Beep
+- จัดการ Command Guard
+- จัดการ Disconnect และ Reconnect
+
+ผลการทดลองกับฮาร์ดแวร์จริง
+ได้รับการบันทึกไว้ใน Week 04
+
+มีการตรวจสอบ Application
+ทั้ง Development และ Production
+
+### 4. Final Verification Summary
+
+| Verification | Result |
+|---|---|
+| Week 04 laboratory checklist | PASS 161/161 |
+| Capstone checklist | PASS 20/20 |
+| Original logic tests | PASS 8/8 |
+| TypeScript checking | PASS |
+| Production artifacts | 3 files |
+| Production size | 144087 bytes |
+| Production verification | 15 PASS + 1 indirect |
+| Week 05 protocol tests | PASS 10/10 |
+| Week 05 state tests | Reported PASS 13/13 |
+| Week 05 sensor-to-actuator tests | Reported PASS 14/14 |
+| Week 05 software testing | PASS 14/14 |
+| AI-assisted development activities | Completed 8/8 |
+
+ผลการตรวจสอบข้างต้น
+มาจากหลายระดับการทดสอบ
+
+รวมถึงการทดสอบซ้ำ
+เพื่อยืนยันความสามารถเดิม
+
+จึงไม่นำมารวมเป็นจำนวน
+กรณีทดสอบที่ไม่ซ้ำกันทั้งหมด
+
+### 5. Learning Reflection
+
+จากการศึกษาและทดลองพบว่า
+การพัฒนา Application สำหรับ IoT
+จำเป็นต้องเข้าใจทั้ง Software
+และการทำงานของฮาร์ดแวร์
+
+การออกแบบ User Interface
+ต้องพิจารณาความสามารถของอุปกรณ์
+
+การสื่อสารข้อมูลต้องมีการจัดรูปแบบ
+และตรวจสอบความถูกต้องของข้อมูล
+
+การส่งคำสั่งควบคุม
+ต้องพิจารณาสถานะของระบบ
+และผลตอบกลับจากอุปกรณ์
+
+การใช้ Software Testing
+ช่วยตรวจสอบตรรกะของโปรแกรม
+
+ส่วนการทดลองกับฮาร์ดแวร์จริง
+ช่วยยืนยันพฤติกรรมทางกายภาพ
+
+การนำ AI มาใช้ในการพัฒนา
+สามารถสนับสนุนการอธิบายหลักการ
+
+การวิเคราะห์ Source Code
+การแก้ปัญหา
+และการออกแบบกรณีทดสอบ
+
+อย่างไรก็ตาม ผู้พัฒนา
+ยังต้องรับผิดชอบในการตรวจสอบ
+และยืนยันความถูกต้องของผลลัพธ์
+
+### 6. Application to Engineering Education
+
+องค์ความรู้จาก Mini-Project
+สามารถนำไปประยุกต์ใช้
+ในการจัดการเรียนการสอน
+
+ด้านอิเล็กทรอนิกส์
+ไมโครคอนโทรลเลอร์
+เมคคาทรอนิกส์ และระบบอัตโนมัติ
+
+ตัวอย่างแนวทางการประยุกต์ใช้
+
+- Web-based electronics laboratory
+- Real-time sensor monitoring
+- Microcontroller control dashboard
+- IoT learning activities
+- Embedded device troubleshooting
+- Digital Twin learning environment
+- AI-assisted programming exercises
+
+ผู้เรียนสามารถศึกษาการเชื่อมโยง
+ระหว่างโปรแกรมกับฮาร์ดแวร์จริง
+
+ฝึกวิเคราะห์ข้อมูลเซนเซอร์
+ออกแบบเงื่อนไขการควบคุม
+และตรวจสอบผลที่เกิดขึ้น
+
+แนวทางดังกล่าวเป็นข้อเสนอ
+สำหรับการประยุกต์ใช้ทางการศึกษา
+
+ยังไม่ได้ทดลองใช้กับกลุ่มผู้เรียน
+หรือประเมินประสิทธิผลทางการเรียนรู้
+
+### 7. Limitations and Future Development
+
+| Area | Current Limitation |
+|---|---|
+| Volume NVS persistence | Not verified |
+| Backlight NVS persistence | Not verified |
+| Microphone sensing | Adapted to IMU |
+| Alternative hardware | No physical ES3C28P test |
+| Sensor calibration | Not performed |
+| Code coverage | Not measured |
+| Communication latency | Not measured |
+| Long-duration stability | Not tested |
+| Invalid threshold testing | Not fully verified |
+| Digital Twin simulation | Not implemented |
+
+แนวทางพัฒนาในอนาคต
+สามารถเพิ่มเติมการทดสอบ Persistence
+
+การรองรับฮาร์ดแวร์หลายรุ่น
+การวัดประสิทธิภาพระบบสื่อสาร
+
+และการสร้างแบบจำลอง
+พฤติกรรมทางกายภาพของอุปกรณ์
+
+ข้อเสนอดังกล่าว
+ยังไม่ใช่ความสามารถที่พัฒนาสำเร็จแล้ว
+
+### 8. Original Course References
+
+- [KMUTT ND69 Course Repository](https://github.com/drsanti/kmutt-nd69)
+- [ND02 Course Documentation](https://github.com/drsanti/kmutt-nd69/tree/main/nd2/docs)
+- [Hardware Interface Workshop](https://github.com/drsanti/hardware-interface-workshop)
+- [Firmware ESP32-S3 Workshop](https://github.com/drsanti/firmware-esp32-s3-workshop)
+- [GitHub Hands-On](https://github.com/drsanti/github-hands-on)
+
+Reference hardware application commit:
+
+`cfd230299612fdb3a2806a4e8721b7819738f92b`
+
+Reference firmware source commit:
+
+`c701f3f`
+
+### 9. Acknowledgements
+
+ขอขอบคุณผู้สอนรายวิชา ND02
+สำหรับเอกสารประกอบการเรียน
+
+Source Code ต้นฉบับ
+และตัวอย่าง Workshop
+
+ที่ใช้เป็นพื้นฐานในการศึกษา
+และพัฒนา Mini-Project
+
+ใช้ Generative AI เป็นเครื่องมือ
+สนับสนุนการศึกษา Source Code
+
+การพัฒนา Application
+การออกแบบกรณีทดสอบ
+
+การวิเคราะห์ปัญหา
+และการจัดทำเอกสาร
+
+ผลการทดลองและข้อจำกัด
+ได้รับการบันทึกตามหลักฐาน
+และการยืนยันของผู้ทดลอง
+
+---
+
+**ND02 Mini-Project 01**
+
+**Learning Portfolio: Week 01–05**
+
+**Capstone: WS28P Smart Hardware Dashboard v0.1**
+
+
+
+
+---
 ---
 
 ## Conclusion
 
-รอสังเคราะห์องค์ความรู้จาก Week 01–05
+จากการศึกษาและลงมือปฏิบัติในรายวิชา ND02 ตั้งแต่ Week 01–05 ทำให้มีความรู้และความเข้าใจเกี่ยวกับการพัฒนา Web Application สำหรับการเชื่อมต่อกับอุปกรณ์ IoT และ Embedded Devices อย่างเป็นระบบ โดยสามารถสังเคราะห์องค์ความรู้ที่ได้รับในแต่ละสัปดาห์ได้ดังนี้
+
+| Week | องค์ความรู้ที่ได้รับ | การนำไปประยุกต์ใช้ |
+|---|---|---|
+| Week 01 | HTML, CSS, JavaScript และ DOM | การสร้าง Web Dashboard สำหรับแสดงข้อมูลและรับคำสั่งจากผู้ใช้ |
+| Week 02 | TypeScript, Node.js, Vite และ Browser Hardware APIs | การพัฒนาโปรแกรมที่มีโครงสร้างชัดเจนและตรวจสอบชนิดข้อมูลได้ |
+| Week 03 | Web Serial, Web Bluetooth และ Data Communication | การรับส่งข้อมูลระหว่าง Browser กับอุปกรณ์ภายนอก |
+| Week 04 | Embedded Hardware, Binary Protocol, Sensors และ Actuators | การพัฒนา Dashboard สำหรับติดตามและควบคุมฮาร์ดแวร์จริง |
+| Week 05 | Application Architecture, Software Testing และ AI-assisted Development | การวิเคราะห์ Source Code การตรวจสอบความถูกต้อง และการสังเคราะห์องค์ความรู้ |
+
+### การเชื่อมโยงองค์ความรู้
+
+```mermaid
+flowchart TD
+    W1["Week 01: Web Development"]
+    W2["Week 02: TypeScript and Development Tools"]
+    W3["Week 03: Hardware Communication"]
+    W4["Week 04: Real Hardware Integration"]
+    W5["Week 05: Testing and Knowledge Integration"]
+
+    W1 --> W2
+    W2 --> W3
+    W3 --> W4
+    W4 --> W5
+
+    W5 --> P["WS28P Smart Hardware Dashboard"]
+
+    P --> A["IoT Applications"]
+    P --> B["Embedded Systems"]
+    P --> C["Digital Twin Foundation"]
+    P --> D["Engineering Education"]
+```
+
+องค์ความรู้จากทั้งห้าสัปดาห์ถูกนำมาประยุกต์ใช้ในการพัฒนา **WS28P Smart Hardware Dashboard v0.1** ซึ่งเป็น Web Application ที่สามารถเชื่อมต่อกับบอร์ด WS28P ผ่าน USB Serial โดยใช้ SDK ต้นฉบับของผู้สอนร่วมกับ Application Logic ที่พัฒนาขึ้นเพิ่มเติม
+
+ระบบสามารถแสดงข้อมูล Battery, IMU, RTC และเหตุการณ์จากปุ่มกด ควบคุม Speaker ตรวจจับการเขย่าบอร์ด และสร้างคำสั่งตอบสนองต่อเหตุการณ์จากเซนเซอร์ได้ โดยมีการตรวจสอบความพร้อมของการเชื่อมต่อและความสามารถของฮาร์ดแวร์ก่อนอนุญาตให้ส่งคำสั่ง
+
+### ผลการพัฒนาและการตรวจสอบ
+
+| Verification | Result |
+|---|---|
+| Week 04 Laboratory Checklist | PASS 161/161 |
+| Capstone Dashboard | PASS 20/20 |
+| Automated Logic Tests | PASS 8/8 |
+| TypeScript Checking | PASS |
+| Production Verification | 15 PASS + 1 Indirectly Verified |
+| Week 05 Protocol Tests | PASS 10/10 |
+| Application State Management | Reported PASS 13/13 |
+| Sensor-to-Actuator Control | Reported PASS 14/14 |
+| Software Testing | PASS 14/14 |
+| AI-assisted Development Activities | Completed 8/8 |
+| AI Knowledge Check | 6/8 (75%) |
+
+ผลการตรวจสอบประกอบด้วยหลักฐานจาก Automated Tests, PowerShell, Browser Console การทดลองกับฮาร์ดแวร์จริง และการยืนยันของผู้ทดลอง โดยบางรายการเป็นการทดสอบซ้ำหรือเป็นส่วนหนึ่งของ Checklist ที่ใหญ่กว่า จึงไม่นำมารวมเป็นจำนวนกรณีทดสอบที่ไม่ซ้ำกันทั้งหมด
+
+ผลการดำเนินงานแสดงให้เห็นว่าสามารถนำความรู้ด้าน Web Development มาประยุกต์ใช้ร่วมกับการสื่อสารข้อมูล การประมวลผลเซนเซอร์ และการควบคุมอุปกรณ์จริงได้ รวมถึงสามารถใช้ Software Testing ตรวจสอบตรรกะของโปรแกรมก่อนนำไปใช้งานร่วมกับฮาร์ดแวร์
+
+อย่างไรก็ตาม ยังมีข้อจำกัดเกี่ยวกับการตรวจสอบการจัดเก็บค่า Volume และ Backlight ลงใน NVS การทดลองกับฮาร์ดแวร์รุ่นอื่น การวัดประสิทธิภาพการสื่อสาร และความเสถียรของระบบในระยะยาว ซึ่งสามารถนำไปศึกษาและพัฒนาเพิ่มเติมในอนาคต
 
 ---
 
 ## Overall Learning Reflection
 
-รอบันทึกการสะท้อนคิดและผลการเรียนรู้
+### 1. ความรู้และทักษะที่ได้รับ
+
+จากการศึกษาในรายวิชา ND02 ทำให้ข้าพเจ้ามีความเข้าใจเกี่ยวกับกระบวนการพัฒนา Web Application ที่สามารถเชื่อมต่อและควบคุมฮาร์ดแวร์ได้โดยตรงผ่าน Browser มากขึ้น โดยเฉพาะการใช้ Web Serial API ซึ่งช่วยให้สามารถสร้างส่วนติดต่อผู้ใช้สำหรับอุปกรณ์ไมโครคอนโทรลเลอร์ได้โดยไม่จำเป็นต้องพัฒนาโปรแกรม Desktop ขึ้นมาเฉพาะ
+
+การศึกษา TypeScript ทำให้เข้าใจความสำคัญของการกำหนดชนิดข้อมูล การจัดโครงสร้างโปรแกรม และการแยกส่วนประมวลผลตรรกะออกจากส่วนแสดงผลและส่วนสื่อสารกับฮาร์ดแวร์ ซึ่งช่วยให้สามารถตรวจสอบและปรับปรุงโปรแกรมได้สะดวกขึ้น
+
+นอกจากนี้ การศึกษา Binary Protocol, Protobuf, COBS และ CRC16 ทำให้เข้าใจว่าการสื่อสารระหว่าง Application กับไมโครคอนโทรลเลอร์จำเป็นต้องมีการกำหนดรูปแบบข้อมูล การแบ่งขอบเขตข้อความ และกลไกตรวจสอบความถูกต้องของข้อมูลอย่างชัดเจน
+
+### 2. ประสบการณ์จากการลงมือปฏิบัติ
+
+การทดลองกับบอร์ด WS28P ทำให้ได้เรียนรู้กระบวนการเชื่อมต่อฮาร์ดแวร์จริง การรับข้อมูลจากเซนเซอร์ และการส่งคำสั่งควบคุมอุปกรณ์ โดยพบว่าการพัฒนาโปรแกรมสำหรับ Embedded Devices ต้องพิจารณาความสามารถของฮาร์ดแวร์แต่ละรุ่นร่วมด้วย
+
+ตัวอย่างที่สำคัญคือการตรวจสอบ Runtime Capability ของบอร์ด WS28P ซึ่งมีค่าเท่ากับ 0x3C ทำให้สามารถเลือกใช้ความสามารถของ IMU, RTC, Battery และ Physical Buttons ได้อย่างเหมาะสม รวมถึงปรับกิจกรรมที่เกี่ยวข้องกับ Microphone ให้เป็นการศึกษาข้อมูลความเร่งและการตรวจจับการเขย่าแทน
+
+การพัฒนา Capstone Dashboard ช่วยให้ได้ฝึกนำองค์ความรู้จากหลายส่วนมาประยุกต์ใช้ร่วมกัน ตั้งแต่การจัดการ Connection State การรับข้อมูล การประมวลผลเหตุการณ์ และการส่งคำสั่งผ่าน Serial Session เดียว
+
+### 3. การเรียนรู้จากปัญหาและการแก้ไข
+
+ระหว่างการพัฒนาและทดลองพบปัญหาหลายประการ ทั้งด้านสภาพแวดล้อมของเครื่องมือ การเรียกใช้ Script การเชื่อมต่อฮาร์ดแวร์ และการสร้าง Production Application
+
+| ปัญหาที่พบ | แนวทางแก้ไข | สิ่งที่ได้เรียนรู้ |
+|---|---|---|
+| Dependency Version Mismatch | ตรวจสอบข้อกำหนดของเครื่องมือและใช้ Vite+ Environment | ความสำคัญของความเข้ากันได้ระหว่างเครื่องมือพัฒนา |
+| PowerShell Script ถูกบล็อก | ตรวจสอบ Source Code และแก้ไขเฉพาะไฟล์ที่เกี่ยวข้อง | การแก้ปัญหาโดยไม่เปลี่ยนนโยบายความปลอดภัยเกินความจำเป็น |
+| Hardware Capability แตกต่างกัน | ตรวจสอบ Runtime BoardInfo | การออกแบบโปรแกรมให้เหมาะสมกับฮาร์ดแวร์จริง |
+| การตรวจจับ Shake ซ้ำ | ใช้ Armed State และ Hysteresis | การประมวลผลเหตุการณ์จากเซนเซอร์อย่างเป็นระบบ |
+| ความเสี่ยงจากการส่งคำสั่งซ้อน | ออกแบบ Command Busy Guard | การจัดการสถานะของระบบก่อนส่งคำสั่ง |
+| Production Preview เปิดไม่ได้ | ตรวจสอบและสร้าง Production Artifacts | ความแตกต่างระหว่าง Development และ Production |
+
+ประสบการณ์ดังกล่าวทำให้เข้าใจว่าการแก้ปัญหาควรเริ่มจากการตรวจสอบสาเหตุและหลักฐานที่เกิดขึ้นจริง ก่อนตัดสินใจปรับเปลี่ยนโปรแกรมหรือสภาพแวดล้อมของระบบ
+
+### 4. การเรียนรู้ด้าน Software Testing
+
+ก่อนการศึกษาในรายวิชานี้ การตรวจสอบโปรแกรมมักเน้นการทดลองใช้งานและสังเกตผลที่เกิดขึ้นเป็นหลัก การศึกษา Automated Testing ทำให้เห็นแนวทางการตรวจสอบโปรแกรมที่เป็นระบบมากขึ้น โดยสามารถกำหนดข้อมูลนำเข้า ผลที่คาดหวัง และเงื่อนไขสำหรับตัดสินผลการทดสอบได้อย่างชัดเจน
+
+การทดลอง Boundary Value Analysis และ Negative Testing ช่วยให้เข้าใจว่าควรตรวจสอบโปรแกรมทั้งในกรณีปกติ กรณีที่อยู่บริเวณขอบเขต และกรณีที่ได้รับข้อมูลผิดปกติ
+
+นอกจากนี้ ยังได้เรียนรู้ว่าการผ่าน Unit Test หรือ TypeScript Checking ไม่ได้หมายความว่าโปรแกรมจะทำงานถูกต้องในทุกสถานการณ์ การทดลองกับฮาร์ดแวร์จริงจึงยังมีความสำคัญ โดยเฉพาะการตรวจสอบผลตอบสนองทางกายภาพและพฤติกรรมของระบบเมื่อมีการรับส่งข้อมูลจริง
+
+### 5. การสะท้อนคิดเกี่ยวกับการใช้ AI
+
+การใช้ Generative AI ในการพัฒนา Mini-Project ช่วยสนับสนุนการศึกษา Source Code การอธิบายหลักการทำงาน การสร้างตัวอย่างโปรแกรม การวิเคราะห์ Error และการออกแบบกรณีทดสอบเพิ่มเติม
+
+อย่างไรก็ตาม จากการทดลองพบว่าคำตอบของ AI ขึ้นอยู่กับข้อมูลและบริบทที่ได้รับ หากให้ข้อมูลไม่ครบถ้วน AI อาจเสนอแนวทางที่ไม่เหมาะสมกับฮาร์ดแวร์ หรือเสนอให้ทดสอบสิ่งที่ได้ดำเนินการไปแล้ว
+
+ข้าพเจ้าจึงเห็นความสำคัญของการกำหนด Prompt ให้ชัดเจน โดยระบุวัตถุประสงค์ Source Code ที่เกี่ยวข้อง ข้อจำกัดของระบบ และเกณฑ์การตรวจสอบผลลัพธ์ รวมถึงตรวจสอบคำตอบของ AI กับข้อมูลต้นฉบับและผลการทดลองจริงก่อนนำไปใช้
+
+```mermaid
+flowchart LR
+    A["Define Problem"]
+    --> B["Provide Context"]
+    B --> C["AI Assistance"]
+    C --> D["Review Source Code"]
+    D --> E["Execute and Test"]
+    E --> F["Verify Actual Results"]
+    F --> G["Document Learning"]
+
+    F -->|พบข้อผิดพลาด| B
+```
+
+ประเด็นสำคัญที่ได้รับจากการศึกษาคือ AI สามารถช่วยวิเคราะห์และคาดการณ์ผลการทำงานของโปรแกรมได้ แต่ไม่สามารถใช้ผลการคาดการณ์แทนหลักฐานจากการทดลองจริง ผู้พัฒนายังคงต้องรับผิดชอบต่อความถูกต้องของ Source Code และผลการทำงานของระบบ
+
+### 6. การนำความรู้ไปประยุกต์ใช้ในการจัดการเรียนการสอน
+
+ในฐานะผู้สอนด้านอิเล็กทรอนิกส์และเมคคาทรอนิกส์ ข้าพเจ้าเห็นว่าสามารถนำองค์ความรู้จากรายวิชา ND02 ไปประยุกต์ใช้ในการออกแบบกิจกรรมการเรียนรู้ที่เชื่อมโยงการเขียนโปรแกรมกับการปฏิบัติงานด้านวิศวกรรมได้หลายลักษณะ
+
+| แนวทางประยุกต์ใช้ | ลักษณะกิจกรรมการเรียนรู้ |
+|---|---|
+| Web-based Laboratory | ให้ผู้เรียนใช้ Browser เชื่อมต่อและทดลองกับไมโครคอนโทรลเลอร์ |
+| IoT Dashboard | ให้ผู้เรียนพัฒนาโปรแกรมแสดงข้อมูลจากเซนเซอร์แบบ Real-time |
+| Sensor-to-Actuator Control | ให้ผู้เรียนกำหนดเงื่อนไขจากข้อมูลเซนเซอร์เพื่อควบคุมอุปกรณ์ |
+| Embedded Systems | ให้ผู้เรียนศึกษาการสื่อสารข้อมูลระหว่าง Software และ Hardware |
+| Digital Twin | พัฒนาส่วนแสดงสถานะและควบคุมอุปกรณ์จริงผ่านแบบจำลองดิจิทัล |
+| AI-assisted Programming | ให้ผู้เรียนใช้ AI ช่วยวิเคราะห์และพัฒนาโปรแกรม พร้อมตรวจสอบผลด้วยตนเอง |
+| Software Testing | ฝึกให้ผู้เรียนออกแบบ Test Cases และตรวจสอบความถูกต้องของโปรแกรม |
+| Learning Portfolio | ให้ผู้เรียนบันทึกกระบวนการพัฒนาและผลการทดลองผ่าน GitHub |
+
+แนวทางดังกล่าวสามารถนำไปใช้เป็นพื้นฐานในการพัฒนาสื่อการเรียนรู้ ชุดฝึกปฏิบัติ และสิ่งแวดล้อมการเรียนรู้สำหรับรายวิชาที่เกี่ยวข้องกับไมโครคอนโทรลเลอร์ ระบบอัตโนมัติ IoT และ Digital Twin ได้
+
+โดยเฉพาะการออกแบบกิจกรรมที่ให้ผู้เรียนได้สร้างโปรแกรม ทดลองกับฮาร์ดแวร์ วิเคราะห์ข้อผิดพลาด และปรับปรุงผลงานด้วยตนเอง ซึ่งเป็นทักษะสำคัญสำหรับการจัดการศึกษาด้านวิศวกรรมและครุศาสตร์อุตสาหกรรม
+
+ทั้งนี้ แนวทางดังกล่าวเป็นแผนการนำความรู้ไปประยุกต์ใช้ในอนาคต ยังไม่ได้ดำเนินการทดลองกับกลุ่มผู้เรียนหรือประเมินผลทางการศึกษาใน Mini-Project นี้
+
+### 7. แนวทางการพัฒนาตนเองในอนาคต
+
+จากความรู้และประสบการณ์ที่ได้รับ ข้าพเจ้ามีความสนใจที่จะศึกษาและพัฒนาเพิ่มเติมในประเด็นต่อไปนี้
+
+- การพัฒนา Web Application สำหรับควบคุมไมโครคอนโทรลเลอร์หลายรูปแบบ
+- การสื่อสารข้อมูลผ่าน Web Serial, BLE, MQTT และ WebSocket
+- การพัฒนา Digital Twin ที่เชื่อมโยงอุปกรณ์จริงกับแบบจำลองสามมิติ
+- การประยุกต์ใช้ Edge AI ร่วมกับ Embedded Devices
+- การพัฒนาสื่อและห้องปฏิบัติการเสมือนสำหรับการศึกษาทางวิศวกรรม
+- การออกแบบกิจกรรมการเรียนรู้ที่ใช้ AI สนับสนุนการฝึกปฏิบัติ
+- การพัฒนาทักษะด้าน Software Architecture และ Automated Testing
+- การจัดเก็บและเผยแพร่ผลงานผ่าน Git และ GitHub อย่างเป็นระบบ
+
+### 8. บทสะท้อนคิดสรุป
+
+การศึกษาในรายวิชา ND02 ช่วยให้ข้าพเจ้ามองเห็นความสัมพันธ์ระหว่างการพัฒนา Software การสื่อสารข้อมูล และการควบคุมฮาร์ดแวร์ได้ชัดเจนขึ้น จากเดิมที่ให้ความสำคัญกับการเขียนโปรแกรมไมโครคอนโทรลเลอร์และการทำงานของวงจรอิเล็กทรอนิกส์ สามารถนำความรู้ด้าน Web Application มาใช้ร่วมกับระบบ Embedded Devices เพื่อสร้างส่วนติดต่อผู้ใช้ที่สามารถเข้าถึงและควบคุมอุปกรณ์ได้สะดวกยิ่งขึ้น
+
+สิ่งที่ได้รับจาก Mini-Project จึงครอบคลุมทั้งความรู้ด้านเทคนิค กระบวนการพัฒนาโปรแกรม การแก้ปัญหา การตรวจสอบความถูกต้อง และการใช้ AI อย่างมีวิจารณญาณ ซึ่งสามารถนำไปต่อยอดในการพัฒนาตนเองและการจัดการเรียนการสอนด้านเทคโนโลยีและวิศวกรรมต่อไป
 
 ---
+
 
 ## Application to Teaching and Learning
 
